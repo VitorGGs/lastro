@@ -86,6 +86,58 @@ def garantir_kanban_casos(objs):
     print("  + quadro Esteira (kanban por etapa, soma do valor provado)")
 
 
+# Colunas que aparecem na tabela padrão de cada objeto (o resto fica escondido).
+COLUNAS = {
+    "caso": ["name", "etapa", "empresa", "valorProvado", "notasAtrasadas", "atrasoMediano", "periodo", "contratoAssinadoEm"],
+    "notaAtrasada": ["name", "caso", "orgao", "contrato", "mesServico", "vencimento", "dataPagamento", "diasAtraso",
+                     "valorNota", "encargo", "situacao"],
+    "orgao": ["name", "ug", "orgaoSuperior", "uf", "canalProtocolo", "emailProtocolo"],
+    "protocolo": ["name", "caso", "orgao", "tipo", "numeroProcesso", "dataProtocolo", "prazoDecisao", "prazoProrrogado",
+                  "situacao", "valorPedido", "valorReconhecido"],
+    "honorario": ["name", "caso", "dataPagamentoCliente", "valorRecebidoCliente", "percentual", "valorHonorario",
+                  "vencimento", "situacao"],
+    "company": ["name", "cnpj", "creditoEstimado", "representante", "emailRepresentante", "origemLead",
+                "excluidaPresidencia"],
+}
+
+
+def arrumar_tabelas(objs):
+    todos_vf = listar("metadata/viewFields")
+    for nome, cols in COLUNAS.items():
+        obj = objs.get(nome)
+        if not obj:
+            continue
+        por_nome = {f["name"]: f for f in obj["fields"]}
+        for view in [v for v in listar("metadata/views")
+                     if v.get("objectMetadataId") == obj["id"] and v.get("type") == "TABLE"]:
+            _colunas(view, cols, por_nome, todos_vf)
+        print(f"  = colunas de {nome}")
+
+
+def _colunas(view, cols, por_nome, todos_vf):
+    vf = {x["fieldMetadataId"]: x for x in todos_vf if x["viewId"] == view["id"]}
+    ids_cols = [por_nome[c]["id"] for c in cols if c in por_nome]
+    for pos, fid in enumerate(ids_cols):
+        if fid in vf:
+            if not vf[fid]["isVisible"] or vf[fid]["position"] != pos:
+                chamar("PATCH", f"metadata/viewFields/{vf[fid]['id']}", {"isVisible": True, "position": pos})
+        else:
+            chamar("POST", "metadata/viewFields", {"viewId": view["id"], "fieldMetadataId": fid,
+                                                   "isVisible": True, "position": pos})
+    for fid, x in vf.items():
+        if fid not in ids_cols and x["isVisible"]:
+            chamar("PATCH", f"metadata/viewFields/{x['id']}", {"isVisible": False})
+
+
+def limpar_exemplos():
+    """Apaga as empresas/pessoas/oportunidades de demonstração que o Twenty cria sozinho."""
+    for plural in ("opportunities", "people", "companies"):
+        for x in listar(plural):
+            if (x.get("createdBy") or {}).get("source") == "SYSTEM":
+                chamar("DELETE", f"{plural}/{x['id']}")
+                print(f"  - exemplo apagado: {plural} {x.get('name')}")
+
+
 def main():
     print("Configurando o Twenty da Lastro…")
     objs = objetos_por_nome()
@@ -113,6 +165,8 @@ def main():
     except ErroTwenty as e:
         print("  ! quadro kanban não criado automaticamente:", e)
         print("    Crie à mão: Casos > + Visualização > Kanban > agrupar por Etapa.")
+    arrumar_tabelas(objetos_por_nome())
+    limpar_exemplos()
     print("Pronto.")
 
 

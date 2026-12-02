@@ -97,25 +97,33 @@ def proposta():
 
 
 def tabela_notas(d):
-    t = d.add_table(rows=4, cols=8)
+    cab = ["NF", "Contrato", "Mês", "Vencimento", "Pago em", "Ordem bancária", "Dias", "Valor pago (R$)", "Encargo (R$)"]
+    campos = ["{{ n.nf }}", "{{ n.contrato }}", "{{ n.mes }}", "{{ n.vencimento }}", "{{ n.pagamento }}",
+              "{{ n.ob }}", "{{ n.dias }}", "{{ n.valor }}", "{{ n.encargo }}"]
+    larg = [Cm(1.7), Cm(1.8), Cm(1.5), Cm(1.9), Cm(1.9), Cm(2.9), Cm(1.0), Cm(2.2), Cm(1.9)]
+    t = d.add_table(rows=4, cols=len(cab))
     t.style = "Table Grid"
-    cab = ["NF", "Contrato", "Mês", "Vencimento", "Pago em (OB)", "Dias", "Valor pago (R$)", "Encargo (R$)"]
+    t.autofit = False
+
+    def cel(c, txt, negrito=False):
+        c.text = txt
+        for r in c.paragraphs[0].runs:
+            r.bold = negrito
+            r.font.size = Pt(7.5)
+
     for i, h in enumerate(cab):
-        t.rows[0].cells[i].text = h
-        for r in t.rows[0].cells[i].paragraphs[0].runs:
-            r.bold = True
-            r.font.size = Pt(8)
+        cel(t.rows[0].cells[i], h, True)
     t.rows[1].cells[0].text = "{%tr for n in notas %}"
-    campos = ["{{ n.nf }}", "{{ n.contrato }}", "{{ n.mes }}", "{{ n.vencimento }}",
-              "{{ n.pagamento }} ({{ n.ob }})", "{{ n.dias }}", "{{ n.valor }}", "{{ n.encargo }}"]
     for i, c in enumerate(campos):
-        t.rows[2].cells[i].text = c
-        for r in t.rows[2].cells[i].paragraphs[0].runs:
-            r.font.size = Pt(8)
+        cel(t.rows[2].cells[i], c)
     t.rows[3].cells[0].text = "{%tr endfor %}"
     tot = t.add_row()
-    tot.cells[0].text = "TOTAL"
-    tot.cells[7].text = "{{ total_encargo }}"
+    cel(tot.cells[0], "TOTAL", True)
+    cel(tot.cells[len(cab) - 1], "{{ total_encargo }}", True)
+    for i, w in enumerate(larg):
+        t.columns[i].width = w
+        for row in t.rows:
+            row.cells[i].width = w
 
 
 def requerimento():

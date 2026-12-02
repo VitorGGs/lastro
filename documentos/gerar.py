@@ -196,7 +196,11 @@ def planilha(notas, orgao, destino):
                    reais(n.get("valorNota")), reais(n.get("encargo"))])
     ult = ws.max_row
     ws.append(["TOTAL", "", "", "", "", "", "", f"=SUM(H5:H{ult})", f"=SUM(I5:I{ult})"])
-    for col, w in zip("ABCDEFGHI", (14, 12, 12, 12, 12, 16, 8, 16, 14)):
+    ws.page_setup.orientation = "landscape"
+    ws.page_setup.fitToWidth, ws.page_setup.fitToHeight = 1, 0
+    ws.sheet_properties.pageSetUpPr.fitToPage = True
+    ws.print_title_rows = "4:4"
+    for col, w in zip("ABCDEFGHI", (12, 12, 10, 12, 12, 30, 8, 16, 14)):
         ws.column_dimensions[col].width = w
     for row in ws.iter_rows(min_row=5, min_col=8, max_col=9):
         for c in row:
@@ -227,7 +231,7 @@ def cmd_requerimento(a):
                "total_encargo": brl(total),
                "notas": [{"nf": n["name"].replace("NF ", ""), "contrato": n.get("contrato"), "mes": n.get("mesServico"),
                           "vencimento": br(n.get("vencimento")), "pagamento": br(n.get("dataPagamento")),
-                          "ob": n.get("ordemBancaria"), "dias": n.get("diasAtraso"),
+                          "ob": (n.get("ordemBancaria") or "").replace(";", "; "), "dias": n.get("diasAtraso"),
                           "valor": brl(reais(n.get("valorNota"))), "encargo": brl(reais(n.get("encargo")))} for n in ns],
                "anexos_extra": ""}
         nome = f"Requerimento - UG {org.get('ug')}"
