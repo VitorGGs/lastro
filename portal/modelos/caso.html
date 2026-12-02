@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lastro · {{ empresa }}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--tinta:#111;--papel:#fbfaf6;--carbono:#1d3fc4;--marca:#ffe45c;--carimbo:#c2261d;--linha:#111;--cinza:#6b6b6b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papel);color:var(--tinta);font:15px/1.45 "IBM Plex Sans Condensed",Arial Narrow,sans-serif}
+.folha{max-width:880px;margin:0 auto;padding:24px 16px 64px}
+.mono{font-family:"IBM Plex Mono",monospace}
+header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid var(--linha);padding-bottom:8px;gap:12px;flex-wrap:wrap}
+header .marca{font:700 26px/1 "IBM Plex Sans Condensed";letter-spacing:.06em}
+header .via{font:12px "IBM Plex Mono";color:var(--cinza);text-align:right}
+.quadro{border:1.5px solid var(--linha);margin-top:22px;background:#fff}
+.quadro>h2{margin:0;background:var(--tinta);color:#fff;font:600 12px/1.3 "IBM Plex Mono";letter-spacing:.08em;text-transform:uppercase;padding:7px 10px}
+.celulas{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.cel{border-right:1px solid var(--linha);border-bottom:1px solid var(--linha);padding:6px 10px 10px;min-height:58px}
+.cel small{display:block;font:10.5px "IBM Plex Mono";color:var(--cinza);text-transform:uppercase;letter-spacing:.05em}
+.cel b{font:600 18px "IBM Plex Mono"}
+.grande{grid-column:span 2}
+.grande b{font-size:30px;white-space:nowrap;background:linear-gradient(transparent 55%,var(--marca) 55%)}
+.nota{padding:8px 10px;font-size:13px;color:#333;border-top:1px dashed #999}
+ol.trilha{list-style:none;margin:0;padding:12px 10px;display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+ol.trilha li{font:11px/1.2 "IBM Plex Mono";overflow-wrap:anywhere;min-width:0;border-top:6px solid #ddd;padding-top:6px;color:var(--cinza)}
+ol.trilha li.feito{border-color:var(--tinta);color:var(--tinta)}
+ol.trilha li.agora{border-color:var(--carbono);color:var(--carbono);font-weight:600}
+@media(max-width:640px){ol.trilha{grid-template-columns:repeat(5,minmax(0,1fr));row-gap:12px}ol.trilha li{font-size:9.5px}}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font:10.5px "IBM Plex Mono";text-transform:uppercase;color:var(--cinza);text-align:left;padding:6px 10px;border-bottom:1px solid var(--linha)}
+td{padding:7px 10px;border-bottom:1px solid #ddd;vertical-align:top}
+td.num{font-family:"IBM Plex Mono";text-align:right;white-space:nowrap}
+.tabela{overflow-x:auto}
+.carimbo{display:inline-block;font:600 11px "IBM Plex Mono";text-transform:uppercase;border:1.5px solid currentColor;padding:1px 6px;transform:rotate(-2deg)}
+.c-DEFERIDO,.c-DEFERIDO_PARCIAL{color:#1a7a3a}.c-INDEFERIDO{color:var(--carimbo)}.c-AGUARDANDO,.c-PRORROGADO{color:var(--carbono)}.c-ARQUIVADO{color:var(--cinza)}
+.docs li{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-bottom:1px solid #ddd}
+.docs{list-style:none;margin:0;padding:0}
+.caixa{flex:0 0 18px;height:18px;border:1.5px solid var(--linha);font:700 14px/15px "IBM Plex Mono";text-align:center}
+.ok .caixa{background:var(--marca)}
+form.envio{display:grid;gap:8px;padding:12px 10px;border-top:1px solid var(--linha)}
+select,input[type=file]{font:14px "IBM Plex Sans Condensed";padding:6px;border:1px solid var(--linha);background:#fff;width:100%}
+button,.botao{font:600 14px "IBM Plex Mono";background:var(--carbono);color:#fff;border:0;padding:10px 16px;cursor:pointer;text-decoration:none;display:inline-block;text-transform:uppercase;letter-spacing:.04em}
+.aviso{margin-top:18px;border:2px solid var(--carbono);padding:10px 12px;background:#fff}
+.alerta{border-color:var(--carimbo);color:var(--carimbo)}
+.vazio{padding:12px 10px;color:var(--cinza);font-size:14px}
+footer{margin-top:28px;font:12px "IBM Plex Mono";color:var(--cinza);border-top:1px solid var(--linha);padding-top:8px}
+</style>
+</head>
+<body><div class="folha">
+
+<header>
+  <div><div class="marca">LASTRO</div><div class="mono" style="font-size:12px">Página do cliente</div></div>
+  <div class="via">{{ empresa }}{% if cnpj %}<br>CNPJ {{ cnpj }}{% endif %}<br>situação em {{ hoje }}</div>
+</header>
+
+{% if enviado %}
+<div class="aviso">Recebemos seu arquivo. Vamos conferir e avisar se faltar algo.</div>
+{% endif %}
+{% if perdido %}
+<div class="aviso alerta">Este caso está encerrado. Fale com a Lastro se quiser retomar.</div>
+{% endif %}
+{% if link_assinatura %}
+<div class="aviso"><b>Falta assinar o contrato e a procuração.</b> Leva uns dois minutos, pelo celular mesmo.<br><br>
+  <a class="botao" href="{{ link_assinatura }}" target="_blank" rel="noopener">Assinar agora</a></div>
+{% endif %}
+
+<section class="quadro">
+  <h2>Quadro 1 · Quanto há para receber</h2>
+  <div class="celulas">
+    <div class="cel grande"><small>Valor documentado</small><b>R$ {{ valor }}</b></div>
+    {% if teto %}<div class="cel"><small>Pode chegar a (teto)</small><b>R$ {{ teto }}</b></div>{% endif %}
+    <div class="cel"><small>Notas pagas com atraso</small><b>{{ notas }}</b></div>
+    <div class="cel"><small>Atraso típico</small><b>{{ atraso }} dias</b></div>
+    {% if periodo %}<div class="cel"><small>Período</small><b style="font-size:15px">{{ periodo }}</b></div>{% endif %}
+  </div>
+  <div class="nota">É uma estimativa calculada com dados públicos de pagamento. O valor final depende da decisão de cada órgão. Você só paga honorários sobre o que receber.{% if contrato %} Contrato assinado em {{ contrato }}.{% endif %}</div>
+</section>
+
+<section class="quadro">
+  <h2>Quadro 2 · Em que etapa estamos</h2>
+  <ol class="trilha">
+  {% for cod, nome in etapas %}
+    <li class="{% if loop.index0 < etapa_idx %}feito{% elif loop.index0 == etapa_idx and not perdido %}agora{% endif %}">{{ loop.index }}<br>{{ nome }}</li>
+  {% endfor %}
+  </ol>
+</section>
+
+<section class="quadro">
+  <h2>Quadro 3 · Órgãos que devem</h2>
+  {% if orgaos %}
+  <div class="tabela"><table>
+    <tr><th>Órgão</th><th style="text-align:right">Notas</th><th style="text-align:right">Valor</th></tr>
+    {% for o in orgaos %}<tr><td>{{ o.nome }}</td><td class="num">{{ o.n }}</td><td class="num">R$ {{ o.valor }}</td></tr>{% endfor %}
+  </table></div>
+  {% else %}<div class="vazio">Ainda calculando.</div>{% endif %}
+</section>
+
+<section class="quadro">
+  <h2>Quadro 4 · O que já pedimos aos órgãos</h2>
+  {% if protocolos %}
+  <div class="tabela"><table>
+    <tr><th>Pedido</th><th>Processo</th><th>Protocolado</th><th>Prazo de resposta</th><th>Situação</th></tr>
+    {% for p in protocolos %}<tr><td>{{ p.tipo }}</td><td class="mono">{{ p.numero }}</td><td class="mono">{{ p.data }}</td><td class="mono">{{ p.prazo }}</td>
+      <td><span class="carimbo c-{{ p.cod }}">{{ p.situacao }}</span></td></tr>{% endfor %}
+  </table></div>
+  <div class="nota">Pela Lei 9.784/1999 o órgão tem 30 dias para decidir, prorrogáveis por mais 30. Se passar do prazo, a Lastro cobra a resposta.</div>
+  {% else %}<div class="vazio">Nenhum pedido protocolado ainda. Os pedidos saem depois que o contrato e os documentos estiverem prontos.</div>{% endif %}
+</section>
+
+<section class="quadro" id="documentos">
+  <h2>Quadro 5 · Documentos que precisamos de você</h2>
+  <ul class="docs">
+  {% for cod, nome in documentos %}
+    <li class="{% if cod in tipos_recebidos %}ok{% endif %}"><span class="caixa">{% if cod in tipos_recebidos %}✓{% endif %}</span>
+      <span>{{ nome }}{% if cod in tipos_recebidos %} <span class="mono" style="font-size:11px;color:var(--cinza)">· recebido</span>{% endif %}</span></li>
+  {% endfor %}
+  </ul>
+  <form class="envio" method="post" action="/c/{{ chave }}/enviar" enctype="multipart/form-data">
+    <label><small class="mono" style="font-size:10.5px;color:var(--cinza)">QUAL DOCUMENTO</small>
+      <select name="tipo" required>
+        {% for cod, nome in documentos %}<option value="{{ cod }}">{{ nome }}</option>{% endfor %}
+        <option value="outro">Outro documento</option>
+      </select></label>
+    <label><small class="mono" style="font-size:10.5px;color:var(--cinza)">ARQUIVO (ATÉ {{ limite }} MB)</small>
+      <input type="file" name="arquivo" required></label>
+    <div><button type="submit">Enviar arquivo</button></div>
+  </form>
+  {% if recebidos %}
+  <div class="tabela"><table>
+    <tr><th>Recebidos</th><th>Quando</th></tr>
+    {% for d in recebidos|reverse %}<tr><td>{{ d.nome }}</td><td class="mono">{{ d.quando|replace("T"," ") }}</td></tr>{% endfor %}
+  </table></div>
+  {% endif %}
+</section>
+
+<footer>
+  Dúvidas: {{ contato or "fale com quem atendeu você na Lastro" }}.<br>
+  Este endereço é pessoal da sua empresa. Não compartilhe.
+</footer>
+</div></body>
+</html>

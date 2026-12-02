@@ -1,0 +1,25 @@
+# Rotinas diárias: prazos dos protocolos e vigia de pagamentos dos órgãos.
+# Precisa dos segredos TWENTY_URL e TWENTY_TOKEN (Settings > Secrets and variables > Actions)
+# e de o Twenty estar acessível pela internet.
+name: Rotinas diárias
+
+on:
+  schedule:
+    - cron: "0 10 * * 1-5"   # 7h em Brasília, dias úteis
+  workflow_dispatch:
+
+jobs:
+  rotinas:
+    runs-on: ubuntu-latest
+    env:
+      TWENTY_URL: ${{ secrets.TWENTY_URL }}
+      TWENTY_TOKEN: ${{ secrets.TWENTY_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Prazos (resposta, recurso, prescrição)
+        run: python3 robos/prazos.py
+      - name: Vigia de pagamentos (OBs de ontem)
+        run: python3 robos/vigia_pagamentos.py

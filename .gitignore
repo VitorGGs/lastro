@@ -1,0 +1,16 @@
+# segredos
+.env
+*.env
+!.env.example
+documentos/lastro.json
+# dados de clientes e de varredura (nunca no repositório)
+dados/
+saida/
+cache/
+conf.json
+out/
+*.jsonl
+# python
+__pycache__/
+*.pyc
+.venv/

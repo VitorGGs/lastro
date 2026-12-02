@@ -1,0 +1,33 @@
+# DocuSeal (assinatura) + página do cliente. O Twenty sobe à parte (infra/twenty).
+# Rodar a partir da raiz do repositório:
+#   docker compose -f infra/lastro/docker-compose.yml --env-file infra/lastro/.env up -d
+name: lastro
+
+services:
+  docuseal:
+    image: docuseal/docuseal:latest
+    ports:
+      - "3001:3000"
+    volumes:
+      - docuseal:/data
+    restart: always
+
+  portal:
+    build:
+      context: ../..
+      dockerfile: infra/lastro/Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      TWENTY_URL: ${TWENTY_URL}
+      TWENTY_TOKEN: ${TWENTY_TOKEN}
+      DOCUSEAL_WEBHOOK_SEGREDO: ${DOCUSEAL_WEBHOOK_SEGREDO}
+      LASTRO_CONTATO: ${LASTRO_CONTATO}
+      PORTAL_ARQUIVOS: /dados/portal
+    volumes:
+      - portal:/dados/portal
+    restart: always
+
+volumes:
+  docuseal:
+  portal:
