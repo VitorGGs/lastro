@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Praxe Consultoria</title>
+<meta name="description" content="Consultoria em execução financeira de contratos administrativos. Conferência de pagamentos, prazos e encargos a partir dos registros oficiais.">
+<meta property="og:title" content="Praxe Consultoria">
+<meta property="og:description" content="Consultoria em execução financeira de contratos administrativos.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://praxeconsultoria.com.br/">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#111214; --ink-2:#3a3d42; --mute:#6c7078; --rule:#111214; --hair:#d9dadd;
+  --bg:#ffffff; --tint:#f3f4f6; --blue:#1d3fc4; --mark:#ffe45c;
+  --sans:"IBM Plex Sans",system-ui,sans-serif; --cond:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --w:1120px; --g:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 var(--g)}
+@media(min-width:720px){:root{--g:32px}}
+.lbl{font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+
+/* topo */
+header{border-bottom:1px solid var(--rule);position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);z-index:5}
+.top{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+.brand b{font:600 22px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase}
+.brand span{font:400 12px/1 var(--mono);letter-spacing:.06em;color:var(--mute);text-transform:uppercase;padding-left:10px;border-left:1px solid var(--hair)}
+nav{display:flex;gap:28px}
+nav a{font:500 14px/1 var(--sans);text-decoration:none;color:var(--ink-2)}
+nav a:hover{color:var(--blue)}
+@media(max-width:719px){nav a:not(.cta){display:none}.brand span{display:none}}
+nav a.cta{color:var(--blue)}
+
+/* abertura */
+.hero{display:grid;grid-template-columns:1fr;gap:40px;padding:56px 0 64px;border-bottom:1px solid var(--rule)}
+@media(min-width:960px){.hero{grid-template-columns:7fr 5fr;gap:64px;padding:96px 0 88px}}
+h1{font:600 clamp(36px,5.4vw,60px)/1.04 var(--cond);letter-spacing:-.01em;margin:18px 0 24px;max-width:17ch}
+.lead{font-size:19px;line-height:1.55;color:var(--ink-2);max-width:34em;margin:0 0 32px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:13px 20px;font:500 15px/1 var(--sans);text-decoration:none;border:1px solid var(--ink)}
+.btn.p{background:var(--ink);color:#fff}
+.btn.p:hover{background:var(--blue);border-color:var(--blue)}
+.btn:not(.p):hover{border-color:var(--blue);color:var(--blue)}
+
+/* ficha */
+.ficha{border:1px solid var(--rule);font-family:var(--mono);font-size:13px;align-self:start}
+.ficha .hd{display:flex;justify-content:space-between;padding:10px 12px;border-bottom:1px solid var(--rule);background:var(--tint)}
+.ficha .hd b{font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.row{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--hair)}
+.row:last-of-type{border-bottom:0}
+.c{padding:9px 12px 11px}
+.c+.c{border-left:1px solid var(--hair)}
+.c i{display:block;font-style:normal;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:3px}
+.c.full{grid-column:1/-1}
+.hl{background:linear-gradient(transparent 58%,var(--mark) 58%)}
+.ficha .ft{border-top:1px solid var(--rule);padding:9px 12px;font-size:11px;color:var(--mute);display:flex;justify-content:space-between;gap:12px}
+.blue{color:var(--blue)}
+
+/* seções */
+section{padding:72px 0;border-bottom:1px solid var(--rule)}
+@media(min-width:960px){section{padding:104px 0}}
+.sh{display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:48px}
+@media(min-width:960px){.sh{grid-template-columns:3fr 9fr;gap:64px}}
+h2{font:600 clamp(28px,3.4vw,40px)/1.1 var(--cond);margin:0;max-width:22ch}
+.sh p{margin:14px 0 0;color:var(--ink-2);max-width:40em}
+
+.grid{display:grid;grid-template-columns:1fr;border-top:1px solid var(--rule)}
+@media(min-width:720px){.grid{grid-template-columns:1fr 1fr}}
+.item{padding:28px 0 32px;border-bottom:1px solid var(--hair)}
+@media(min-width:720px){.item{padding:32px 32px 36px 0}.item:nth-child(2n){padding-left:32px;border-left:1px solid var(--hair)}}
+.item .n{font:500 12px/1 var(--mono);color:var(--blue)}
+.item h3{font:600 21px/1.25 var(--cond);margin:12px 0 10px}
+.item p{margin:0;color:var(--ink-2);font-size:16px}
+
+/* método */
+ol.steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+ol.steps li{display:grid;grid-template-columns:56px 1fr;gap:8px 16px;padding:24px 0;border-bottom:1px solid var(--hair)}
+@media(min-width:960px){ol.steps li{grid-template-columns:3fr 4fr 5fr;gap:64px}}
+.steps .k{font:500 12px/1.6 var(--mono);color:var(--mute)}
+.steps h3{font:600 19px/1.3 var(--cond);margin:0}
+.steps p{margin:0;color:var(--ink-2);font-size:16px;grid-column:2}
+@media(min-width:960px){.steps p{grid-column:auto}}
+.fontes{margin-top:40px;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.fontes span.t{font:500 12px/1.4 var(--mono);border:1px solid var(--hair);padding:6px 10px;color:var(--ink-2)}
+
+/* condições */
+.cond{display:grid;grid-template-columns:1fr;border:1px solid var(--rule)}
+@media(min-width:720px){.cond{grid-template-columns:repeat(3,1fr)}}
+.cond>div{padding:24px}
+.cond>div+div{border-top:1px solid var(--rule)}
+@media(min-width:720px){.cond>div+div{border-top:0;border-left:1px solid var(--rule)}}
+.cond b{display:block;font:600 22px/1.2 var(--cond);margin:10px 0 8px}
+.cond p{margin:0;color:var(--ink-2);font-size:15px}
+
+/* contato */
+.contato{display:grid;grid-template-columns:1fr;gap:40px}
+@media(min-width:960px){.contato{grid-template-columns:3fr 9fr;gap:64px}}
+.mail{font:600 clamp(24px,4.2vw,44px)/1.1 var(--cond);text-decoration:none;border-bottom:2px solid var(--ink);word-break:break-all}
+.mail:hover{color:var(--blue);border-color:var(--blue)}
+.contato .obs{color:var(--ink-2);margin:24px 0 0;max-width:36em}
+
+footer{padding:32px 0 48px;font-size:13px;color:var(--mute)}
+.fw{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer b{color:var(--ink);font:600 13px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap top">
+    <a class="brand" href="#"><b>Praxe</b><span>Consultoria</span></a>
+    <nav>
+      <a href="#atuacao">Atuação</a>
+      <a href="#metodo">Método</a>
+      <a href="#condicoes">Condições</a>
+      <a class="cta" href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <div>
+      <div class="lbl">Contratos administrativos · Execução financeira</div>
+      <h1>O contrato diz uma coisa. O pagamento, às vezes, outra.</h1>
+      <p class="lead">A Praxe confere a execução financeira de contratos firmados com órgãos públicos, nota por nota, a partir dos registros oficiais. Quando encontra diferença, prepara a fundamentação e acompanha o pedido junto à Administração até a decisão.</p>
+      <div class="btns">
+        <a class="btn p" href="#contato">Solicitar uma conferência</a>
+        <a class="btn" href="#metodo">Como trabalhamos</a>
+      </div>
+    </div>
+
+    <figure class="ficha" aria-label="Exemplo ilustrativo de registro conferido">
+      <div class="hd"><b>Registro conferido</b><span class="lbl">Exemplo ilustrativo</span></div>
+      <div class="row"><div class="c"><i>Contrato</i>nº 00/2025</div><div class="c"><i>Competência</i>03/2025</div></div>
+      <div class="row"><div class="c"><i>Nota fiscal</i>nº 0000</div><div class="c"><i>Valor</i>R$ 184.320,00</div></div>
+      <div class="row"><div class="c"><i>Vencimento</i>28/04/2025</div><div class="c"><i>Ordem bancária</i>04/06/2025</div></div>
+      <div class="row"><div class="c"><i>Dias além do prazo</i><span class="hl">37</span></div><div class="c"><i>Fonte</i>Portal da Transparência</div></div>
+      <div class="row"><div class="c full"><i>Situação</i><span class="blue">Diferença apurada · apta a requerimento</span></div></div>
+      <div class="ft"><span>Dados fictícios</span><span>IN SEGES 77/2022</span></div>
+    </figure>
+  </div>
+
+  <section id="atuacao">
+    <div class="sh">
+      <div class="lbl">01 — Atuação</div>
+      <div>
+        <h2>Para empresas que prestam serviços continuados ao setor público.</h2>
+        <p>Vigilância, limpeza, apoio administrativo, manutenção, locação de mão de obra. Contratos longos, muitas notas por ano e pouca gente disponível para conferir cada uma.</p>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="item"><div class="n">1.1</div><h3>Conferência de pagamentos</h3><p>Cruzamos nota fiscal, ateste, liquidação e ordem bancária para verificar se cada parcela foi paga no prazo e pelo valor devido.</p></div>
+      <div class="item"><div class="n">1.2</div><h3>Encargos e atualização</h3><p>Cálculo dos encargos previstos em lei e em contrato sobre pagamentos feitos fora do prazo, com memória de cálculo parcela a parcela.</p></div>
+      <div class="item"><div class="n">1.3</div><h3>Reajustes e repactuações</h3><p>Revisão de índices, datas-base e efeitos retroativos que não chegaram a ser aplicados na execução do contrato.</p></div>
+      <div class="item"><div class="n">1.4</div><h3>Requerimento e acompanhamento</h3><p>Redação do pedido administrativo, protocolo no órgão, controle de prazos de resposta e de recurso até o pagamento.</p></div>
+    </div>
+  </section>
+
+  <section id="metodo">
+    <div class="sh">
+      <div class="lbl">02 — Método</div>
+      <div>
+        <h2>Tudo parte do que já está registrado.</h2>
+        <p>Não pedimos à empresa que reúna pastas de documentos para começar. A primeira leitura é feita nas bases públicas de execução orçamentária e de contratos; o cliente só confirma o que encontramos.</p>
+      </div>
+    </div>
+    <ol class="steps">
+      <li><span class="k">Etapa 1</span><h3>Levantamento</h3><p>Identificação dos contratos ativos e encerrados nos últimos cinco anos e coleta dos registros de cada pagamento.</p></li>
+      <li><span class="k">Etapa 2</span><h3>Conferência</h3><p>Pareamento entre nota e pagamento, apuração de prazos e de diferenças. Cada número fica ligado à sua fonte.</p></li>
+      <li><span class="k">Etapa 3</span><h3>Parecer</h3><p>Relatório com o que é exigível, o que não é e por quê. Se não houver nada a pedir, dizemos isso.</p></li>
+      <li><span class="k">Etapa 4</span><h3>Requerimento</h3><p>Pedido administrativo fundamentado, um por órgão, com planilha de cálculo anexa.</p></li>
+      <li><span class="k">Etapa 5</span><h3>Acompanhamento</h3><p>Controle dos prazos da Lei 9.784/1999, resposta a diligências e recurso quando cabível, até o crédito em conta.</p></li>
+    </ol>
+    <div class="fontes">
+      <span class="lbl">Bases consultadas</span>
+      <span class="t">Portal da Transparência</span>
+      <span class="t">Contratos.gov.br</span>
+      <span class="t">PNCP</span>
+      <span class="t">Transparência DF</span>
+      <span class="t">Diário Oficial</span>
+    </div>
+  </section>
+
+  <section id="condicoes">
+    <div class="sh">
+      <div class="lbl">03 — Condições</div>
+      <div>
+        <h2>A empresa só paga se receber.</h2>
+        <p>Os honorários são um percentual do valor efetivamente pago pelo órgão. A conferência inicial não tem custo nem compromisso.</p>
+      </div>
+    </div>
+    <div class="cond">
+      <div><span class="lbl">Conferência inicial</span><b>Sem custo</b><p>Feita a partir do CNPJ, com retorno por escrito.</p></div>
+      <div><span class="lbl">Honorários</span><b>Sobre o êxito</b><p>Percentual combinado em contrato, devido apenas sobre valores recebidos.</p></div>
+      <div><span class="lbl">Sigilo</span><b>Por contrato</b><p>Dados e documentos do cliente não são compartilhados com terceiros.</p></div>
+    </div>
+  </section>
+
+  <section id="contato" style="border-bottom:0">
+    <div class="contato">
+      <div class="lbl">04 — Contato</div>
+      <div>
+        <a class="mail" href="mailto:contato@praxeconsultoria.com.br">contato@praxeconsultoria.com.br</a>
+        <p class="obs">Envie o CNPJ da empresa e, se quiser, os contratos que considera prioritários. Respondemos em até dois dias úteis.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap fw" style="border-top:1px solid var(--rule);padding-top:24px">
+    <span><b>Praxe</b>&nbsp;&nbsp;Consultoria</span>
+    <span>Brasília — DF</span>
+    <span>© 2026</span>
+  </div>
+</footer>
+
+</body>
+</html>
