@@ -164,6 +164,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .visao button em{font:600 13px/1 var(--sans);font-style:normal;color:var(--steel);margin-left:7px}
 .visao button.on{color:var(--ink);border-bottom-color:var(--blue)}
 .visao button:hover{color:var(--ink)}
+@media(max-width:520px){.visao{gap:16px}.visao button{font-size:15px;white-space:nowrap}.visao button em{margin-left:4px}}
 
 /* prospecção */
 .pcab,.preg>.lin{grid-template-columns:minmax(0,2.2fr) 140px minmax(0,1.5fr) minmax(0,1.4fr) minmax(0,1.1fr) 178px}
@@ -272,6 +273,7 @@ select.cp{cursor:pointer}
   <nav class="visao" id="visao">
     <button data-v="consulta" class="on">Consulta gratuita<em id="nvc"></em></button>
     <button data-v="prosp">Prospecção<em id="nvp"></em></button>
+    <button data-v="leads">Leads<em id="nvl"></em></button>
   </nav>
 
   <div id="vconsulta">
@@ -371,7 +373,7 @@ select.cp{cursor:pointer}
     D = j; ultimaOk = Date.now();
     $('#porta').hidden = true; $('#app').hidden = false;
     desenha();
-    if (primeira) { clearInterval(timer); timer = setInterval(() => { if (document.hidden) return; carrega().catch(falhou); if (visao === 'prosp' && !document.activeElement.closest('#vprosp input,#vprosp textarea,#vprosp select')) carregaP().catch(() => {}); }, 60000); carregaP().catch(() => {}); }
+    if (primeira) { clearInterval(timer); timer = setInterval(() => { if (document.hidden) return; carrega().catch(falhou); if (visao !== 'consulta' && !document.activeElement.closest('#vprosp input,#vprosp textarea,#vprosp select')) carregaP().catch(() => {}); }, 60000); carregaP().catch(() => {}); }
   }
   function falhou(e) { if (e.status === 401) return porta('Seu código deixou de valer. Peça um novo.'); $('#pulso').classList.add('off'); $('#quando').textContent = 'sem conexão desde ' + hora(ultimaOk) + ' · tentando de novo'; }
   document.addEventListener('visibilitychange', () => { if (!document.hidden && D && Date.now() - ultimaOk > 30000) carrega().catch(falhou); });
@@ -547,13 +549,28 @@ select.cp{cursor:pointer}
     retorno: ['Retorno para hoje', p => p.proximo_em && p.proximo_em <= hojeK() && !['cliente', 'sem_interesse', 'nao_contatar'].includes(p.status)],
   };
 
+  // Lead = empresa prospectada que deu sinal positivo: respondeu, marcou reunião, virou cliente ou fez a consulta no site.
+  const POSIT = ['respondeu', 'reuniao_marcada', 'reuniao_feita', 'cliente'];
+  const eLead = p => POSIT.includes(p.status) || (p.consultou_em && !['sem_interesse', 'nao_contatar'].includes(p.status));
+  const lgrupos = {
+    todas: ['Todos', () => true],
+    resp: ['Responderam', p => p.status === 'respondeu'],
+    site: ['Fizeram a consulta', p => !!p.consultou_em],
+    marc: ['Reunião marcada', p => p.status === 'reuniao_marcada'],
+    feita: ['Reunião feita', p => p.status === 'reuniao_feita'],
+    cli: ['Clientes', p => p.status === 'cliente'],
+    retorno: ['Retorno para hoje', p => p.proximo_em && p.proximo_em <= hojeK() && p.status !== 'cliente'],
+  };
+
   $('#visao').addEventListener('click', ev => {
     const b = ev.target.closest('[data-v]'); if (!b) return;
     visao = b.dataset.v;
     document.querySelectorAll('#visao button').forEach(x => x.classList.toggle('on', x === b));
-    $('#vconsulta').hidden = visao !== 'consulta'; $('#vprosp').hidden = visao !== 'prosp';
+    $('#vconsulta').hidden = visao !== 'consulta'; $('#vprosp').hidden = visao === 'consulta';
     $('#bcsv').hidden = visao !== 'consulta';
-    if (visao === 'prosp') carregaP().catch(e => toast(e.message));
+    paba = 'todas'; pmax = 100; pform = null;
+    for (const id of ['ppiso', 'psetor', 'bnova', 'bcola']) $('#' + id).hidden = visao === 'leads';
+    if (visao !== 'consulta') { if (P) desenhaP(); carregaP().catch(e => toast(e.message)); }
   });
 
   // O universo é toda empresa que o Garimpeiro calculou, mais as que entraram à mão. Quem ainda não tem
@@ -574,8 +591,10 @@ select.cp{cursor:pointer}
   let ppiso = -1, psetor = '', pmax = 100;
 
   function desenhaP() {
-    const L = P.prospectos, cont = c => L.reduce((s, p) => s + p.toques.filter(t => t.canal === c).length, 0);
-    $('#nvp').textContent = L.length;
+    const T = P.prospectos, LD = T.filter(eLead);
+    $('#nvp').textContent = T.length; $('#nvl').textContent = LD.length;
+    if (visao === 'leads') return desenhaL(LD, T);
+    const L = T, cont = c => L.reduce((s, p) => s + p.toques.filter(t => t.canal === c).length, 0);
     const abord = L.filter(p => p.toques.length), resp = L.filter(p => ['respondeu', 'reuniao_marcada', 'reuniao_feita', 'cliente'].includes(p.status));
     const reun = L.filter(p => ['reuniao_marcada', 'reuniao_feita', 'cliente'].includes(p.status)), cli = L.filter(p => p.status === 'cliente').length;
     const site = L.filter(p => p.consultou_em).length;
@@ -593,6 +612,24 @@ select.cp{cursor:pointer}
     const lista = F.filter(pgrupos[paba][1]).filter(p => !t || [p.empresa, p.fantasia, p.contato, p.email, p.orgao, p.setor, p.local].some(x => (x || '').toLowerCase().includes(t)) || (td.length > 2 && (p.cnpj || '').includes(td)));
     $('#pregs').innerHTML = lista.length ? lista.slice(0, pmax).map(plinha).join('') + (lista.length > pmax ? `<button class="mais" data-mais>Mostrar mais ${Math.min(100, lista.length - pmax)} de ${lista.length - pmax} restantes</button>` : '') : `<div class="vazio-livro"><b>${L.length ? 'Nada por aqui.' : 'A lista de prospecção está vazia.'}</b>${L.length ? 'Nenhuma empresa nesta seleção.' : 'O Garimpeiro ainda não calculou nenhuma empresa.'}</div>`;
     $('#prod').textContent = `${lista.length} de ${L.length} empresas · ordenadas pela estimativa · valores de uso interno, estimados com dados públicos`;
+    desenhaForm();
+  }
+
+  function desenhaL(L, T) {
+    const n = f => L.filter(f).length, reun = n(p => ['reuniao_marcada', 'reuniao_feita'].includes(p.status)), cli = n(p => p.status === 'cliente');
+    const soma = L.reduce((t, p) => t + (p.valor || 0), 0), pot = L.reduce((t, p) => t + (p.potencial || p.valor || 0), 0);
+    const abord = T.filter(p => p.toques.length).length, ret = n(lgrupos.retorno[1]);
+    $('#pnums').innerHTML = `
+      <div><b>${L.length}</b><span>${L.length === 1 ? 'Lead' : 'Leads'}</span><small>${abord ? 'de ' + abord + (abord === 1 ? ' empresa abordada' : ' empresas abordadas') : 'nenhuma empresa abordada ainda'}</small></div>
+      <div><b>${curto(soma).replace('R$ ', '')}</b><span>Estimativa somada (R$)</span><small>${L.length ? 'até ' + curto(pot) + ' olhando 5 anos' : 'soma das empresas que viraram lead'}</small></div>
+      <div><b>${reun}</b><span>${reun === 1 ? 'Reunião' : 'Reuniões'}</span><small>${n(lgrupos.marc[1])} a fazer · ${n(lgrupos.feita[1])} já ${n(lgrupos.feita[1]) === 1 ? 'feita' : 'feitas'}</small></div>
+      <div><b>${cli}</b><span>${cli === 1 ? 'Cliente' : 'Clientes'}</span><small>${ret ? ret + ' com retorno para hoje' : 'nenhum retorno para hoje'}</small></div>`;
+    if (!lgrupos[paba]) paba = 'todas';
+    $('#pabas').innerHTML = Object.entries(lgrupos).map(([k, [nome, f]]) => `<button data-aba="${k}" class="${k === paba ? 'on' : ''}">${nome}<em>${n(f)}</em></button>`).join('');
+    const t = ptermo.toLowerCase(), td = ptermo.replace(/\D/g, '');
+    const lista = L.filter(lgrupos[paba][1]).filter(p => !t || [p.empresa, p.fantasia, p.contato, p.email, p.orgao, p.setor, p.local].some(x => (x || '').toLowerCase().includes(t)) || (td.length > 2 && (p.cnpj || '').includes(td)));
+    $('#pregs').innerHTML = lista.length ? lista.slice(0, pmax).map(plinha).join('') : `<div class="vazio-livro"><b>${L.length ? 'Nada por aqui.' : 'Nenhum lead ainda.'}</b>${L.length ? 'Nenhum lead nesta seleção.' : 'Uma empresa da Prospecção entra aqui quando responde, marca reunião ou faz a consulta no site.'}</div>`;
+    $('#prod').textContent = `${lista.length} de ${L.length} leads · empresas da Prospecção com contato positivo · ordenadas pela estimativa`;
     desenhaForm();
   }
 
