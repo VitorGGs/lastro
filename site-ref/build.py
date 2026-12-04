@@ -1,4 +1,4 @@
-"""Gera o site da Praxe (pasta site/) a partir dos textos em site-ref/artigos/.
+"""Gera o site da Praxe (pasta docs/, publicada pelo GitHub Pages) a partir dos textos em site-ref/artigos/.
 
 Uso: python3 site-ref/build.py
 Cada artigo é um arquivo .html em site-ref/artigos/ que começa com um comentário JSON:
@@ -8,7 +8,7 @@ e segue com o corpo em HTML (h2, p, ul, table...). O sumário é montado a parti
 import json, pathlib, re, html
 
 REF = pathlib.Path(__file__).resolve().parent
-SITE = REF.parent / "site"
+SITE = REF.parent / "docs"
 URL = "https://praxeconsultoria.com.br"
 EMAIL = "contato@praxeconsultoria.com.br"
 MESES = "jan fev mar abr mai jun jul ago set out nov dez".split()
