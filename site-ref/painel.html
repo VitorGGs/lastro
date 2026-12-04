@@ -1,0 +1,421 @@
+<!doctype html>
+<!-- Painel interno de leads da consulta gratuita. Página sem dados: tudo vem da função praxe-painel (Supabase) depois do código pessoal.
+     build.py copia este arquivo para docs/painel/index.html. Fica fora do menu, do sitemap e dos buscadores. -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Livro de leads · Praxe</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papel:#f3f0e8; --folha:#fbfaf6; --tinta:#1d1c1a; --tinta2:#6b675e; --linha:#d9d4c6; --linha2:#e8e4d8;
+  --carimbo:#b3402a; --verde:#2e6b4a; --ambar:#9a6a12; --azul:#2f5aa8; --cinza:#8b877d;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace; --sans:"IBM Plex Sans",system-ui,sans-serif; --serif:"IBM Plex Serif",Georgia,serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:light}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left)) 80px}
+[hidden]{display:none!important}
+
+/* entrada */
+.porta{min-height:100dvh;display:grid;place-items:center;padding:24px}
+.porta form{width:min(420px,100%);background:var(--folha);border:1px solid var(--linha);padding:34px 30px 28px;position:relative}
+.porta form::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--carimbo)}
+.porta h1{font:500 26px/1.15 var(--serif);margin:0 0 6px;letter-spacing:-.01em}
+.porta p{margin:0 0 22px;color:var(--tinta2);font-size:14.5px}
+.porta label{display:block;font:600 11.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--tinta2);margin-bottom:8px}
+.porta input{width:100%;font:500 16px/1 var(--mono);padding:13px 12px;border:1px solid var(--tinta);background:#fff;border-radius:0;outline:none}
+.porta input:focus{box-shadow:3px 3px 0 var(--tinta)}
+.porta button{margin-top:14px;width:100%;border:0;background:var(--tinta);color:var(--folha);font:600 14px/1 var(--sans);padding:15px;cursor:pointer}
+.porta button:disabled{opacity:.55;cursor:wait}
+.porta .err{min-height:20px;margin-top:10px;font-size:13.5px;color:var(--carimbo)}
+
+/* topo */
+.topo{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;padding:30px 0 18px;border-bottom:2px solid var(--tinta)}
+.topo h1{font:500 30px/1.05 var(--serif);margin:0;letter-spacing:-.015em}
+.topo h1 i{font-weight:400;color:var(--tinta2)}
+.topo .sub{font:400 12.5px/1.4 var(--mono);color:var(--tinta2);margin-top:6px}
+.topo .acoes{display:flex;gap:8px;align-items:center;font:400 12.5px/1 var(--mono);color:var(--tinta2)}
+.lnk{background:none;border:1px solid var(--linha);padding:8px 11px;font:500 12.5px/1 var(--mono);cursor:pointer;color:var(--tinta);text-decoration:none}
+.lnk:hover{border-color:var(--tinta)}
+.pulso{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--verde);margin-right:6px;vertical-align:1px}
+.pulso.off{background:var(--carimbo)}
+
+/* números */
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--linha)}
+.nums div{padding:18px 18px 16px 0;border-right:1px solid var(--linha2)}
+.nums div+div{padding-left:18px}
+.nums div:last-child{border-right:0}
+.nums b{display:block;font:500 34px/1 var(--mono);letter-spacing:-.03em}
+.nums span{display:block;font:600 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--tinta2);margin-top:8px}
+.nums small{display:block;font-size:12.5px;color:var(--tinta2);margin-top:3px}
+
+/* máquinas */
+.maq{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-bottom:1px solid var(--linha);font-size:13.5px}
+.maq div{padding:13px 16px 13px 0;border-right:1px solid var(--linha2)}
+.maq div+div{padding-left:16px}
+.maq div:last-child{border-right:0}
+.maq h3{font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--tinta2);margin:0 0 7px}
+.maq p{margin:0;line-height:1.4}
+.maq p small{display:block;color:var(--tinta2);font-size:12.5px;margin-top:2px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:var(--cinza)}
+.dot.ok{background:var(--verde)}.dot.bad{background:var(--carimbo)}.dot.warn{background:var(--ambar)}
+
+/* filtros */
+.barra{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:18px 0 12px}
+.abas{display:flex;flex-wrap:wrap;border:1px solid var(--tinta)}
+.abas button{background:none;border:0;border-right:1px solid var(--tinta);padding:9px 13px;font:500 13px/1 var(--sans);cursor:pointer;white-space:nowrap}
+.abas button:last-child{border-right:0}
+.abas button em{font:500 12px/1 var(--mono);font-style:normal;color:var(--tinta2);margin-left:5px}
+.abas button.on{background:var(--tinta);color:var(--folha)}
+.abas button.on em{color:#bdb8aa}
+.busca{flex:1;min-width:180px;border:1px solid var(--linha);background:var(--folha);padding:9px 12px;font:400 14px/1 var(--sans);outline:none;border-radius:0}
+.busca:focus{border-color:var(--tinta)}
+.chk{font:400 12.5px/1 var(--mono);color:var(--tinta2);display:flex;gap:6px;align-items:center;cursor:pointer;white-space:nowrap}
+
+/* livro */
+.livro{background:var(--folha);border:1px solid var(--linha)}
+.cab,.reg>.lin{display:grid;grid-template-columns:92px minmax(0,2.1fr) minmax(0,1.8fr) 150px 150px 150px;gap:0 16px;align-items:start;padding:0 16px}
+.cab{font:600 10.5px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--tinta2);padding-top:12px;padding-bottom:10px;border-bottom:1px solid var(--tinta)}
+.cab .r{text-align:right}
+.reg{border-bottom:1px solid var(--linha2)}
+.reg:last-child{border-bottom:0}
+.reg>.lin{padding-top:13px;padding-bottom:13px;cursor:pointer}
+.reg>.lin:hover{background:#f6f3ea}
+.reg.novo>.lin{box-shadow:inset 4px 0 0 var(--carimbo)}
+.reg.teste{opacity:.6}
+.dt{font:500 13px/1.35 var(--mono)}
+.dt small{display:block;color:var(--tinta2);font-weight:400}
+.emp b{display:block;font-weight:600;font-size:15px;line-height:1.3}
+.emp span{font:400 12.5px/1.5 var(--mono);color:var(--tinta2)}
+.tagn{display:inline-block;font:600 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--carimbo);border:1px solid var(--carimbo);padding:3px 5px;margin-left:8px;vertical-align:2px;transform:rotate(-2deg)}
+.tagt{color:var(--tinta2);border-color:var(--cinza);transform:none}
+.ctt{font-size:14px;line-height:1.4}
+.ctt span{display:block;font-size:13px;color:var(--tinta2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.val{text-align:right;font:500 16px/1.2 var(--mono);letter-spacing:-.02em}
+.val small{display:block;font:400 11.5px/1.4 var(--mono);color:var(--tinta2);letter-spacing:0}
+.val.vazio{color:var(--tinta2);font-weight:400;font-size:13px}
+.org{font-size:13.5px;line-height:1.35}
+.org small{display:block;color:var(--tinta2);font-size:12.5px}
+.sit select{width:100%;appearance:none;-webkit-appearance:none;border:1px solid var(--linha);border-radius:0;padding:7px 24px 7px 9px;font:500 13px/1.2 var(--sans);cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%231d1c1a' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right 8px center}
+.sit select[data-s=novo]{border-color:var(--azul);color:var(--azul)}
+.sit select[data-s=analise_pendente]{border-color:var(--ambar);color:var(--ambar)}
+.sit select[data-s=analise_manual]{border-color:var(--carimbo);color:var(--carimbo)}
+.sit select[data-s=agendado],.sit select[data-s=cliente]{border-color:var(--verde);color:var(--verde)}
+.sit select[data-s=descartado]{color:var(--tinta2)}
+.sit small{display:block;font:400 11.5px/1.4 var(--mono);color:var(--tinta2);margin-top:5px}
+
+/* ficha aberta */
+.fic{display:none;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:26px;padding:4px 16px 20px 124px}
+.reg.ab .fic{display:grid}
+.reg.ab>.lin{background:#f6f3ea}
+.fic h4{font:600 10.5px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--tinta2);margin:0 0 8px}
+.fic dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:13.5px}
+.fic dt{color:var(--tinta2)}.fic dd{margin:0;overflow-wrap:anywhere}
+.fic .bts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.fic textarea{width:100%;min-height:86px;border:1px solid var(--linha);background:#fff;padding:10px 11px;font:400 14px/1.45 var(--sans);resize:vertical;outline:none;border-radius:0}
+.fic textarea:focus{border-color:var(--tinta)}
+.fic .salvo{font:400 12px/1 var(--mono);color:var(--tinta2);margin-top:6px;min-height:14px}
+
+.vazio-livro{padding:54px 24px;text-align:center;color:var(--tinta2)}
+.vazio-livro b{display:block;font:500 21px/1.2 var(--serif);color:var(--tinta);margin-bottom:6px}
+.rod{font:400 12px/1.6 var(--mono);color:var(--tinta2);padding-top:16px}
+.aviso{background:#fff7e0;border:1px solid #e0c98a;padding:11px 14px;margin-top:16px;font-size:13.5px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--tinta);color:var(--folha);padding:11px 16px;font-size:13.5px;z-index:9;max-width:90vw}
+
+@media(max-width:1020px){
+  .nums,.maq{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nums div:nth-child(2),.maq div:nth-child(2){border-right:0}
+  .nums div:nth-child(3),.maq div:nth-child(3){padding-left:0}
+  .nums div:nth-child(-n+2),.maq div:nth-child(-n+2){border-bottom:1px solid var(--linha2)}
+  .cab{display:none}
+  .reg>.lin{grid-template-columns:minmax(0,1fr) auto;gap:8px 14px}
+  .reg>.lin .dt{grid-column:1/-1;display:flex;gap:8px}
+  .reg>.lin .dt small{display:inline}
+  .reg>.lin .ctt{grid-column:1}.reg>.lin .org{grid-column:1}.reg>.lin .sit{grid-column:1/-1}
+  .reg>.lin .val{grid-row:2;grid-column:2}
+  .fic{grid-template-columns:minmax(0,1fr);padding-left:16px}
+}
+@media(max-width:560px){
+  .topo h1{font-size:25px}.nums b{font-size:27px}
+  .abas{width:100%;overflow-x:auto;flex-wrap:nowrap}.abas button{flex:none}
+}
+</style>
+</head>
+<body>
+
+<div class="porta" id="porta" hidden>
+  <form id="fporta" autocomplete="off">
+    <h1>Livro de leads</h1>
+    <p>Uso interno da Praxe. Digite o seu código pessoal de acesso.</p>
+    <label for="cod">Código</label>
+    <input id="cod" type="password" inputmode="text" autocapitalize="off" spellcheck="false" placeholder="praxe-…" required>
+    <button id="bporta">Abrir</button>
+    <div class="err" id="eporta" role="alert"></div>
+  </form>
+</div>
+
+<div class="wrap" id="app" hidden>
+  <header class="topo">
+    <div>
+      <h1>Livro de leads <i>· consulta gratuita</i></h1>
+      <div class="sub"><span class="pulso" id="pulso"></span><span id="quando">carregando…</span></div>
+    </div>
+    <div class="acoes">
+      <span id="quem"></span>
+      <button class="lnk" id="bavisos" hidden>Avisar neste navegador</button>
+      <button class="lnk" id="bcsv">Baixar planilha</button>
+      <button class="lnk" id="bsair">Sair</button>
+    </div>
+  </header>
+
+  <section class="nums" id="nums"></section>
+  <section class="maq" id="maq"></section>
+  <div id="alerta"></div>
+
+  <div class="barra">
+    <div class="abas" id="abas"></div>
+    <input class="busca" id="busca" type="search" placeholder="Buscar empresa, pessoa, e-mail ou CNPJ">
+    <label class="chk"><input type="checkbox" id="vert"> mostrar testes</label>
+  </div>
+
+  <section class="livro">
+    <div class="cab"><span>Entrada</span><span>Empresa</span><span>Contato</span><span class="r">Estimativa</span><span>Base</span><span>Situação</span></div>
+    <div id="regs"></div>
+  </section>
+  <div class="rod" id="rod"></div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(() => {
+  const API = 'https://tfvukhqkebdulwizhanv.supabase.co/functions/v1/praxe-painel';
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const TZ = 'America/Sao_Paulo';
+  const SIT = { novo: 'Novo', analise_pendente: 'Na fila do robô', analise_manual: 'Análise à mão', agendado: 'Conversa agendada', cliente: 'Virou cliente', descartado: 'Descartado' };
+  const ETAPAS = 5;
+  let codigo = localStorage.getItem('praxe_painel_cod') || '';
+  let D = null, aba = 'todos', termo = '', verTestes = false, abertos = new Set(), timer = null, ultimaOk = 0;
+  let vistoAte = localStorage.getItem('praxe_painel_visto') || '';   // leads depois disso aparecem como "novo"
+  let conhecidos = null;                                              // ids já vistos nesta sessão (para o aviso do navegador)
+
+  const cnpj = d => d.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, '$1.$2.$3/$4-$5');
+  const reais = v => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
+  const curto = v => v >= 1e6 ? 'R$ ' + (v / 1e6).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' mi' : v >= 1000 ? 'R$ ' + Math.round(v / 1000).toLocaleString('pt-BR') + ' mil' : reais(v);
+  const dia = iso => new Date(iso).toLocaleDateString('pt-BR', { timeZone: TZ, day: '2-digit', month: '2-digit' });
+  const hora = iso => new Date(iso).toLocaleTimeString('pt-BR', { timeZone: TZ, hour: '2-digit', minute: '2-digit' });
+  const diaHora = iso => dia(iso) + ' às ' + hora(iso);
+  const chaveDia = d => new Date(d).toLocaleDateString('en-CA', { timeZone: TZ });
+  function quandoRel(iso) {
+    const h = chaveDia(Date.now()), k = chaveDia(iso), ontem = chaveDia(Date.now() - 864e5);
+    return k === h ? 'hoje' : k === ontem ? 'ontem' : dia(iso);
+  }
+  function fone(t) { const d = t.replace(/\D/g, ''); return d.length >= 10 ? `(${d.slice(-11, -9) || d.slice(0, 2)}) ${d.slice(-9, -4)}-${d.slice(-4)}` : t; }
+  function toast(m) { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 3200); }
+
+  async function chama(corpo) {
+    const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ codigo, ...corpo }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { const e = new Error(j.erro || 'Falha na consulta.'); e.status = r.status; throw e; }
+    return j;
+  }
+
+  // ---------- entrada ----------
+  function porta(msg) {
+    clearInterval(timer); $('#app').hidden = true; $('#porta').hidden = false; $('#eporta').textContent = msg || ''; $('#cod').value = ''; $('#cod').focus();
+  }
+  $('#fporta').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    codigo = $('#cod').value.trim(); $('#bporta').disabled = true; $('#eporta').textContent = '';
+    try { await carrega(true); localStorage.setItem('praxe_painel_cod', codigo); }
+    catch (e) { $('#eporta').textContent = e.status === 401 ? 'Código não reconhecido.' : 'Não consegui falar com o servidor. Tente de novo.'; }
+    $('#bporta').disabled = false;
+  });
+  $('#bsair').onclick = () => { localStorage.removeItem('praxe_painel_cod'); codigo = ''; D = null; porta(); };
+
+  // ---------- dados ----------
+  async function carrega(primeira) {
+    const j = await chama({ acao: 'listar' });
+    const reaisIds = j.leads.filter(l => !l.teste).map(l => l.id);
+    if (conhecidos) {
+      const novos = j.leads.filter(l => !l.teste && !conhecidos.has(l.id));
+      if (novos.length) avisa(novos);
+    }
+    conhecidos = new Set(reaisIds);
+    D = j; ultimaOk = Date.now();
+    $('#porta').hidden = true; $('#app').hidden = false;
+    desenha();
+    if (primeira) { clearInterval(timer); timer = setInterval(() => document.hidden || carrega().catch(falhou), 60000); }
+  }
+  function falhou(e) { if (e.status === 401) return porta('Seu código deixou de valer. Peça um novo.'); $('#pulso').classList.add('off'); $('#quando').textContent = 'sem conexão desde ' + hora(ultimaOk) + ' · tentando de novo'; }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && D && Date.now() - ultimaOk > 30000) carrega().catch(falhou); });
+
+  function avisa(novos) {
+    const l = novos[0], txt = novos.length > 1 ? novos.length + ' leads novos na consulta' : 'Lead novo: ' + (l.empresa || cnpj(l.cnpj));
+    toast(txt); document.title = '(' + novos.length + ') Livro de leads · Praxe';
+    if ('Notification' in window && Notification.permission === 'granted') new Notification('Praxe · consulta gratuita', { body: txt });
+  }
+  window.addEventListener('focus', () => document.title = 'Livro de leads · Praxe');
+  if ('Notification' in window && Notification.permission === 'default') {
+    $('#bavisos').hidden = false;
+    $('#bavisos').onclick = async () => { const p = await Notification.requestPermission(); $('#bavisos').hidden = true; toast(p === 'granted' ? 'Pronto. Com esta página aberta, lead novo vira aviso.' : 'Aviso do navegador ficou desligado.'); };
+  }
+
+  // ---------- desenho ----------
+  const ehNovo = l => !l.teste && l.criado_em > vistoAte;
+  const grupos = {
+    todos: ['Todos', () => true],
+    base: ['Com valor', l => l.encontrado && (l.valor || 0) >= 2000],
+    fila: ['Fila do robô', l => l.status === 'analise_pendente'],
+    mao: ['Análise à mão', l => l.status === 'analise_manual'],
+    conversa: ['Em conversa', l => l.status === 'agendado' || l.status === 'cliente'],
+  };
+
+  function desenha() {
+    const todos = D.leads.filter(l => verTestes || !l.teste), reaisL = D.leads.filter(l => !l.teste), nTeste = D.leads.length - reaisL.length;
+    $('#quem').textContent = D.quem;
+    $('#pulso').classList.remove('off');
+    $('#quando').textContent = 'atualizado às ' + hora(D.agora) + ' · renova sozinho a cada minuto';
+
+    // números
+    const comValor = reaisL.filter(grupos.base[1]), soma = comValor.reduce((s, l) => s + l.valor, 0), pot = comValor.reduce((s, l) => s + (l.potencial || l.valor), 0);
+    const fila = reaisL.filter(grupos.fila[1]), mao = reaisL.filter(grupos.mao[1]);
+    const h = chaveDia(Date.now()), sem = Date.now() - 7 * 864e5;
+    const hoje = reaisL.filter(l => chaveDia(l.criado_em) === h).length, semana = reaisL.filter(l => new Date(l.criado_em) > sem).length;
+    const espera = fila.concat(mao).map(l => l.criado_em).sort()[0];
+    $('#nums').innerHTML = `
+      <div><b>${reaisL.length}</b><span>Leads</span><small>${hoje} hoje · ${semana} em 7 dias</small></div>
+      <div><b>${comValor.length}</b><span>Com valor na base</span><small>${comValor.length ? curto(soma) + ' estimados' : 'nenhum por enquanto'}</small></div>
+      <div><b>${fila.length + mao.length}</b><span>Aguardando análise</span><small>${fila.length} no robô · ${mao.length} à mão${espera ? ' · mais antigo de ' + quandoRel(espera) : ''}</small></div>
+      <div><b>${comValor.length ? curto(pot).replace('R$ ', '') : '0'}</b><span>Potencial em 5 anos (R$)</span><small>soma dos leads com valor</small></div>`;
+
+    // máquinas
+    const robo = (r, nome, rotina) => {
+      if (!r) return `<div><h3>${nome}</h3><p><span class="dot"></span>Sem sinal ainda<small>${rotina}</small></p></div>`;
+      const ok = r.resultado === 'success', cls = ok ? 'ok' : r.resultado === 'cancelled' ? 'warn' : 'bad';
+      const txt = ok ? 'Rodou bem' : r.resultado === 'cancelled' ? 'Rodada cancelada' : 'Falhou';
+      return `<div><h3>${nome}</h3><p><span class="dot ${cls}"></span>${txt} ${quandoRel(r.em)} às ${hora(r.em)}<small>${rotina}${r.url ? ` · <a href="${esc(r.url)}" target="_blank" rel="noopener">ver rodada</a>` : ''}</small></p></div>`;
+    };
+    const naFilaEmail = reaisL.filter(l => l.proximo_email_em && !l.descadastrado_em && !l.email_enviado).length;
+    $('#maq').innerHTML =
+      robo(D.robos && D.robos.sob_demanda, 'Robô da fila', 'dias úteis às 10h, calcula quem ficou fora da base') +
+      robo(D.robos && D.robos.garimpeiro, 'Garimpeiro', 'aumenta a base de empresas') +
+      `<div><h3>Base da consulta</h3><p><span class="dot ok"></span>${D.base.empresas.toLocaleString('pt-BR')} empresas<small>${D.base.atualizada ? 'última carga em ' + D.base.atualizada.split('-').reverse().slice(0, 2).join('/') : ''}</small></p></div>` +
+      `<div><h3>E-mails ao lead</h3><p><span class="dot ${D.email_ligado ? 'ok' : 'warn'}"></span>${D.email_ligado ? 'Ligados' : 'Desligados (falta o Resend)'}<small>${D.email_ligado ? 'sequência de 5 mensagens' : (naFilaEmail === 1 ? '1 lead esperando' : naFilaEmail + ' leads esperando') + ' o primeiro e-mail'}</small></p></div>`;
+
+    // atraso prometido: 2 dias úteis
+    const velho = fila.concat(mao).filter(l => Date.now() - new Date(l.criado_em) > 2 * 864e5).length;
+    $('#alerta').innerHTML = velho ? `<div class="aviso"><span><b>${velho === 1 ? '1 consulta esperando' : velho + ' consultas esperando'} há mais de dois dias.</b> O site promete resposta em dois dias úteis.</span></div>` : '';
+
+    // abas
+    $('#abas').innerHTML = Object.entries(grupos).map(([k, [n, f]]) => `<button data-aba="${k}" class="${k === aba ? 'on' : ''}">${n}<em>${todos.filter(f).length}</em></button>`).join('');
+    $('#vert').closest('label').hidden = !nTeste;
+
+    // registros
+    const t = termo.toLowerCase(), td = termo.replace(/\D/g, '');
+    const lista = todos.filter(grupos[aba][1]).filter(l => !t || [l.empresa, l.nome, l.email, l.cargo].some(x => (x || '').toLowerCase().includes(t)) || (td.length > 2 && l.cnpj.includes(td)));
+    $('#regs').innerHTML = lista.length ? lista.map(linha).join('') : `<div class="vazio-livro"><b>${reaisL.length || termo || aba !== 'todos' ? 'Nada por aqui.' : 'Nenhum lead ainda.'}</b>${!reaisL.length && nTeste && !verTestes ? `Por enquanto só ${nTeste === 1 ? 'existe 1 registro' : 'existem ' + nTeste + ' registros'} de teste. Quando alguém consultar um CNPJ no site, aparece nesta página.` : termo ? 'Nenhum registro bate com a busca.' : 'Quando alguém consultar um CNPJ no site, aparece nesta página.'}</div>`;
+    $('#rod').textContent = `${lista.length} de ${todos.length} registros${nTeste && !verTestes ? ' · ' + nTeste + (nTeste === 1 ? ' teste escondido' : ' testes escondidos') : ''} · horários de Brasília`;
+  }
+
+  function linha(l) {
+    const temValor = l.encontrado && (l.valor || 0) >= 2000;
+    const val = temValor ? `<div class="val">${reais(l.valor)}<small>5 anos: ${curto(l.potencial || l.valor)}</small></div>`
+      : l.encontrado ? `<div class="val vazio">menos de R$ 2 mil</div>` : `<div class="val vazio">${l.status === 'analise_pendente' ? 'a calcular' : 'sem valor'}</div>`;
+    const base = l.encontrado
+      ? (l.analise_obs === 'calculado pelo robô' ? `Entrou pela fila<small>robô calculou ${l.analisado_em ? quandoRel(l.analisado_em) : ''}</small>` : `Estava na base<small>viu o valor na hora</small>`)
+      : l.status === 'analise_manual' ? `Fora da base<small>${esc(l.analise_obs || 'robô não achou valor')}</small>`
+      : l.status === 'analise_pendente' ? `Fora da base<small>na fila do robô</small>` : `Fora da base<small>${esc(l.analise_obs || '')}</small>`;
+    const em = l.descadastrado_em ? 'saiu da lista de e-mails' : l.email_enviado ? `e-mail ${l.email_enviado.etapa} de ${ETAPAS} enviado` : 'nenhum e-mail enviado';
+    const o = l.origem || {}, veio = o.utm_source ? [o.utm_source, o.utm_medium, o.utm_campaign].filter(Boolean).join(' / ') : o.gclid ? 'anúncio Google' : o.referrer ? o.referrer.replace(/^https?:\/\/(www\.)?/, '').split('/')[0] : 'direto';
+    const tel = (l.telefone || '').replace(/\D/g, ''), zap = tel ? 'https://wa.me/' + (tel.length <= 11 ? '55' : '') + tel : '';
+    return `<article class="reg${ehNovo(l) ? ' novo' : ''}${l.teste ? ' teste' : ''}${abertos.has(l.id) ? ' ab' : ''}" data-id="${l.id}">
+      <div class="lin">
+        <div class="dt">${dia(l.criado_em)}<small>${hora(l.criado_em)}</small></div>
+        <div class="emp"><b>${esc(l.empresa || 'Empresa sem nome')}${ehNovo(l) ? '<span class="tagn">novo</span>' : ''}${l.teste ? '<span class="tagn tagt">teste</span>' : ''}</b><span>${cnpj(l.cnpj)}</span></div>
+        <div class="ctt">${esc(l.nome)}${l.cargo ? ' · ' + esc(l.cargo) : ''}<span>${esc(l.email)}${tel ? ' · ' + esc(fone(tel)) : ''}</span></div>
+        ${val}
+        <div class="org">${base}</div>
+        <div class="sit"><select data-s="${l.status}" aria-label="Situação">${Object.entries(SIT).map(([k, n]) => `<option value="${k}"${k === l.status ? ' selected' : ''}>${n}</option>`).join('')}</select><small>${em}</small></div>
+      </div>
+      <div class="fic">
+        <div>
+          <h4>Ficha</h4>
+          <dl>
+            <dt>Entrou</dt><dd>${diaHora(l.criado_em)}</dd>
+            <dt>Veio de</dt><dd>${esc(veio)}</dd>
+            <dt>E-mail</dt><dd>${esc(l.email)}</dd>
+            ${tel ? `<dt>Telefone</dt><dd>${esc(fone(tel))}</dd>` : ''}
+            ${l.analise_obs ? `<dt>Robô</dt><dd>${esc(l.analise_obs)}${l.analisado_em ? ' (' + diaHora(l.analisado_em) + ')' : ''}</dd>` : ''}
+            <dt>Sequência</dt><dd>${em}${l.proximo_email_em && !l.descadastrado_em ? ' · próximo previsto para ' + diaHora(l.proximo_email_em) : ''}</dd>
+          </dl>
+          <div class="bts">
+            <a class="lnk" href="mailto:${esc(l.email)}">Escrever e-mail</a>
+            ${zap ? `<a class="lnk" href="${zap}" target="_blank" rel="noopener">WhatsApp</a>` : ''}
+            <button class="lnk" data-copia="${l.cnpj}">Copiar CNPJ</button>
+          </div>
+        </div>
+        <div>
+          <h4>Anotação</h4>
+          <textarea placeholder="O que foi combinado, quem atendeu, próximo passo…">${esc(l.nota || '')}</textarea>
+          <div class="salvo">${l.nota_por ? 'por ' + esc(l.nota_por) + ', ' + diaHora(l.nota_em) : 'grava sozinho ao sair do campo'}</div>
+        </div>
+      </div>
+    </article>`;
+  }
+
+  // ---------- interação ----------
+  document.addEventListener('click', ev => {
+    const a = ev.target.closest('[data-aba]');
+    if (a) { aba = a.dataset.aba; desenha(); return; }
+    const c = ev.target.closest('[data-copia]');
+    if (c) { navigator.clipboard?.writeText(c.dataset.copia); toast('CNPJ copiado.'); return; }
+    const lin = ev.target.closest('.reg>.lin');
+    if (lin && !ev.target.closest('select,a,button')) {
+      const r = lin.parentElement, id = r.dataset.id;
+      abertos.has(id) ? abertos.delete(id) : abertos.add(id);
+      r.classList.toggle('ab');
+    }
+  });
+  $('#regs').addEventListener('change', async ev => {
+    const reg = ev.target.closest('.reg'); if (!reg) return;
+    const l = D.leads.find(x => x.id === reg.dataset.id);
+    if (ev.target.matches('select')) {
+      const antes = l.status, novo = ev.target.value;
+      try { await chama({ acao: 'atualizar', id: l.id, status: novo }); l.status = novo; toast('Situação gravada: ' + SIT[novo] + '.'); }
+      catch (e) { ev.target.value = antes; toast(e.message); }
+      desenha();
+    } else if (ev.target.matches('textarea')) {
+      const s = reg.querySelector('.salvo');
+      try { await chama({ acao: 'atualizar', id: l.id, nota: ev.target.value }); l.nota = ev.target.value.trim(); l.nota_por = D.quem; l.nota_em = new Date().toISOString(); s.textContent = 'gravado agora'; }
+      catch (e) { s.textContent = 'não gravou: ' + e.message; }
+    }
+  });
+  $('#busca').addEventListener('input', ev => { termo = ev.target.value.trim(); desenha(); });
+  $('#vert').addEventListener('change', ev => { verTestes = ev.target.checked; desenha(); });
+  $('#bcsv').onclick = () => {
+    const cols = ['criado_em', 'empresa', 'cnpj', 'nome', 'cargo', 'email', 'telefone', 'encontrado', 'valor', 'potencial', 'status', 'nota'];
+    const q = v => '"' + String(v ?? '').replace(/"/g, '""').replace(/^([=+\-@])/, "'$1") + '"';
+    const csv = '﻿' + cols.join(';') + '\n' + D.leads.filter(l => !l.teste).map(l => cols.map(c => q(c === 'criado_em' ? diaHora(l[c]) : c === 'status' ? SIT[l[c]] : c === 'encontrado' ? (l[c] ? 'na base' : 'fora da base') : l[c])).join(';')).join('\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'leads-praxe-' + chaveDia(Date.now()) + '.csv'; a.click();
+  };
+  // ao sair, o que está na tela passa a contar como visto
+  window.addEventListener('pagehide', () => { if (D && D.leads[0]) localStorage.setItem('praxe_painel_visto', D.leads[0].criado_em); });
+  if (!vistoAte) vistoAte = '9';   // primeira visita: nada é marcado como novo
+
+  // ---------- início ----------
+  if (codigo) carrega(true).catch(e => porta(e.status === 401 ? 'Seu código deixou de valer. Peça um novo.' : 'Não consegui falar com o servidor. Tente de novo.'));
+  else porta();
+})();
+</script>
+</body>
+</html>

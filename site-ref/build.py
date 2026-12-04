@@ -332,6 +332,12 @@ def build_consulta():
     (SITE / "privacidade" / "index.html").write_text(head("Política de Privacidade | Praxe Consultoria", "Como a Praxe Consultoria trata os dados informados no site.", "privacidade/", "../") + header("../") + pv + "\n" + footer("../") + "</body>\n</html>\n")
 
 
+def build_painel():
+    """Painel interno de leads (/painel/): página sem dados, fora do menu, do sitemap e dos buscadores. Os dados só vêm da função praxe-painel com código pessoal."""
+    (SITE / "painel").mkdir(exist_ok=True)
+    (SITE / "painel" / "index.html").write_text((REF / "painel.html").read_text())
+
+
 def build_misc(arts):
     hoje = max(a.get("mod", a["date"]) for a in arts)
     urls = [("", hoje, "1.0"), ("consulta/", hoje, "0.9"), ("blog/", hoje, "0.8"), ("privacidade/", hoje, "0.2")] + [(f'blog/{a["slug"]}.html', a.get("mod", a["date"]), "0.7") for a in arts]
@@ -379,5 +385,6 @@ if __name__ == "__main__":
     build_blog_index(arts)
     build_home(arts)
     build_consulta()
+    build_painel()
     build_misc(arts)
     print("ok:", len(arts), "artigos ->", [a["slug"] for a in arts])
