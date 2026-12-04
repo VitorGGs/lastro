@@ -109,6 +109,57 @@ button,input,select,textarea{font:inherit;color:inherit}
 .fic textarea:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(62,104,198,.13)}
 .fic .salvo{font-size:12.5px;color:var(--ink2);margin-top:6px;min-height:14px}
 
+/* troca de visão */
+.visao{display:flex;gap:28px;border-bottom:1px solid var(--haze);margin-bottom:24px}
+.visao button{background:none;border:0;border-bottom:3px solid transparent;padding:0 0 12px;margin-bottom:-1px;font:600 17px/1 var(--head);color:var(--ink2);cursor:pointer;letter-spacing:-.01em}
+.visao button em{font:600 13px/1 var(--sans);font-style:normal;color:var(--steel);margin-left:7px}
+.visao button.on{color:var(--ink);border-bottom-color:var(--blue)}
+.visao button:hover{color:var(--ink)}
+
+/* prospecção */
+.pcab,.preg>.lin{grid-template-columns:minmax(0,2fr) minmax(0,1.7fr) minmax(0,1.5fr) minmax(0,1.2fr) 186px}
+.toq{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.toq i{font:600 13px/1 var(--sans);font-style:normal;background:var(--ice);border-radius:999px;padding:6px 10px;white-space:nowrap}
+.toq i.z{color:var(--steel);font-weight:500}
+.toq+small,.prox small{display:block;color:var(--ink2);font-size:13px;margin-top:6px}
+.prox{font-size:14.5px;line-height:1.35}
+.prox b{font-weight:600}
+.prox.venc b{color:var(--bad)}
+.prox.hoje b{color:var(--warn)}
+.sit select[data-s=a_abordar]{color:var(--ink)}
+.sit select[data-s=abordado]{background-color:#e4ecfb;color:var(--blue2)}
+.sit select[data-s=respondeu]{background-color:#fbf1dc;color:#8a5d10}
+.sit select[data-s=reuniao_marcada],.sit select[data-s=reuniao_feita]{background-color:#e0f1e8;color:#256a4c}
+.sit select[data-s=sem_interesse],.sit select[data-s=nao_contatar]{color:var(--ink2)}
+.selo{display:inline-block;font:600 12px/1 var(--sans);color:#256a4c;background:#e0f1e8;border-radius:999px;padding:5px 9px;margin-top:7px}
+.preg .fic{padding-left:22px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.reg-novo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:8px;padding:12px}
+.reg-novo .cn{display:flex;gap:4px;background:var(--ice);border-radius:999px;padding:3px}
+.reg-novo .cn button{border:0;background:none;border-radius:999px;padding:8px 13px;font:600 13.5px/1 var(--sans);cursor:pointer;color:var(--ink2)}
+.reg-novo .cn button.on{background:var(--blue);color:#fff}
+.cp{border:1.5px solid var(--haze);border-radius:5px;background:#fff;padding:9px 11px;font:400 14.5px/1.2 var(--sans);outline:none;min-width:0}
+.cp:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(62,104,198,.13)}
+.reg-novo .cp.obs{flex:1;min-width:160px}
+.bt{border:0;border-radius:3px;background:var(--blue);color:#fff;font:600 14px/1 var(--sans);padding:11px 16px;cursor:pointer;transition:background .2s;white-space:nowrap}
+.bt:hover{background:var(--blue2)}
+.hist{list-style:none;margin:14px 0 0;padding:0}
+.hist li{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-top:1px solid var(--rule);font-size:14.5px;align-items:baseline}
+.hist li time{color:var(--ink2);font-size:13.5px}
+.hist li small{display:block;color:var(--ink2);font-size:13px}
+.hist li button{border:0;background:none;color:var(--steel);font-size:12.5px;cursor:pointer;padding:0}
+.hist li button:hover{color:var(--bad)}
+.hist .nada{display:block;color:var(--ink2);font-size:14px;padding:12px 0 0;border:0}
+.edit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.edit label{display:block;font:600 12.5px/1.2 var(--sans);color:var(--ink2)}
+.edit label .cp{display:block;width:100%;margin-top:5px;color:var(--ink)}
+.edit .larga{grid-column:1/-1}
+.caixa{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:20px 22px;margin-bottom:14px}
+.caixa h3{font:600 18px/1.2 var(--head);margin:0 0 4px;letter-spacing:-.01em}
+.caixa p{margin:0 0 14px;color:var(--ink2);font-size:14.5px}
+.caixa textarea.cp{width:100%;min-height:130px;font-size:13.5px;resize:vertical}
+.caixa .pe{display:flex;gap:8px;margin-top:14px;align-items:center;flex-wrap:wrap}
+.caixa .pe span{font-size:13.5px;color:var(--bad)}
+
 .vazio-livro{padding:64px 24px;text-align:center;color:var(--ink2)}
 .vazio-livro b{display:block;font:600 24px/1.2 var(--head);color:var(--ink);margin-bottom:8px;letter-spacing:-.02em}
 .rod{font-size:13px;color:var(--ink2);padding-top:16px}
@@ -123,7 +174,10 @@ button,input,select,textarea{font:inherit;color:inherit}
   .reg>.lin .dt small{display:inline}
   .reg>.lin .ctt{grid-column:1/-1}.reg>.lin .org{grid-column:1/-1}.reg>.lin .sit{grid-column:1/-1}
   .reg>.lin .val{grid-row:2;grid-column:2}
-  .fic{grid-template-columns:minmax(0,1fr);padding:6px 18px 22px}
+  .fic,.preg .fic{grid-template-columns:minmax(0,1fr);padding:6px 18px 22px}
+  .preg>.lin{grid-template-columns:minmax(0,1fr)}
+  .preg>.lin>*{grid-column:1/-1!important;grid-row:auto!important}
+  .edit{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:560px){
   .nums,.maq{gap:10px}.nums div{padding:16px}.nums b{font-size:30px}.maq div{padding:14px 16px}
@@ -134,7 +188,7 @@ button,input,select,textarea{font:inherit;color:inherit}
   <div class="wall"><div class="tiles" data-live data-palette="soft" data-fade="left" data-size="76" data-seed="11"></div></div>
   <form id="fporta" autocomplete="off">
     <span class="tag">Uso interno</span>
-    <h1>Leads da consulta</h1>
+    <h1>Leads e prospecção</h1>
     <p>Uso interno da Praxe. Digite o seu código pessoal de acesso.</p>
     <label for="cod">Código</label>
     <input id="cod" type="password" inputmode="text" autocapitalize="off" spellcheck="false" placeholder="praxe-…" required>
@@ -147,7 +201,7 @@ button,input,select,textarea{font:inherit;color:inherit}
   <header class="topo">
     <div>
       <span class="tag">Uso interno</span>
-      <h1>Leads da <i>consulta gratuita</i></h1>
+      <h1>Leads e <i>prospecção</i></h1>
       <div class="sub"><span class="pulso" id="pulso"></span><span id="quando">carregando…</span></div>
     </div>
     <div class="acoes">
@@ -158,6 +212,12 @@ button,input,select,textarea{font:inherit;color:inherit}
     </div>
   </header>
 
+  <nav class="visao" id="visao">
+    <button data-v="consulta" class="on">Consulta gratuita<em id="nvc"></em></button>
+    <button data-v="prosp">Prospecção<em id="nvp"></em></button>
+  </nav>
+
+  <div id="vconsulta">
   <section class="nums" id="nums"></section>
   <section class="maq" id="maq"></section>
   <div id="alerta"></div>
@@ -172,6 +232,23 @@ button,input,select,textarea{font:inherit;color:inherit}
     <div id="regs"></div>
   </section>
   <div class="rod" id="rod"></div>
+  </div>
+
+  <div id="vprosp" hidden>
+    <section class="nums" id="pnums"></section>
+    <div class="barra">
+      <div class="abas" id="pabas"></div>
+      <input class="busca" id="pbusca" type="search" placeholder="Buscar empresa, pessoa, órgão ou CNPJ">
+      <button class="lnk" id="bnova">Adicionar empresa</button>
+      <button class="lnk" id="bcola">Colar lista</button>
+    </div>
+    <div id="pform"></div>
+    <section class="livro">
+      <div class="cab pcab"><span>Empresa</span><span>Contato</span><span>Contatos feitos</span><span>Próximo passo</span><span>Situação</span></div>
+      <div id="pregs"></div>
+    </section>
+    <div class="rod" id="prod"></div>
+  </div>
 </div></div>
 <div class="toast" id="toast" hidden></div>
 
@@ -235,7 +312,7 @@ button,input,select,textarea{font:inherit;color:inherit}
     D = j; ultimaOk = Date.now();
     $('#porta').hidden = true; $('#app').hidden = false;
     desenha();
-    if (primeira) { clearInterval(timer); timer = setInterval(() => document.hidden || carrega().catch(falhou), 60000); }
+    if (primeira) { clearInterval(timer); timer = setInterval(() => { if (document.hidden) return; carrega().catch(falhou); if (visao === 'prosp' && !document.activeElement.closest('#vprosp input,#vprosp textarea,#vprosp select')) carregaP().catch(() => {}); }, 60000); carregaP().catch(() => {}); }
   }
   function falhou(e) { if (e.status === 401) return porta('Seu código deixou de valer. Peça um novo.'); $('#pulso').classList.add('off'); $('#quando').textContent = 'sem conexão desde ' + hora(ultimaOk) + ' · tentando de novo'; }
   document.addEventListener('visibilitychange', () => { if (!document.hidden && D && Date.now() - ultimaOk > 30000) carrega().catch(falhou); });
@@ -263,7 +340,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 
   function desenha() {
     const todos = D.leads.filter(l => verTestes || !l.teste), reaisL = D.leads.filter(l => !l.teste), nTeste = D.leads.length - reaisL.length;
-    $('#quem').textContent = D.quem;
+    $('#quem').textContent = D.quem; $('#nvc').textContent = reaisL.length;
     $('#pulso').classList.remove('off');
     $('#quando').textContent = 'atualizado às ' + hora(D.agora) + ' · renova sozinho a cada minuto';
 
@@ -356,17 +433,19 @@ button,input,select,textarea{font:inherit;color:inherit}
   // ---------- interação ----------
   document.addEventListener('click', ev => {
     const a = ev.target.closest('[data-aba]');
+    if (a && a.closest('#pabas')) { paba = a.dataset.aba; desenhaP(); return; }
     if (a) { aba = a.dataset.aba; desenha(); return; }
     const c = ev.target.closest('[data-copia]');
     if (c) { navigator.clipboard?.writeText(c.dataset.copia); toast('CNPJ copiado.'); return; }
     const lin = ev.target.closest('.reg>.lin');
-    if (lin && !ev.target.closest('select,a,button')) {
+    if (lin && !lin.closest('.preg') && !ev.target.closest('select,a,button,input')) {
       const r = lin.parentElement, id = r.dataset.id;
       abertos.has(id) ? abertos.delete(id) : abertos.add(id);
       r.classList.toggle('ab');
     }
   });
   $('#regs').addEventListener('change', async ev => {
+    if (ev.target.closest('.preg')) return;
     const reg = ev.target.closest('.reg'); if (!reg) return;
     const l = D.leads.find(x => x.id === reg.dataset.id);
     if (ev.target.matches('select')) {
@@ -390,6 +469,185 @@ button,input,select,textarea{font:inherit;color:inherit}
   // ao sair, o que está na tela passa a contar como visto
   window.addEventListener('pagehide', () => { if (D && D.leads[0]) localStorage.setItem('praxe_painel_visto', D.leads[0].criado_em); });
   if (!vistoAte) vistoAte = '9';   // primeira visita: nada é marcado como novo
+
+
+  // =====================================================================
+  // PROSPECÇÃO: empresas da lista e cada contato feito (cold email, cold call, WhatsApp)
+  // =====================================================================
+  let visao = 'consulta', P = null, paba = 'todas', ptermo = '', pform = null;
+  const PSIT = { a_abordar: 'A abordar', abordado: 'Abordada, sem resposta', respondeu: 'Respondeu', reuniao_marcada: 'Reunião marcada', reuniao_feita: 'Reunião feita', cliente: 'Virou cliente', sem_interesse: 'Sem interesse', nao_contatar: 'Não contatar' };
+  const CANAL = { email: ['E-mail', { enviado: 'enviado', respondeu: 'respondeu', voltou: 'voltou (endereço errado)' }], ligacao: ['Ligação', { nao_atendeu: 'não atendeu', atendeu: 'atendeu', caixa_postal: 'caixa postal', pediu_retorno: 'pediu retorno', numero_errado: 'número errado' }], whatsapp: ['WhatsApp', { enviado: 'enviado', respondeu: 'respondeu' }] };
+  const hojeK = () => chaveDia(Date.now());
+  const diaCurto = k => k.split('-').reverse().slice(0, 2).join('/');
+  const pgrupos = {
+    todas: ['Todas', () => true],
+    abordar: ['A abordar', p => p.status === 'a_abordar'],
+    semresp: ['Sem resposta', p => p.status === 'abordado'],
+    resp: ['Responderam', p => p.status === 'respondeu'],
+    reun: ['Reuniões', p => ['reuniao_marcada', 'reuniao_feita', 'cliente'].includes(p.status)],
+    retorno: ['Retorno para hoje', p => p.proximo_em && p.proximo_em <= hojeK() && !['cliente', 'sem_interesse', 'nao_contatar'].includes(p.status)],
+  };
+
+  $('#visao').addEventListener('click', ev => {
+    const b = ev.target.closest('[data-v]'); if (!b) return;
+    visao = b.dataset.v;
+    document.querySelectorAll('#visao button').forEach(x => x.classList.toggle('on', x === b));
+    $('#vconsulta').hidden = visao !== 'consulta'; $('#vprosp').hidden = visao !== 'prosp';
+    $('#bcsv').hidden = visao !== 'consulta';
+    if (visao === 'prosp') carregaP().catch(e => toast(e.message));
+  });
+
+  async function carregaP() { P = await chama({ acao: 'prospeccao' }); desenhaP(); }
+
+  function desenhaP() {
+    const L = P.prospectos, cont = c => L.reduce((s, p) => s + p.toques.filter(t => t.canal === c).length, 0);
+    $('#nvp').textContent = L.length;
+    const abord = L.filter(p => p.toques.length), resp = L.filter(p => ['respondeu', 'reuniao_marcada', 'reuniao_feita', 'cliente'].includes(p.status));
+    const reun = L.filter(p => ['reuniao_marcada', 'reuniao_feita', 'cliente'].includes(p.status)), cli = L.filter(p => p.status === 'cliente').length;
+    const site = L.filter(p => p.consultou_em).length;
+    $('#pnums').innerHTML = `
+      <div><b>${L.length}</b><span>Empresas na lista</span><small>${L.filter(pgrupos.abordar[1]).length} ainda sem nenhum contato</small></div>
+      <div><b>${abord.length}</b><span>Já abordadas</span><small>${cont('email')} e-mails · ${cont('ligacao')} ligações · ${cont('whatsapp')} WhatsApp</small></div>
+      <div><b>${resp.length}</b><span>Responderam</span><small>${abord.length ? Math.round(resp.length / abord.length * 100) + '% das abordadas' : 'nenhuma abordagem ainda'}${site ? ' · ' + site + ' fez a consulta no site' : ''}</small></div>
+      <div><b>${reun.length}</b><span>Reuniões</span><small>${L.filter(p => p.status === 'reuniao_marcada').length} marcadas · ${cli} ${cli === 1 ? 'cliente' : 'clientes'}</small></div>`;
+    $('#pabas').innerHTML = Object.entries(pgrupos).map(([k, [n, f]]) => `<button data-aba="${k}" class="${k === paba ? 'on' : ''}">${n}<em>${L.filter(f).length}</em></button>`).join('');
+    const t = ptermo.toLowerCase(), td = ptermo.replace(/\D/g, '');
+    const lista = L.filter(pgrupos[paba][1]).filter(p => !t || [p.empresa, p.contato, p.email, p.orgao, p.setor].some(x => (x || '').toLowerCase().includes(t)) || (td.length > 2 && (p.cnpj || '').includes(td)));
+    $('#pregs').innerHTML = lista.length ? lista.map(plinha).join('') : `<div class="vazio-livro"><b>${L.length ? 'Nada por aqui.' : 'A lista de prospecção está vazia.'}</b>${L.length ? 'Nenhuma empresa nesta seleção.' : 'Use "Adicionar empresa" ou "Colar lista" para começar. Depois, cada e-mail e cada ligação é registrado na linha da empresa.'}</div>`;
+    $('#prod').textContent = `${lista.length} de ${L.length} empresas · horários de Brasília`;
+    desenhaForm();
+  }
+
+  function plinha(p) {
+    const n = c => p.toques.filter(t => t.canal === c).length, u = p.toques[0];
+    const chips = [['email', 'E-mail'], ['ligacao', 'Ligação'], ['whatsapp', 'WhatsApp']].map(([c, r]) => `<i class="${n(c) ? '' : 'z'}">${r} ${n(c)}</i>`).join('');
+    const ult = u ? `último: ${CANAL[u.canal][0].toLowerCase()} ${quandoRel(u.em)}, ${CANAL[u.canal][1][u.resultado] || u.resultado}` : 'nenhum contato feito';
+    const h = hojeK(), cls = p.proximo_em ? (p.proximo_em < h ? ' venc' : p.proximo_em === h ? ' hoje' : '') : '';
+    const prox = p.proximo_em || p.proximo_passo ? `<b>${p.proximo_em ? (p.proximo_em === h ? 'hoje' : p.proximo_em < h ? 'atrasado, ' + diaCurto(p.proximo_em) : diaCurto(p.proximo_em)) : 'sem data'}</b><small>${esc(p.proximo_passo || '')}${p.responsavel ? (p.proximo_passo ? ' · ' : '') + esc(p.responsavel) : ''}</small>` : `<small style="margin:0">nada marcado</small>`;
+    const tel = (p.telefone || '').replace(/\D/g, ''), ab = abertos.has(p.id);
+    return `<article class="reg preg${ab ? ' ab' : ''}" data-id="${p.id}">
+      <div class="lin">
+        <div class="emp"><b>${esc(p.empresa)}</b><span>${p.cnpj ? cnpj(p.cnpj) : 'sem CNPJ'}${p.orgao ? ' · ' + esc(p.orgao) : ''}</span>${p.consultou_em ? `<br><span class="selo">fez a consulta no site em ${dia(p.consultou_em)}</span>` : ''}</div>
+        <div class="ctt">${esc(p.contato || 'Contato a descobrir')}${p.cargo ? ' · ' + esc(p.cargo) : ''}<span>${esc(p.email || 'sem e-mail')}${tel ? ' · ' + esc(fone(tel)) : ''}</span></div>
+        <div><div class="toq">${chips}</div><small>${ult}</small></div>
+        <div class="prox${cls}">${prox}</div>
+        <div class="sit"><select data-s="${p.status}" data-campo="status" aria-label="Situação">${Object.entries(PSIT).map(([k, v]) => `<option value="${k}"${k === p.status ? ' selected' : ''}>${v}</option>`).join('')}</select></div>
+      </div>
+      ${ab ? pficha(p, tel) : ''}
+    </article>`;
+  }
+
+  function pficha(p, tel) {
+    const c = p._canal || 'email', agora = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
+    const zap = tel ? 'https://wa.me/' + (tel.length <= 11 ? '55' : '') + tel : '';
+    const campo = (k, r, tipo = 'text', larga = '') => `<label class="${larga}">${r}<input class="cp" type="${tipo}" data-campo="${k}" value="${esc(p[k] || '')}"></label>`;
+    return `<div class="fic">
+      <div>
+        <h4>Registrar contato</h4>
+        <div class="reg-novo">
+          <div class="cn">${Object.entries(CANAL).map(([k, [r]]) => `<button type="button" data-canal="${k}" class="${k === c ? 'on' : ''}">${r}</button>`).join('')}</div>
+          <select class="cp" data-res>${Object.entries(CANAL[c][1]).map(([k, r]) => `<option value="${k}">${r}</option>`).join('')}</select>
+          <input class="cp" type="datetime-local" data-em value="${agora}" max="${agora}">
+          <input class="cp obs" data-obs placeholder="Observação (opcional)">
+          <button class="bt" data-registra>Registrar</button>
+        </div>
+        <ul class="hist">${p.toques.length ? p.toques.map(t => `<li><time>${dia(t.em)} ${hora(t.em)}</time><div><b>${CANAL[t.canal][0]}</b> · ${CANAL[t.canal][1][t.resultado] || esc(t.resultado)}${t.obs ? `<small>${esc(t.obs)}</small>` : ''}${t.por ? `<small>por ${esc(t.por)}</small>` : ''}</div><button data-apaga="${t.id}" title="Apagar este registro">apagar</button></li>`).join('') : '<li class="nada">Nenhum contato registrado. O primeiro registro muda a situação para "Abordada".</li>'}</ul>
+        <div class="bts">
+          ${p.email ? `<a class="lnk" href="mailto:${esc(p.email)}">Escrever e-mail</a>` : ''}
+          ${tel ? `<a class="lnk" href="tel:+${tel.length <= 11 ? '55' : ''}${tel}">Ligar</a><a class="lnk" href="${zap}" target="_blank" rel="noopener">WhatsApp</a>` : ''}
+          ${p.cnpj ? `<button class="lnk" data-copia="${p.cnpj}">Copiar CNPJ</button>` : ''}
+        </div>
+      </div>
+      <div>
+        <h4>Ficha e próximo passo</h4>
+        <div class="edit">
+          ${campo('proximo_passo', 'Próximo passo', 'text', 'larga')}
+          ${campo('proximo_em', 'Quando', 'date')}${campo('responsavel', 'Quem faz')}
+          ${campo('contato', 'Pessoa')}${campo('cargo', 'Cargo')}
+          ${campo('email', 'E-mail', 'email')}${campo('telefone', 'Telefone', 'tel')}
+          <label class="larga">Anotação<textarea class="cp" data-campo="nota" style="min-height:70px;resize:vertical">${esc(p.nota || '')}</textarea></label>
+        </div>
+        <div class="salvo">grava sozinho ao sair de cada campo</div>
+      </div>
+    </div>`;
+  }
+
+  // abrir/fechar, trocar canal, registrar, apagar
+  $('#pregs').addEventListener('click', async ev => {
+    const reg = ev.target.closest('.preg'); if (!reg) return;
+    const p = P.prospectos.find(x => x.id === reg.dataset.id);
+    const cb = ev.target.closest('[data-canal]');
+    if (cb) { p._canal = cb.dataset.canal; desenhaP(); return; }
+    if (ev.target.closest('[data-registra]')) {
+      const em = reg.querySelector('[data-em]').value;
+      try {
+        await chama({ acao: 'toque', prospecto_id: p.id, canal: p._canal || 'email', resultado: reg.querySelector('[data-res]').value, obs: reg.querySelector('[data-obs]').value, em: em ? new Date(em).toISOString() : null });
+        toast('Contato registrado.'); await carregaP();
+      } catch (e) { toast(e.message); }
+      return;
+    }
+    const ap = ev.target.closest('[data-apaga]');
+    if (ap) {
+      if (ap.dataset.certo) { try { await chama({ acao: 'toque_apagar', id: +ap.dataset.apaga }); await carregaP(); } catch (e) { toast(e.message); } }
+      else { ap.dataset.certo = 1; ap.textContent = 'confirmar'; }
+      return;
+    }
+    if (ev.target.closest('.lin') && !ev.target.closest('select,a,button,input')) { abertos.has(p.id) ? abertos.delete(p.id) : abertos.add(p.id); desenhaP(); }
+  });
+  $('#pregs').addEventListener('change', async ev => {
+    const el = ev.target.closest('[data-campo]'), reg = ev.target.closest('.preg'); if (!el || !reg) return;
+    const p = P.prospectos.find(x => x.id === reg.dataset.id), k = el.dataset.campo;
+    try {
+      await chama({ acao: 'prospecto', id: p.id, dados: { [k]: el.value } });
+      p[k] = el.value.trim() || null;
+      const s = reg.querySelector('.salvo'); if (s) s.textContent = 'gravado agora';
+      if (k === 'status') { toast('Situação gravada: ' + PSIT[el.value] + '.'); desenhaP(); }
+    } catch (e) { toast(e.message); if (k === 'status') desenhaP(); }
+  });
+  $('#pbusca').addEventListener('input', ev => { ptermo = ev.target.value.trim(); desenhaP(); });
+
+  // adicionar empresa / colar lista
+  $('#bnova').onclick = () => { pform = pform === 'nova' ? null : 'nova'; desenhaForm(true); };
+  $('#bcola').onclick = () => { pform = pform === 'cola' ? null : 'cola'; desenhaForm(true); };
+  function desenhaForm(forca) {
+    const el = $('#pform');
+    if (!forca && el.dataset.f === (pform || '')) return;
+    el.dataset.f = pform || '';
+    const campo = (k, r, tipo = 'text', larga = '') => `<label class="${larga}">${r}<input class="cp" type="${tipo}" name="${k}"></label>`;
+    el.innerHTML = pform === 'nova' ? `<form class="caixa" id="fnova"><h3>Adicionar empresa</h3><p>Só o nome é obrigatório. O resto pode ser completado depois, na ficha.</p>
+        <div class="edit">${campo('empresa', 'Empresa', 'text', 'larga')}${campo('cnpj', 'CNPJ')}${campo('orgao', 'Órgão do contrato')}${campo('contato', 'Pessoa')}${campo('cargo', 'Cargo')}${campo('email', 'E-mail', 'email')}${campo('telefone', 'Telefone', 'tel')}</div>
+        <div class="pe"><button class="bt">Adicionar</button><button type="button" class="lnk" data-fecha>Cancelar</button><span></span></div></form>`
+      : pform === 'cola' ? `<form class="caixa" id="fcola"><h3>Colar lista</h3><p>Cole direto da planilha, com a primeira linha de títulos. Colunas aceitas: empresa (ou razao_social), cnpj, contato, cargo, email, telefone, orgao, setor. CNPJ que já está na lista é ignorado.</p>
+        <textarea class="cp" name="txt" placeholder="email,companyName,razao_social,cnpj,contrato,orgao,setor,telefone"></textarea>
+        <div class="pe"><button class="bt">Importar</button><button type="button" class="lnk" data-fecha>Cancelar</button><span></span></div></form>` : '';
+    el.querySelector('input,textarea')?.focus();
+  }
+  function lerLista(txt) {
+    const linhas = txt.split(/\r?\n/).filter(l => l.trim()); if (linhas.length < 2) return [];
+    const sep = [';', '\t', ','].sort((a, b) => linhas[0].split(b).length - linhas[0].split(a).length)[0];
+    const corta = l => { const o = []; let c = '', q = false; for (const ch of l) { if (ch === '"') q = !q; else if (ch === sep && !q) { o.push(c); c = ''; } else c += ch; } o.push(c); return o.map(x => x.trim()); };
+    const nomes = { empresa: 'empresa', razao_social: 'empresa', 'razão social': 'empresa', companyname: 'fantasia', cnpj: 'cnpj', contato: 'contato', nome: 'contato', pessoa: 'contato', cargo: 'cargo', email: 'email', 'e-mail': 'email', telefone: 'telefone', orgao: 'orgao', 'órgão': 'orgao', setor: 'setor' };
+    const cab = corta(linhas[0]).map(h => nomes[h.toLowerCase()] || null);
+    return linhas.slice(1).map(l => { const v = corta(l), o = {}; cab.forEach((k, i) => { if (k && v[i]) o[k] = v[i]; }); if (!o.empresa && o.fantasia) o.empresa = o.fantasia; delete o.fantasia; return o; }).filter(o => o.empresa);
+  }
+  $('#pform').addEventListener('click', ev => { if (ev.target.closest('[data-fecha]')) { pform = null; desenhaForm(true); } });
+  $('#pform').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const f = ev.target, err = f.querySelector('.pe span'); err.textContent = '';
+    try {
+      if (f.id === 'fnova') {
+        const dados = Object.fromEntries([...new FormData(f)].filter(([, v]) => String(v).trim()));
+        const r = await chama({ acao: 'prospecto', dados });
+        abertos.add(r.id); toast('Empresa adicionada.');
+      } else {
+        const linhas = lerLista(f.txt.value);
+        if (!linhas.length) throw new Error('Não achei linhas com nome de empresa. A primeira linha precisa ter os títulos das colunas.');
+        const r = await chama({ acao: 'importar', linhas });
+        toast(r.entraram + (r.entraram === 1 ? ' empresa entrou' : ' empresas entraram') + (r.repetidas ? ', ' + r.repetidas + ' já estavam na lista.' : '.'));
+      }
+      pform = null; paba = 'todas'; await carregaP(); desenhaForm(true);
+    } catch (e) { err.textContent = e.message; }
+  });
 
   // ---------- início ----------
   if (codigo) carrega(true).catch(e => porta(e.status === 401 ? 'Seu código deixou de valer. Peça um novo.' : 'Não consegui falar com o servidor. Tente de novo.'));

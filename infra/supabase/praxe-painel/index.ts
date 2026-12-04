@@ -1,6 +1,7 @@
 // Praxe · painel interno de leads da consulta gratuita (praxeconsultoria.com.br/painel/)
 // POST {codigo, acao:"listar"}                      devolve leads, fila do robô e situação dos robôs
 // POST {token, acao:"robo", robo, resultado, url}   sinal de vida dos robôs do GitHub Actions
+// POST {codigo, acao:"prospeccao"|"prospecto"|"importar"|"toque"|"toque_apagar"} controle da prospecção ativa
 // POST {codigo, acao:"atualizar", id, status?, nota?} muda a situação ou a anotação de um lead
 // O código de acesso é pessoal; só o hash fica em praxe_config (chave painel_acessos). Nada de chave de serviço no navegador.
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
@@ -21,6 +22,9 @@ const cfg = async (chave: string) => (await db.from("praxe_config").select("valo
 
 const STATUS = ["novo", "analise_pendente", "analise_manual", "agendado", "cliente", "descartado"];
 const ROBOS = ["sob_demanda", "garimpeiro"];
+const PSTATUS = ["a_abordar", "abordado", "respondeu", "reuniao_marcada", "reuniao_feita", "cliente", "sem_interesse", "nao_contatar"];
+const CANAIS: Record<string, string[]> = { email: ["enviado", "respondeu", "voltou"], ligacao: ["atendeu", "nao_atendeu", "caixa_postal", "pediu_retorno", "numero_errado"], whatsapp: ["enviado", "respondeu"] };
+const TESTE = /@(example\.(com|org)|exemplo\.invalid)$/;
 
 // os robôs (GitHub Actions) batem aqui ao fim de cada rodada; o painel só lê o último sinal de cada um
 async function robos() {
@@ -72,6 +76,85 @@ Deno.serve(async (req) => {
     return json(o, { ok: true });
   }
 
+  // ---------- prospecção ativa (cold email, cold call, WhatsApp) ----------
+  const txt = (v: unknown, n: number) => String(v ?? "").trim().slice(0, n) || null;
+  const dig = (v: unknown) => String(v ?? "").replace(/\D/g, "");
+  const campos = (x: Record<string, unknown>) => {
+    const c: Record<string, unknown> = {};
+    if ("empresa" in x) c.empresa = txt(x.empresa, 160);
+    if ("cnpj" in x) c.cnpj = dig(x.cnpj).length === 14 ? dig(x.cnpj) : null;
+    if ("contato" in x) c.contato = txt(x.contato, 120);
+    if ("cargo" in x) c.cargo = txt(x.cargo, 60);
+    if ("email" in x) c.email = txt(x.email, 160)?.toLowerCase() ?? null;
+    if ("telefone" in x) c.telefone = dig(x.telefone).slice(0, 13) || null;
+    if ("orgao" in x) c.orgao = txt(x.orgao, 120);
+    if ("setor" in x) c.setor = txt(x.setor, 80);
+    if ("responsavel" in x) c.responsavel = txt(x.responsavel, 40);
+    if ("proximo_passo" in x) c.proximo_passo = txt(x.proximo_passo, 200);
+    if ("proximo_em" in x) c.proximo_em = /^\d{4}-\d{2}-\d{2}$/.test(String(x.proximo_em)) ? x.proximo_em : null;
+    if ("nota" in x) c.nota = txt(x.nota, 1000);
+    if (typeof x.status === "string" && PSTATUS.includes(x.status)) c.status = x.status;
+    return c;
+  };
+
+  if (b.acao === "prospeccao") {
+    const { data: ps, error } = await db.from("praxe_prospectos").select("*").order("criado_em", { ascending: false }).limit(3000);
+    if (error) return json(o, { erro: "Não foi possível ler a lista." }, 500);
+    const { data: ts } = await db.from("praxe_toques").select("id,prospecto_id,em,canal,resultado,obs,por").order("em", { ascending: false }).limit(20000);
+    const porP = new Map<string, unknown[]>();
+    for (const t of ts ?? []) { if (!porP.has(t.prospecto_id)) porP.set(t.prospecto_id, []); porP.get(t.prospecto_id)!.push(t); }
+    // quem da lista já fez a consulta gratuita no site (sinal de que a abordagem funcionou)
+    const cn = (ps ?? []).map((p) => p.cnpj).filter(Boolean);
+    const { data: ls } = cn.length ? await db.from("praxe_leads").select("cnpj,criado_em,email,origem").in("cnpj", cn).order("criado_em", { ascending: true }) : { data: [] };
+    const consultou = new Map<string, string>();
+    for (const l of ls ?? []) if (!(l.origem as any)?.teste && !TESTE.test(l.email) && !consultou.has(l.cnpj)) consultou.set(l.cnpj, l.criado_em);
+    return json(o, { quem, agora: new Date().toISOString(), prospectos: (ps ?? []).map((p) => ({ ...p, toques: porP.get(p.id) ?? [], consultou_em: p.cnpj ? consultou.get(p.cnpj) ?? null : null })) });
+  }
+
+  if (b.acao === "prospecto") {
+    const c = campos((b.dados ?? {}) as Record<string, unknown>);
+    if (typeof b.id === "string" && /^[0-9a-f-]{36}$/i.test(b.id)) {
+      if (!Object.keys(c).length) return json(o, { erro: "Nada para mudar." }, 400);
+      if ("empresa" in c && !c.empresa) return json(o, { erro: "Informe o nome da empresa." }, 400);
+      const { error } = await db.from("praxe_prospectos").update(c).eq("id", b.id);
+      return error ? json(o, { erro: error.code === "23505" ? "Já existe uma empresa com este CNPJ na lista." : "Não gravou. Tente de novo." }, 400) : json(o, { ok: true });
+    }
+    if (!c.empresa) return json(o, { erro: "Informe o nome da empresa." }, 400);
+    const { data, error } = await db.from("praxe_prospectos").insert({ ...c, criado_por: quem }).select("id").single();
+    return error ? json(o, { erro: error.code === "23505" ? "Esta empresa já está na lista." : "Não gravou. Tente de novo." }, 400) : json(o, { ok: true, id: data.id });
+  }
+
+  if (b.acao === "importar") {
+    const linhas = (Array.isArray(b.linhas) ? b.linhas : []).slice(0, 1000).map((x) => campos(x as Record<string, unknown>)).filter((c) => c.empresa);
+    if (!linhas.length) return json(o, { erro: "Nenhuma linha com nome de empresa." }, 400);
+    const { data: ja } = await db.from("praxe_prospectos").select("cnpj").not("cnpj", "is", null);
+    const tem = new Set((ja ?? []).map((r) => r.cnpj));
+    const novas = linhas.filter((c) => { if (!c.cnpj) return true; if (tem.has(c.cnpj)) return false; tem.add(c.cnpj as string); return true; });
+    if (novas.length) { const { error } = await db.from("praxe_prospectos").insert(novas.map((c) => ({ ...c, status: "a_abordar", criado_por: quem }))); if (error) return json(o, { erro: "Não gravou a lista." }, 500); }
+    return json(o, { ok: true, entraram: novas.length, repetidas: linhas.length - novas.length });
+  }
+
+  if (b.acao === "toque") {
+    const pid = String(b.prospecto_id ?? ""), canal = String(b.canal ?? ""), resultado = String(b.resultado ?? "");
+    if (!/^[0-9a-f-]{36}$/i.test(pid) || !CANAIS[canal]?.includes(resultado)) return json(o, { erro: "Contato inválido." }, 400);
+    const em = /^\d{4}-\d{2}-\d{2}/.test(String(b.em ?? "")) && !isNaN(Date.parse(String(b.em))) ? new Date(String(b.em)).toISOString() : new Date().toISOString();
+    const { error } = await db.from("praxe_toques").insert({ prospecto_id: pid, canal, resultado, obs: txt(b.obs, 500), por: quem, em });
+    if (error) return json(o, { erro: "Não gravou. Tente de novo." }, 500);
+    // o registro empurra a situação para a frente, nunca para trás
+    const { data: p } = await db.from("praxe_prospectos").select("status").eq("id", pid).single();
+    const respondeu = ["respondeu", "atendeu", "pediu_retorno"].includes(resultado);
+    const prox = respondeu && ["a_abordar", "abordado"].includes(p?.status) ? "respondeu" : p?.status === "a_abordar" ? "abordado" : null;
+    if (prox) await db.from("praxe_prospectos").update({ status: prox }).eq("id", pid);
+    return json(o, { ok: true, status: prox ?? p?.status });
+  }
+
+  if (b.acao === "toque_apagar") { // desfaz um registro lançado por engano
+    const id = Number(b.id);
+    if (!Number.isInteger(id)) return json(o, { erro: "Registro inválido." }, 400);
+    await db.from("praxe_toques").delete().eq("id", id);
+    return json(o, { ok: true });
+  }
+
   if (b.acao !== "listar") return json(o, { erro: "Ação desconhecida." }, 400);
   const { data: leads, error } = await db.from("praxe_leads")
     .select("id,criado_em,cnpj,empresa,nome,email,cargo,telefone,encontrado,valor,potencial,status,etapa_email,proximo_email_em,descadastrado_em,analisado_em,analise_obs,origem,nota,nota_por,nota_em")
@@ -84,7 +167,7 @@ Deno.serve(async (req) => {
   const { data: recente } = await db.from("praxe_base").select("atualizado").order("atualizado", { ascending: false }).limit(1);
   return json(o, {
     quem, agora: new Date().toISOString(),
-    leads: (leads ?? []).map((l) => ({ ...l, teste: !!(l.origem as any)?.teste || /@(example\.(com|org)|exemplo\.invalid)$/.test(l.email), email_enviado: ult.get(l.id) ?? null })),
+    leads: (leads ?? []).filter((l) => !(l.origem as any)?.teste && !TESTE.test(l.email)).map((l) => ({ ...l, teste: false, email_enviado: ult.get(l.id) ?? null })),
     base: { empresas: nBase ?? 0, atualizada: recente?.[0]?.atualizado ?? null },
     email_ligado: !!Deno.env.get("RESEND_API_KEY"),
     aviso_ligado: !!(await cfg("ntfy_topico")),
