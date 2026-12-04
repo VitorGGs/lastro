@@ -1,6 +1,7 @@
 // Praxe · painel interno de leads da consulta gratuita (praxeconsultoria.com.br/painel/)
 // POST {codigo, acao:"listar"}                      devolve leads, fila do robô e situação dos robôs
 // POST {token, acao:"robo", robo, resultado, url}   sinal de vida dos robôs do GitHub Actions
+// POST {token, acao:"sem_contato"|"contatos"}      robô de contatos (cadastro público de fornecedores)
 // POST {codigo, acao:"prospeccao"|"sugestoes"|"prospecto"|"importar"|"toque"|"toque_apagar"} controle da prospecção ativa
 // POST {codigo, acao:"atualizar", id, status?, nota?} muda a situação ou a anotação de um lead
 // O código de acesso é pessoal; só o hash fica em praxe_config (chave painel_acessos). Nada de chave de serviço no navegador.
@@ -50,6 +51,28 @@ Deno.serve(async (req) => {
     const sinal = { em: new Date().toISOString(), resultado: String(b.resultado ?? "").slice(0, 20), url: /^https:\/\/github\.com\//.test(String(b.url ?? "")) ? String(b.url).slice(0, 200) : null, obs: String(b.obs ?? "").slice(0, 200) || null };
     await db.from("praxe_config").upsert({ chave: "robo_" + robo, valor: JSON.stringify(sinal) });
     return json(o, { ok: true });
+  }
+
+  // robô de contatos: pede quem ainda não tem contato e devolve o que achou no cadastro público de fornecedores
+  if (b.acao === "sem_contato" || b.acao === "contatos") {
+    const tk = await cfg("carga_token");
+    if (!tk || b.token !== tk) return json(o, { erro: "não autorizado" }, 401);
+    if (b.acao === "sem_contato") {
+      const velho = new Date(Date.now() - 90 * 864e5).toISOString().slice(0, 10);
+      const { data } = await db.from("praxe_base").select("cnpj").or(`contato_em.is.null,contato_em.lt.${velho}`).order("valor", { ascending: false }).limit(Math.min(5000, Number(b.limite) || 1000));
+      return json(o, { cnpjs: (data ?? []).map((r) => r.cnpj) });
+    }
+    const t = (v: unknown, n: number) => String(v ?? "").trim().slice(0, n) || null;
+    let n = 0;
+    for (const x of (Array.isArray(b.linhas) ? b.linhas : []).slice(0, 500) as Record<string, unknown>[]) {
+      const cnpj = String(x.cnpj ?? "").replace(/\D/g, "");
+      if (cnpj.length !== 14) continue;
+      const email = t(x.email, 160)?.toLowerCase() ?? null;
+      const { error } = await db.from("praxe_base").update({ email: email && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ? email : null, telefone: String(x.telefone ?? "").replace(/\D/g, "").slice(0, 13) || null,
+        fantasia: t(x.fantasia, 120), uf: t(x.uf, 2), municipio: t(x.municipio, 80), socios: t(x.socios, 400), contato_obs: t(x.obs, 120), contato_em: new Date().toISOString().slice(0, 10) }).eq("cnpj", cnpj);
+      if (!error) n++;
+    }
+    return json(o, { gravados: n });
   }
 
   // acesso
@@ -108,10 +131,14 @@ Deno.serve(async (req) => {
     const { data: ls } = cn.length ? await db.from("praxe_leads").select("cnpj,criado_em,email,origem").in("cnpj", cn).order("criado_em", { ascending: true }) : { data: [] };
     const consultou = new Map<string, string>();
     for (const l of ls ?? []) if (!(l.origem as any)?.teste && !TESTE.test(l.email) && !consultou.has(l.cnpj)) consultou.set(l.cnpj, l.criado_em);
-    // estimativa do Garimpeiro para quem está na base (uso interno, para priorizar)
-    const { data: bs } = cn.length ? await db.from("praxe_base").select("cnpj,valor,valor12").in("cnpj", cn) : { data: [] };
-    const est = new Map((bs ?? []).map((r) => [r.cnpj, { valor: r.valor, potencial: Math.max(r.valor, r.valor12 * 5) }]));
-    return json(o, { quem, agora: new Date().toISOString(), prospectos: (ps ?? []).map((p) => ({ ...p, toques: porP.get(p.id) ?? [], consultou_em: p.cnpj ? consultou.get(p.cnpj) ?? null : null, estimativa: p.cnpj ? est.get(p.cnpj) ?? null : null })) });
+    // universo: toda empresa que o Garimpeiro já calculou (base da consulta), em páginas de 1000
+    const universo: unknown[] = [];
+    for (let de = 0; de < 20000; de += 1000) {
+      const { data: bs } = await db.from("praxe_base").select("cnpj,nome,valor,valor12,orgaos,contratos,objeto,faixa,email,telefone,fantasia,uf,municipio,socios,contato_em").order("valor", { ascending: false }).order("cnpj").range(de, de + 999);
+      for (const r of bs ?? []) universo.push({ cnpj: r.cnpj, empresa: r.nome, valor: r.valor, potencial: Math.max(r.valor, r.valor12 * 5), orgaos: r.orgaos, contratos: r.contratos, setor: r.objeto, porte: r.faixa, email: r.email, telefone: r.telefone, fantasia: r.fantasia, uf: r.uf, municipio: r.municipio, socios: r.socios, contato_em: r.contato_em });
+      if ((bs?.length ?? 0) < 1000) break;
+    }
+    return json(o, { quem, agora: new Date().toISOString(), universo, prospectos: (ps ?? []).map((p) => ({ ...p, toques: porP.get(p.id) ?? [], consultou_em: p.cnpj ? consultou.get(p.cnpj) ?? null : null })) });
   }
 
   if (b.acao === "sugestoes") { // empresas calculadas pelo Garimpeiro que ainda não estão na lista
