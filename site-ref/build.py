@@ -78,7 +78,7 @@ def footer(root):
   <div class="in">
     <div class="grid">
       <div><b>Praxe Consultoria</b>Consultoria em contratos administrativos.<br>Brasília, DF</div>
-      <div><b>Navegação</b><a href="{root}index.html#atuacao">Atuação</a><a href="{root}blog/index.html">Análises</a><a href="{root}index.html#sobre">Sobre</a></div>
+      <div><b>Navegação</b><a href="{root}index.html#atuacao">Atuação</a><a href="{root}blog/index.html">Análises</a><a href="{root}index.html#sobre">Sobre</a><a href="{root}consulta/">Consulta gratuita</a><a href="{root}privacidade/">Privacidade</a></div>
       <div><b>Contato</b><a href="mailto:{EMAIL}">{EMAIL}</a></div>
     </div>
     <div class="low"><span>© 2026 Praxe Consultoria</span><span>praxeconsultoria.com.br</span></div>
@@ -274,9 +274,20 @@ def build_home(arts):
     (SITE / "index.html").write_text(page)
 
 
+def build_consulta():
+    """Consulta gratuita por CNPJ (/consulta/) e política de privacidade (/privacidade/)."""
+    tpl = (REF / "consulta.html").read_text().replace("{root}", "../")
+    desc = "Consulta gratuita e confidencial: verifique se a sua empresa tem valores a receber em contratos com a Administração Pública federal."
+    (SITE / "consulta").mkdir(exist_ok=True)
+    (SITE / "consulta" / "index.html").write_text(head("Consulta gratuita de valores a receber | Praxe Consultoria", desc, "consulta/", "../") + header("../", "consulta") + tpl + "\n" + footer("../") + "</body>\n</html>\n")
+    pv = (REF / "privacidade.html").read_text()
+    (SITE / "privacidade").mkdir(exist_ok=True)
+    (SITE / "privacidade" / "index.html").write_text(head("Política de Privacidade | Praxe Consultoria", "Como a Praxe Consultoria trata os dados informados no site.", "privacidade/", "../") + header("../") + pv + "\n" + footer("../") + "</body>\n</html>\n")
+
+
 def build_misc(arts):
     hoje = max(a.get("mod", a["date"]) for a in arts)
-    urls = [("", hoje, "1.0"), ("blog/", hoje, "0.8")] + [(f'blog/{a["slug"]}.html', a.get("mod", a["date"]), "0.7") for a in arts]
+    urls = [("", hoje, "1.0"), ("consulta/", hoje, "0.9"), ("blog/", hoje, "0.8"), ("privacidade/", hoje, "0.2")] + [(f'blog/{a["slug"]}.html', a.get("mod", a["date"]), "0.7") for a in arts]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
         f"  <url><loc>{URL}/{u}</loc><lastmod>{d}</lastmod><priority>{p}</priority></url>\n" for u, d, p in urls) + "</urlset>\n"
     (SITE / "sitemap.xml").write_text(sm)
@@ -294,5 +305,6 @@ if __name__ == "__main__":
         build_article(a, arts)
     build_blog_index(arts)
     build_home(arts)
+    build_consulta()
     build_misc(arts)
     print("ok:", len(arts), "artigos ->", [a["slug"] for a in arts])
