@@ -12,6 +12,9 @@ SITE = REF.parent / "docs"
 URL = "https://praxeconsultoria.com.br"
 EMAIL = "contato@praxeconsultoria.com.br"
 MESES = "jan fev mar abr mai jun jul ago set out nov dez".split()
+GOOGLE_VERIFY = ""  # código da meta google-site-verification do Search Console, se a verificação for por meta tag
+BING_VERIFY = ""    # código msvalidate.01 do Bing Webmaster Tools
+AI_BOTS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "CCBot", "Bingbot"]
 LOGO = '<svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="3" fill="#3e68c6"/><path d="M9 23V8h7.2a4.6 4.6 0 0 1 0 9.2H9" fill="none" stroke="#fff" stroke-width="2.4"/></svg>'
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">'
 
@@ -27,8 +30,11 @@ def data_br(iso):
     return f"{int(d):02d} {MESES[int(m) - 1]} {a}"
 
 
-def head(title, desc, path, root, extra="", ld=None, og_type="website"):
+def head(title, desc, path, root, extra="", ld=None, og_type="website", image="assets/og.png", og_title=None, art_meta=""):
     canon = URL + "/" + path
+    img = URL + "/" + image
+    ogt = html.escape(og_title or title)
+    verif = (f'<meta name="google-site-verification" content="{GOOGLE_VERIFY}">\n' if GOOGLE_VERIFY else "") + (f'<meta name="msvalidate.01" content="{BING_VERIFY}">\n' if BING_VERIFY else "")
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in (ld or []))
     return f"""<!doctype html>
 <html lang="pt-BR">
@@ -43,13 +49,23 @@ def head(title, desc, path, root, extra="", ld=None, og_type="website"):
 <meta property="og:site_name" content="Praxe Consultoria">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:type" content="{og_type}">
-<meta property="og:title" content="{html.escape(title)}">
+<meta property="og:title" content="{ogt}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{canon}">
-<meta property="og:image" content="{URL}/assets/og.png">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="{img}">
+<meta property="og:image:secure_url" content="{img}">
+<meta property="og:image:type" content="{'image/png' if image.endswith('.png') else 'image/jpeg'}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{ogt}">
+{art_meta}<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{ogt}">
+<meta name="twitter:description" content="{html.escape(desc)}">
+<meta name="twitter:image" content="{img}">
 <meta name="theme-color" content="#eef3f9">
-<link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
+{verif}<link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{root}assets/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Análises | Praxe Consultoria" href="{URL}/feed.xml">
 {FONTS}
 <link rel="stylesheet" href="{root}assets/praxe.css">
 {extra}{lds}</head>
@@ -101,7 +117,7 @@ def load():
 
 
 def card(a, rel=""):
-    return (f'<a class="card" href="{rel}{a["slug"]}.html"><div class="art" data-art="{a["art"]}" data-tone="mist"></div>'
+    return (f'<a class="card" data-tag="{html.escape(a["tag"])}" href="{rel}{a["slug"]}.html"><div class="art" data-art="{a["art"]}" data-tone="mist"></div>'
             f'<span class="tag">{a["tag"]}</span><h3>{a["title"]}</h3><p>{a["desc"]}</p>'
             f'<span class="meta">{data_br(a["date"])} · {a["min"]} min de leitura</span></a>')
 
@@ -124,11 +140,12 @@ def build_article(a, arts):
     body = re.sub(r"<h2>(.*?)</h2>", h2, a["body"])
     sumario = "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in toc)
     normas = "".join(f"<li>{n}</li>" for n in a.get("normas", []))
-    outros = [o for o in arts if o is not a][:2]
+    resto = [o for o in arts if o is not a]
+    outros = ([o for o in resto if o["tag"] == a["tag"]] + [o for o in resto if o["tag"] != a["tag"]])[:2]
     path = f'blog/{a["slug"]}.html'
     ld = [{"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "description": a["desc"],
            "datePublished": a["date"], "dateModified": a.get("mod", a["date"]), "inLanguage": "pt-BR",
-           "mainEntityOfPage": URL + "/" + path, "image": URL + "/assets/og.png",
+           "mainEntityOfPage": URL + "/" + path, "image": f'{URL}/assets/og/{a["slug"]}.jpg',
            "author": {"@type": "Organization", "name": "Praxe Consultoria", "url": URL + "/"},
            "publisher": {"@id": URL + "/#org", "@type": "Organization", "name": "Praxe Consultoria", "logo": {"@type": "ImageObject", "url": URL + "/assets/logo.png"}},
            "about": a.get("normas", [])},
@@ -143,7 +160,8 @@ def build_article(a, arts):
     if a.get("faq"):
         faq = '<h2 id="perguntas-frequentes">Perguntas frequentes</h2>' + "".join(f"<details><summary>{q}</summary><p>{r}</p></details>" for q, r in a["faq"])
         sumario += '<li><a href="#perguntas-frequentes">Perguntas frequentes</a></li>'
-    page = head(f'{a["title"]} | Praxe Consultoria', a["desc"], path, "../", ld=ld, og_type="article") + header("../", "blog") + f"""
+    am = f'<meta property="article:published_time" content="{a["date"]}">\n<meta property="article:modified_time" content="{a.get("mod", a["date"])}">\n<meta property="article:section" content="{html.escape(a["tag"])}">\n'
+    page = head(f'{a["title"]} | Praxe Consultoria', a["desc"], path, "../", ld=ld, og_type="article", image=f'assets/og/{a["slug"]}.jpg', og_title=a["title"], art_meta=am) + header("../", "blog") + f"""
 <main>
 <article>
 <div class="ahd band"><div class="in">
@@ -154,6 +172,7 @@ def build_article(a, arts):
 <div class="band"><div class="alay">
   <aside class="toc"><b>Neste artigo</b><ol>{sumario}</ol>{f'<b>Base normativa</b><ul class="normas">{normas}</ul>' if normas else ''}</aside>
   <div class="body">{body}{faq}
+    <aside class="talk"><div><b>Seu contrato tem uma situação parecida?</b><span>A Praxe analisa contratos administrativos de serviços continuados.</span></div><a class="btn" href="../index.html#contato">Fale com a Praxe</a></aside>
     <p class="note">Texto de caráter informativo e geral, elaborado com base na legislação vigente na data de publicação. Não constitui parecer nem substitui a análise do contrato e do caso concreto.</p>
   </div>
 </div></div>
@@ -168,13 +187,22 @@ def build_blog_index(arts):
     ld = [{"@context": "https://schema.org", "@type": "Blog", "name": "Análises | Praxe Consultoria", "url": URL + "/blog/",
            "publisher": {"@id": URL + "/#org"}, "inLanguage": "pt-BR",
            "blogPost": [{"@type": "BlogPosting", "headline": a["title"], "url": f'{URL}/blog/{a["slug"]}.html', "datePublished": a["date"]} for a in arts]}]
+    tags = sorted({a["tag"] for a in arts}, key=lambda t: -sum(1 for a in arts if a["tag"] == t))
     desc = "Análises técnicas sobre execução, pagamento e equilíbrio econômico-financeiro de contratos administrativos, à luz da Lei 14.133/2021."
     page = head("Análises sobre contratos administrativos | Praxe Consultoria", desc, "blog/", "../", ld=ld) + header("../", "blog") + f"""
 <main>
 <div class="ahd band"><div class="in"><span class="tag">Análises</span><h1>Contratos administrativos em detalhe</h1><p>{desc}</p></div><div class="wall"><div class="tiles" data-live data-fade="left" data-size="80" data-seed="7"></div></div></div>
-<section class="band" style="padding-block:clamp(48px,6vw,88px)"><div class="in"><div class="cards">{"".join(card(a) for a in arts)}</div></div></section>
+<section class="band" style="padding-block:clamp(36px,5vw,72px) clamp(48px,6vw,88px)"><div class="in"><div class="filt" id="filt" role="group" aria-label="Filtrar por tema"><button type="button" aria-pressed="true" data-t="">Todos</button>{"".join(f'<button type="button" aria-pressed="false" data-t="{html.escape(t)}">{html.escape(t)}</button>' for t in tags)}</div><div class="cards" id="cards">{"".join(card(a) for a in arts)}</div></div></section>
 </main>
-""" + footer("../") + "</body>\n</html>\n"
+""" + footer("../") + """<script>
+document.getElementById('filt').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('#filt button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  document.querySelectorAll('#cards .card').forEach(c => { c.hidden = !!b.dataset.t && c.dataset.tag !== b.dataset.t; });
+  window.dispatchEvent(new Event('resize'));
+});
+</script>
+</body>\n</html>\n"""
     (SITE / "blog" / "index.html").write_text(page)
 
 
@@ -274,13 +302,50 @@ def build_home(arts):
     (SITE / "index.html").write_text(page)
 
 
+def texto(body):
+    """Corpo do artigo em texto simples (markdown leve) para o llms-full.txt."""
+    t = re.sub(r"<h2>(.*?)</h2>", r"\n## \1\n", body)
+    t = re.sub(r"<tr>(.*?)</tr>", lambda m: "| " + " | ".join(re.sub(r"<.*?>", "", c).strip() for c in re.findall(r"<t[hd]>(.*?)</t[hd]>", m.group(1), re.S)) + " |", t, flags=re.S)
+    t = re.sub(r"<li>(.*?)</li>", r"- \1", t, flags=re.S)
+    t = re.sub(r'<a href="([a-z0-9-]+\.html)">(.*?)</a>', lambda m: f"{m.group(2)} ({URL}/blog/{m.group(1)})", t)
+    t = re.sub(r"<sub>(.*?)</sub>", r"\1", t)
+    t = html.unescape(re.sub(r"<[^>]+>", "", t))
+    return re.sub(r"\n{3,}", "\n\n", t).strip()
+
+
 def build_misc(arts):
     hoje = max(a.get("mod", a["date"]) for a in arts)
     urls = [("", hoje, "1.0"), ("blog/", hoje, "0.8")] + [(f'blog/{a["slug"]}.html', a.get("mod", a["date"]), "0.7") for a in arts]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
         f"  <url><loc>{URL}/{u}</loc><lastmod>{d}</lastmod><priority>{p}</priority></url>\n" for u, d, p in urls) + "</urlset>\n"
     (SITE / "sitemap.xml").write_text(sm)
-    (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {URL}/sitemap.xml\n")
+    bots = "".join(f"User-agent: {b}\nAllow: /\n\n" for b in AI_BOTS)
+    (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\n{bots}Sitemap: {URL}/sitemap.xml\n")
+    grupos = {}
+    for a in arts:
+        grupos.setdefault(a["tag"], []).append(a)
+    llms = ("# Praxe Consultoria\n\n> Consultoria de Brasília especializada em contratos administrativos de serviços continuados com a Administração Pública federal e distrital. "
+            "O site publica análises técnicas sobre execução contratual, pagamento e equilíbrio econômico-financeiro, à luz da Lei 14.133/2021.\n\n"
+            f"Contato: {EMAIL}. Os textos têm caráter informativo e geral e não substituem a análise do contrato e do caso concreto. "
+            f"Versão integral das análises em texto simples: {URL}/llms-full.txt\n\n")
+    for t, g in grupos.items():
+        llms += f"## {t}\n\n" + "".join(f'- [{a["title"]}]({URL}/blog/{a["slug"]}.html): {a["desc"]}\n' for a in g) + "\n"
+    llms += f"## Institucional\n\n- [Página inicial]({URL}/): áreas de atuação e contato\n- [Todas as análises]({URL}/blog/)\n"
+    (SITE / "llms.txt").write_text(llms)
+    full = f"# Praxe Consultoria: análises sobre contratos administrativos\n\nFonte: {URL}/blog/\n\n"
+    for a in arts:
+        full += f'---\n\n# {a["title"]}\n\nURL: {URL}/blog/{a["slug"]}.html\nPublicado em: {a["date"]}\nBase normativa: {"; ".join(a.get("normas", []))}\n\n{a["desc"]}\n\n{texto(a["body"])}\n\n'
+        if a.get("faq"):
+            full += "## Perguntas frequentes\n\n" + "".join(f"**{q}**\n{r}\n\n" for q, r in a["faq"])
+    (SITE / "llms-full.txt").write_text(full)
+    from email.utils import format_datetime
+    from datetime import datetime, timezone
+    rfc = lambda iso: format_datetime(datetime.fromisoformat(iso).replace(hour=12, tzinfo=timezone.utc))
+    items = "".join(f'<item><title>{html.escape(a["title"])}</title><link>{URL}/blog/{a["slug"]}.html</link><guid isPermaLink="true">{URL}/blog/{a["slug"]}.html</guid>'
+                    f'<pubDate>{rfc(a["date"])}</pubDate><category>{html.escape(a["tag"])}</category><description>{html.escape(a["desc"])}</description></item>\n' for a in arts)
+    (SITE / "feed.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>\n'
+        f'<title>Análises | Praxe Consultoria</title><link>{URL}/blog/</link><description>Análises técnicas sobre contratos administrativos.</description><language>pt-BR</language>'
+        f'<lastBuildDate>{rfc(hoje)}</lastBuildDate><atom:link href="{URL}/feed.xml" rel="self" type="application/rss+xml"/>\n{items}</channel></rss>\n')
     nf = head("Página não encontrada | Praxe Consultoria", "Página não encontrada.", "404.html", "/").replace('content="index,follow,max-image-preview:large"', 'content="noindex"') + header("/") + \
         '<main><div class="ahd band"><div class="in"><span class="tag">Erro 404</span><h1>Página não encontrada</h1><p>O endereço pode ter mudado. <a href="/">Voltar ao início</a> ou <a href="/blog/">ver as análises</a>.</p></div></div></main>\n' + footer("/") + "</body>\n</html>\n"
     (SITE / "404.html").write_text(nf)

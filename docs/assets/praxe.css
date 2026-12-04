@@ -140,3 +140,14 @@ h1,h2,h3{font-family:var(--head);letter-spacing:-.02em}
 /* os desenhos não podem empurrar o tamanho da caixa que os contém */
 .art,.tiles{position:relative}
 .art>svg,.tiles>svg{position:absolute;inset:0;width:100%;height:100%}
+
+/* chamada ao fim do artigo e filtro do blog */
+.talk{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:var(--ice);padding:24px 28px;margin-top:48px;border-radius:4px}
+.talk b{display:block;font:600 19px/1.3 var(--head);margin-bottom:4px}
+.talk span{color:var(--ink2);font-size:15.5px}
+.body .talk .btn{flex:none;color:#fff;text-decoration:none}
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:36px}
+.filt button{font:500 14.5px var(--sans);color:var(--ink2);background:transparent;border:1px solid var(--rule);border-radius:999px;padding:8px 16px;cursor:pointer}
+.filt button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.filt button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
