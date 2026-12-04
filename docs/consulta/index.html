@@ -122,7 +122,7 @@ select.inp{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns=
 .big{font:600 clamp(44px,5vw,58px)/1 var(--head);letter-spacing:-.03em;color:var(--blue);margin:6px 0 6px;font-variant-numeric:tabular-nums}
 .big small{font-size:.42em;letter-spacing:0;color:var(--ink2);font-weight:500;margin-right:6px}
 .res .cap{font-size:15px;color:var(--ink2);margin:0 0 20px}
-.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-bottom:18px}
+.kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-bottom:18px}
 .kpi div{padding:14px 12px 14px 0}
 .kpi div+div{padding-left:14px;border-left:1px solid var(--rule)}
 .kpi b{display:block;font:600 22px/1.1 var(--head);font-variant-numeric:tabular-nums}
@@ -353,19 +353,18 @@ a.go{display:block;text-align:center;text-decoration:none;color:#fff}
   const result = (x, first, email) => {
     const name = x.empresa || cur.name;
     $('#s4name').textContent = name;
-    const kpi = x.encontrado ? `<div class="kpi"><div><b>${+x.orgaos}</b><span>${x.orgaos > 1 ? 'órgãos contratantes' : 'órgão contratante'}</span></div><div><b>${+x.contratos}</b><span>contratos analisados</span></div><div><b>5 anos</b><span>período que ainda pode ser revisto</span></div></div>` : '';
+    const kpi = x.encontrado ? `<div class="kpi"><div><b>${+x.orgaos}</b><span>${x.orgaos > 1 ? 'órgãos contratantes' : 'órgão contratante'}</span></div><div><b>${+x.contratos}</b><span>contratos analisados</span></div></div>` : '';
     const sent = `<div class="sent">${mailIco}<span>${esc(first)}, ${x.enviado ? 'o relatório foi enviado para' : 'o relatório segue para'} ${esc(email)}.</span></div>`;
     let html;
     if (x.valor) {
       html = `<div class="big"><small>R$</small><span id="count">0</span> mil</div>
-        <p class="cap">em valores a receber identificados nos contratos federais da empresa, de ${esc(x.periodo)}.</p>${kpi}
-        <div class="pot"><span>Considerando os últimos cinco anos, o valor pode chegar a</span><b>R$ ${mil(x.potencial)}</b></div>
+        <p class="cap">em valores a receber identificados nos contratos federais da empresa.</p>${kpi}
         <a class="go" href="${AGENDA}">Agendar conversa de 15 minutos</a>${sent}
         <p class="small">Estimativa preliminar, feita com dados públicos. O valor final depende da conferência dos documentos de cada contrato.</p>`;
     } else if (x.encontrado) {
       html = `<div class="big" style="font-size:34px">Valor baixo no período recente</div>
-        <p class="cap">Nos registros de ${esc(x.periodo)}, a estimativa ficou abaixo de R$ 2 mil. A análise dos últimos cinco anos pode mudar esse quadro.</p>${kpi}
-        <a class="go" href="mailto:contato@praxeconsultoria.com.br?subject=An%C3%A1lise%20de%20cinco%20anos">Pedir a análise de cinco anos</a>${sent}`;
+        <p class="cap">Nos registros analisados, a estimativa ficou abaixo de R$ 2 mil. Uma análise mais ampla dos contratos pode mudar esse quadro.</p>${kpi}
+        <a class="go" href="mailto:contato@praxeconsultoria.com.br?subject=An%C3%A1lise%20completa">Pedir a análise completa</a>${sent}`;
     } else {
       html = `<div class="big" style="font-size:34px">Análise encaminhada</div>
         <p class="cap">A equipe da Praxe vai conferir os contratos desta empresa. O resultado chega em <b>${esc(email)}</b> em até dois dias úteis.</p>
