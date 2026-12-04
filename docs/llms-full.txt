@@ -1,0 +1,1162 @@
+# Praxe Consultoria: análises sobre contratos administrativos
+
+Fonte: https://praxeconsultoria.com.br/blog/
+
+---
+
+# Reajuste precisa ser pedido? A preclusão no reajuste por índice e na repactuação
+
+URL: https://praxeconsultoria.com.br/blog/preclusao-no-reajuste-e-na-repactuacao.html
+Publicado em: 2026-12-04
+Base normativa: Lei 14.133/2021, arts. 25, §§ 7º e 8º, 92, § 3º, 131, 135 e 136; Lei 10.192/2001; Parecer 79/2019/DECOR/CGU/AGU; Parecer 3/2023/DECOR/CGU/AGU
+
+Quando o silêncio do contratado extingue o direito à recomposição de preços: o regime do reajuste por índice, o da repactuação e o papel da cláusula contratual.
+
+Entre as dúvidas mais repetidas na gestão de contratos administrativos está a de saber se o contratado perde o direito à recomposição de preços quando não a requer no momento próprio. A resposta não é única: depende do instituto em causa e, dentro de cada um, do que o edital e o contrato dispõem. Sobre a distinção entre os institutos, ver Reajuste, repactuação e revisão (https://praxeconsultoria.com.br/blog/reajuste-repactuacao-e-revisao.html).
+
+## O que é preclusão lógica
+
+Preclusão lógica é a perda de uma faculdade pela prática de ato incompatível com o seu exercício. No contrato administrativo, o ato tipicamente incompatível é a assinatura de termo aditivo de prorrogação que ratifica as condições vigentes, inclusive o preço, sem qualquer ressalva. O Tribunal de Contas da União adota essa noção desde o Acórdão 1.827/2008-Plenário.
+
+## Reajuste por índice: a regra é a não preclusão
+
+O reajuste em sentido estrito decorre da aplicação de índice previamente definido, cuja previsão é obrigatória no edital e no contrato (Lei 14.133/2021, arts. 25, § 7º, e 92, § 3º). Por não depender de demonstração de custos, a Advocacia-Geral da União firmou o entendimento de que, em regra, não há preclusão lógica do direito ao reajuste, cabendo à Administração aplicá-lo quando completado o interregno anual. O entendimento foi fixado sob a Lei 8.666/1993 (Parecer 79/2019/DECOR/CGU/AGU) e reafirmado sob a Lei 14.133/2021 (Parecer 3/2023/DECOR/CGU/AGU).
+A própria AGU ressalva a hipótese em que edital e contrato condicionam expressamente o reajuste a requerimento do contratado. Nesse caso, a inércia até a prorrogação ou o encerramento da vigência pode ser interpretada como renúncia.
+O manual de licitações e contratos do TCU registra a existência de precedentes pela concessão de ofício e, ao mesmo tempo, a ausência de jurisprudência consolidada sobre a preclusão no reajuste, com menção a entendimento divergente do Conselho da Justiça Federal. A matéria permanece, portanto, controvertida fora do âmbito de vinculação dos pareceres da AGU.
+
+## Repactuação: o pedido é pressuposto
+
+A repactuação exige demonstração analítica da variação dos custos e é precedida de solicitação do contratado (art. 135, § 6º). Aqui a orientação é estável: o pedido deve ser apresentado antes da prorrogação contratual ou do encerramento da vigência. Prorrogado o contrato sem ressalva, considera-se precluso o direito relativo aos custos já conhecidos naquela data.
+A situação mais delicada é a da convenção coletiva ainda não registrada no momento da prorrogação. A prática administrativa admite a inclusão de ressalva expressa no termo aditivo, que preserva o direito de repactuar tão logo o instrumento coletivo seja depositado.
+
+## A redação da cláusula decide
+
+| Situação | Reajuste por índice | Repactuação |
+| Contrato silente quanto ao pedido | Não há preclusão, segundo a AGU | Pedido necessário por força de lei |
+| Contrato exige requerimento | Inércia pode configurar renúncia | Pedido necessário |
+| Prorrogação sem ressalva | Controvertido fora da AGU | Preclusão do período anterior |
+| Prorrogação com ressalva | Direito preservado | Direito preservado |
+
+## Contrato encerrado
+
+O encerramento da vigência é o segundo marco temporal relevante. O art. 131, parágrafo único, da Lei 14.133/2021 determina que o pedido de restabelecimento do equilíbrio econômico-financeiro seja formulado durante a vigência do contrato e antes de eventual prorrogação. Pleito apresentado tempestivamente e ainda pendente não se perde com a extinção: o reconhecimento se dá, nesse caso, por termo indenizatório (art. 131, caput).
+
+## Síntese
+
+- No reajuste por índice, a posição da AGU é a de que o direito não preclui, salvo cláusula expressa que exija requerimento.
+- Na repactuação, o pedido é pressuposto legal e deve anteceder a prorrogação ou o fim da vigência.
+- A ressalva no termo aditivo é o instrumento que preserva direitos ainda não quantificáveis.
+- A leitura do edital e do contrato precede qualquer conclusão.
+
+## Perguntas frequentes
+
+**O reajuste por índice depende de pedido da empresa?**
+Em regra, não. A Advocacia-Geral da União entende que não há preclusão lógica do direito ao reajuste em sentido estrito, salvo se edital e contrato exigirem expressamente o requerimento prévio do contratado. O TCU registra precedentes pela concessão de ofício, mas reconhece que não há jurisprudência consolidada.
+
+**Assinar a prorrogação sem pedir a repactuação faz perder o direito?**
+Sim, quanto ao período anterior. A orientação consolidada é a de que a prorrogação sem ressalva configura preclusão lógica do direito de repactuar os custos já conhecidos naquela data.
+
+**O que é a ressalva no termo aditivo?**
+É a cláusula pela qual as partes registram que a prorrogação não importa renúncia à repactuação ainda não concluída, por exemplo quando a convenção coletiva do período ainda não foi registrada.
+
+**Vale a cláusula que condiciona o reajuste a requerimento?**
+A AGU a trata como exceção à regra da não preclusão: se o edital e o contrato exigem expressamente o pedido, a ausência dele até a prorrogação ou o encerramento pode ser lida como renúncia.
+
+---
+
+# Data-base do reajuste na Lei 14.133/2021: de quando se contam os doze meses
+
+URL: https://praxeconsultoria.com.br/blog/data-base-do-reajuste-na-lei-14133.html
+Publicado em: 2026-12-04
+Base normativa: Lei 14.133/2021, arts. 25, §§ 7º e 8º, 92, § 3º, e 135; Lei 10.192/2001, arts. 2º e 3º; Portaria TCU 122/2023
+
+O marco inicial da anualidade no reajuste por índice e na repactuação: orçamento estimado, proposta e instrumento coletivo, com exemplos de linha do tempo.
+
+A periodicidade anual do reajuste é regra de ordem pública: a Lei 10.192/2001 declara nula a estipulação de reajuste com periodicidade inferior a um ano (art. 2º, § 1º). A dificuldade prática não está no intervalo, mas no ponto de partida. A Lei 14.133/2021 fixou marcos diferentes para o reajuste por índice e para a repactuação, e nenhum deles é a assinatura do contrato.
+
+## Reajuste por índice: data do orçamento estimado
+
+O edital deve prever índice de reajustamento com data-base vinculada à data do orçamento estimado, independentemente do prazo de duração do contrato (art. 25, § 7º; art. 92, § 3º). A opção legislativa parte de uma constatação simples: o preço ofertado na licitação reflete custos da época em que a Administração orçou o objeto, não da época em que o contrato foi assinado.
+O Tribunal de Contas da União já qualificava a data do orçamento como o marco mais adequado (Acórdãos 19/2017 e 2.265/2020, ambos do Plenário) e reputa irregular a contagem a partir da assinatura do contrato (Acórdão 1.587/2023-Plenário). Para as próprias contratações, o Tribunal definiu, na Portaria TCU 122/2023, que se considera data do orçamento estimado aquela em que os dados da pesquisa de preços foram juntados aos autos.
+
+## Repactuação: proposta e instrumento coletivo
+
+Nos serviços contínuos com dedicação exclusiva ou predominância de mão de obra, o art. 135 vincula a anualidade a dois marcos:
+
+- custos decorrentes do mercado: data da apresentação da proposta;
+- custos de mão de obra: data do acordo, convenção ou dissídio coletivo ao qual a proposta esteja vinculada.
+
+Por isso um mesmo contrato pode ter duas datas-base, e a repactuação pode ser dividida em parcelas, em momentos distintos (art. 135, § 4º).
+
+## Uma linha do tempo
+
+| Evento | Data | Efeito |
+| Orçamento estimado | março de 2025 | Data-base do reajuste por índice |
+| Apresentação da proposta | junho de 2025 | Data-base dos insumos na repactuação |
+| Assinatura do contrato | agosto de 2025 | Início da vigência; não é data-base |
+| Primeiro reajuste por índice | março de 2026 | Sete meses após a assinatura |
+| Segundo reajuste por índice | março de 2027 | Um ano após o anterior |
+
+O exemplo evidencia o efeito mais contraintuitivo do regime: o primeiro reajuste pode ser devido muito antes de o contrato completar um ano.
+
+## Reajustes subsequentes
+
+Os reajustes seguintes contam-se da data a que se referiu o anterior, em períodos sucessivos de um ano (Lei 10.192/2001, art. 3º, § 1º). A demora na formalização de um reajuste não desloca a data-base: os efeitos financeiros retroagem ao aniversário, e o ciclo seguinte se conta a partir dele.
+
+## Contratos regidos pela Lei 8.666/1993
+
+Nos contratos ainda regidos pela lei anterior, a data-base é a definida no edital, que podia eleger a data da apresentação da proposta ou a do orçamento a que ela se referisse (Lei 8.666/1993, art. 40, XI; Lei 10.192/2001, art. 3º, § 1º). A regra do contrato prevalece, e não se altera pela superveniência da nova lei.
+
+## Cláusula em desacordo com a lei
+
+É frequente a cláusula que, em contrato regido pela Lei 14.133/2021, fixa o marco na apresentação da proposta ou na assinatura. A questão de qual data prevalece, se a contratual ou a legal, não tem solução uniforme e deve ser examinada à luz do edital, das respostas a pedidos de esclarecimento e da orientação do órgão de assessoramento jurídico competente.
+
+## Perguntas frequentes
+
+**O reajuste conta da assinatura do contrato?**
+Não. Na Lei 14.133/2021 a data-base do reajuste por índice é vinculada à data do orçamento estimado. O TCU considera irregular a contagem a partir da assinatura do contrato (Acórdão 1.587/2023-Plenário).
+
+**O primeiro reajuste pode ocorrer antes de doze meses de contrato?**
+Sim. Como o marco é anterior à assinatura, o interregno de um ano pode se completar antes do primeiro aniversário do contrato.
+
+**De quando se contam os reajustes seguintes?**
+Da data a que se referiu o reajuste anterior, em períodos sucessivos de um ano.
+
+**O que é a data do orçamento estimado?**
+É a data de referência da estimativa de preços da Administração a que a proposta se reporta. No âmbito do TCU, a Portaria 122/2023 adota a data em que os dados da pesquisa de preços foram juntados aos autos.
+
+---
+
+# Como calcular o reajuste contratual pelo IPCA: número-índice, Calculadora do Cidadão e Contratos.gov.br
+
+URL: https://praxeconsultoria.com.br/blog/como-calcular-o-reajuste-contratual-pelo-ipca.html
+Publicado em: 2026-12-04
+Base normativa: Lei 14.133/2021, arts. 25, § 7º, 92, § 3º, e 136; Lei 10.192/2001; Decreto 1.054/1994, art. 5º
+
+Por que três ferramentas produzem três percentuais para o mesmo contrato: o período de doze meses, o número-índice e o arredondamento no cálculo do reajuste.
+
+O cálculo do reajuste por índice é aritmeticamente simples e, ainda assim, fonte constante de divergência entre contratado e Administração. As diferenças raramente decorrem de erro de conta. Decorrem da escolha do período, da forma de acumular o índice e do arredondamento. Este texto percorre os três pontos com um exemplo ilustrativo.
+
+## A fórmula
+
+A fórmula clássica, reproduzida em grande parte dos editais federais a partir do art. 5º do Decreto 1.054/1994, é:
+R = V × (I − I0) / I0
+em que R é o valor do reajuste, V é o valor a reajustar, I0 é o número-índice do mês de referência inicial e I é o número-índice do mês de referência final. O quociente I / I0 é o fator de reajuste.
+
+## O período de doze meses
+
+O número-índice de um mês incorpora a variação de preços ocorrida até o fim daquele mês. Para acumular doze meses de variação, de maio de 2025 a abril de 2026, divide-se o número-índice de abril de 2026 pelo de abril de 2025. O erro mais comum é dividir o número-índice de maio de 2026 pelo de maio de 2025 e, além disso, informar "maio a maio" em calculadoras que tratam os dois meses como inclusivos, o que acumula treze variações mensais.
+
+| Forma de apurar | O que se informa | Meses acumulados |
+| Número-índice | I = abril de 2026; I0 = abril de 2025 | 12 |
+| Calculadora do Cidadão (Banco Central) | Data inicial 05/2025; data final 04/2026 | 12 |
+| Calculadora, com período "maio a maio" | Data inicial 05/2025; data final 05/2026 | 13 |
+
+A redação do contrato pode adotar convenção diversa quanto ao mês de referência (por exemplo, o índice do mês anterior ao da data-base). A cláusula prevalece; o que não se admite é período de apuração superior ou inferior a doze meses.
+
+## Exemplo ilustrativo
+
+Os números-índice a seguir são hipotéticos e servem apenas para demonstrar o método.
+
+- Valor mensal reajustável: R$ 100.000,00
+- Número-índice inicial (I0): 7.000,00
+- Número-índice final (I): 7.350,00
+- Fator: 7.350,00 ÷ 7.000,00 = 1,0500
+- Novo valor mensal: R$ 105.000,00
+
+Quem acumula as doze taxas mensais publicadas, cada uma arredondada a duas casas, chega a resultado ligeiramente diferente. A série de números-índice elimina essa imprecisão, e por isso é o método preferível.
+
+## Arredondamento
+
+As ferramentas divergem no número de casas decimais do fator e no tratamento do resultado (truncamento ou arredondamento). Em contratos com preços unitários pequenos e grandes quantidades, a diferença na quarta casa do fator produz centavos no unitário e valores relevantes no total. Convém que o contrato, ou o primeiro apostilamento, explicite o critério.
+
+## Sobre o que incide
+
+O índice incide sobre as parcelas que o contrato define como reajustáveis. Nos serviços com dedicação exclusiva de mão de obra, a parcela de pessoal é recomposta por repactuação, e o índice alcança apenas insumos e materiais, quando assim previsto. Em obras e fornecimentos parcelados, reajustam-se as parcelas executadas após o aniversário da data-base.
+
+## Formalização
+
+O reajuste previsto no contrato não constitui alteração contratual e é registrado por apostila (art. 136, I). O apostilamento indica o índice, o período de apuração, o fator e a data a partir da qual o novo valor produz efeitos. Sobre o marco inicial, ver Data-base do reajuste na Lei 14.133/2021 (https://praxeconsultoria.com.br/blog/data-base-do-reajuste-na-lei-14133.html).
+
+## Perguntas frequentes
+
+**Qual período informar na Calculadora do Cidadão?**
+Doze meses, do mês da data-base ao mês anterior ao aniversário. Para data-base em maio de 2025, informa-se de maio de 2025 a abril de 2026.
+
+**Por que o percentual do órgão difere do calculado pela empresa?**
+As causas mais comuns são a inclusão de um décimo terceiro mês no período, o uso de taxas mensais já arredondadas e critérios diferentes de arredondamento do resultado.
+
+**O reajuste incide sobre todo o valor do contrato?**
+Incide sobre as parcelas que o contrato declara reajustáveis pelo índice. Em contratos com mão de obra, a parcela de pessoal segue a repactuação, e o índice alcança os insumos.
+
+**É preciso termo aditivo?**
+Não. O reajuste previsto no contrato é registrado por simples apostila (Lei 14.133/2021, art. 136, I).
+
+---
+
+# Qual convenção coletiva vale na proposta e na repactuação
+
+URL: https://praxeconsultoria.com.br/blog/convencao-coletiva-na-proposta-e-na-repactuacao.html
+Publicado em: 2026-12-04
+Base normativa: Lei 14.133/2021, art. 135; Decreto 12.174/2024; IN SEGES/MGI 176/2024; Acórdão 1.207/2024-TCU-Plenário
+
+Enquadramento sindical, convenção paradigma e repactuação em contratos com dedicação exclusiva de mão de obra, após o Acórdão 1.207/2024 do TCU e a IN SEGES/MGI 176/2024.
+
+Nos serviços contínuos com dedicação exclusiva de mão de obra, a convenção coletiva de trabalho determina a maior parte do preço. A definição de qual instrumento coletivo se aplica repercute na licitação, quando a proposta é montada, e durante toda a execução, a cada repactuação. O tema foi redesenhado em 2024 por decisão do Tribunal de Contas da União e por regulamentação federal específica.
+
+## O enquadramento sindical é da empresa
+
+O enquadramento sindical decorre da atividade econômica preponderante do empregador e da base territorial da prestação dos serviços. Não é escolha do licitante, nem da Administração. Dessa premissa o TCU extraiu, em resposta a consulta, que o edital não pode determinar a convenção coletiva a ser adotada pelas licitantes como base da proposta (Acórdão 1.207/2024-Plenário), pois a imposição poderia excluir empresas regularmente vinculadas a outro instrumento.
+
+## O que o edital pode exigir
+
+O mesmo acórdão admite que o edital condicione a aceitação da proposta à observância de valores mínimos de salário e de auxílio-alimentação, iguais ou superiores aos orçados pela Administração, além de outros benefícios essenciais estimados com base na convenção paradigma. O licitante permanece livre para indicar a convenção a que está vinculado, desde que compatível com seu enquadramento, e fica obrigado pelos valores que declarou.
+
+## A convenção paradigma
+
+O Decreto 12.174/2024 e a IN SEGES/MGI 176/2024 disciplinam o tema para a administração federal direta, autárquica e fundacional. No planejamento, o órgão identifica o acordo, a convenção ou o dissídio que servirá de paradigma para estabelecer os custos da categoria (IN 176/2024, art. 2º, II). Na licitação, a empresa apresenta declaração de enquadramento sindical e cópia do instrumento coletivo que utilizou (art. 5º). Na análise da proposta, havendo diferença entre a convenção da licitante e a paradigma, prevalece o valor mais benéfico ao trabalhador (art. 7º).
+
+## Na repactuação
+
+O art. 135 da Lei 14.133/2021 vincula a repactuação dos custos de mão de obra ao instrumento coletivo a que a proposta esteja vinculada, admitindo datas distintas por categoria quando houver mais de um (§ 5º). A IN 176/2024 detalha a hipótese de a convenção da contratada ser diferente da paradigma (art. 9º):
+
+- os valores são corrigidos pelos reajustes da convenção à qual a contratada está vinculada;
+- na ausência de cláusula de reajuste, adota-se a diferença percentual entre o instrumento anterior e o vigente;
+- em qualquer caso, preservam-se os direitos mais benéficos ao trabalhador.
+
+## Limites à vinculação
+
+A Administração não se vincula às disposições de instrumentos coletivos que tratem de matéria não trabalhista, de pagamento de participação nos lucros ou resultados, ou que estabeleçam direitos não previstos em lei, como valores ou índices obrigatórios de encargos sociais (art. 135, § 1º). É vedada, ainda, a vinculação a cláusulas que se apliquem exclusivamente a contratos com a Administração Pública (§ 2º).
+
+## Situações recorrentes
+
+- Convenção nova no curso da licitação. A proposta se vincula ao instrumento vigente na data de sua apresentação; a variação posterior é matéria de repactuação.
+- Categorias distintas no mesmo contrato. Cada categoria segue o seu instrumento, com data-base própria.
+- Convenção sem a função contratada. A ausência de piso para o posto exige exame do enquadramento e, se for o caso, de categoria diferenciada.
+- Contratos anteriores a novembro de 2024. A IN 176/2024 não impôs a adaptação dos editais e contratos já existentes, que seguem suas próprias cláusulas.
+
+Sobre o prazo para requerer, ver A preclusão no reajuste por índice e na repactuação (https://praxeconsultoria.com.br/blog/preclusao-no-reajuste-e-na-repactuacao.html).
+
+## Perguntas frequentes
+
+**O edital pode impor a convenção coletiva a ser usada na proposta?**
+Não. O TCU respondeu a consulta afirmando que o edital não pode determinar a convenção coletiva que as licitantes devem adotar (Acórdão 1.207/2024-Plenário). Pode, porém, exigir que salário e auxílio-alimentação não sejam inferiores aos valores orçados.
+
+**O que é a convenção paradigma?**
+É o instrumento coletivo que o órgão identifica, no planejamento, como referência para estimar os custos da categoria profissional na localidade da prestação dos serviços.
+
+**Qual convenção rege a repactuação?**
+Na administração federal direta, autárquica e fundacional, a IN SEGES/MGI 176/2024 manda corrigir os valores pelos reajustes da convenção à qual a contratada está vinculada, preservados os direitos mais benéficos ao trabalhador.
+
+**A Administração se vincula a toda cláusula da convenção?**
+Não. O art. 135, §§ 1º e 2º, afasta cláusulas sobre matéria não trabalhista, participação nos lucros, direitos não previstos em lei e disposições aplicáveis apenas a contratos com a Administração.
+
+---
+
+# Glosa em contratos de terceirização: o que pode ser descontado da fatura
+
+URL: https://praxeconsultoria.com.br/blog/glosa-em-contratos-de-terceirizacao.html
+Publicado em: 2026-12-04
+Base normativa: Lei 14.133/2021, arts. 117, 140, 143 e 155 a 158; Lei 4.320/1964, arts. 62 e 63; IN SEGES/MP 5/2017
+
+Glosa, ajuste por medição de resultado e sanção são figuras distintas, com fundamentos e ritos próprios. Como identificar cada desconto feito na fatura.
+
+O desconto em fatura é uma das ocorrências mais comuns na execução de contratos de serviços contínuos e, com frequência, chega ao contratado sem identificação precisa de sua natureza. A distinção importa: glosa, ajuste por medição de resultado e sanção têm fundamentos diferentes e se submetem a ritos diferentes.
+
+## Três figuras
+
+|  | Glosa | Ajuste por medição de resultado | Sanção (multa) |
+| Fundamento | Liquidação da despesa: paga-se o que foi executado | Critério de remuneração previsto no contrato | Infração contratual |
+| Fato | Parcela não executada ou não comprovada | Serviço prestado abaixo do nível de qualidade pactuado | Inadimplemento imputável ao contratado |
+| Rito | Apuração pela fiscalização, com ciência do contratado | Aplicação dos indicadores e faixas do contrato | Processo administrativo com defesa prévia |
+| Natureza | Não é penalidade | Não é penalidade | Penalidade |
+
+## Glosa: o fundamento está na liquidação
+
+A liquidação da despesa consiste na verificação do direito adquirido pelo credor, com base nos comprovantes da entrega do material ou da prestação efetiva do serviço (Lei 4.320/1964, art. 63). Se parte do objeto não foi prestada, não há direito ao pagamento correspondente. É nesse sentido que se fala em glosa: posto não ocupado sem substituição, insumo previsto e não fornecido, benefício planilhado e não concedido ao trabalhador.
+Por não ter caráter punitivo, a glosa corresponde ao valor do que deixou de ser entregue. A forma de apurá-la decorre da planilha de custos e das regras de medição do contrato. Sobre as etapas da despesa, ver Empenho, liquidação e pagamento (https://praxeconsultoria.com.br/blog/empenho-liquidacao-e-pagamento.html).
+
+## Ajuste por medição de resultado
+
+A IN SEGES/MP 5/2017 prevê o Instrumento de Medição de Resultado, pelo qual o pagamento é dimensionado conforme indicadores de qualidade definidos no contrato. O desconto, aqui, não pressupõe inexecução de parcela identificável: decorre de o serviço ter ficado abaixo da meta. O contrato deve fixar indicadores, faixas de tolerância e o percentual de adequação do pagamento, e a aplicação se limita ao que foi pactuado.
+
+## Sanção
+
+A multa e as demais sanções dos arts. 155 e 156 da Lei 14.133/2021 dependem de processo administrativo. Na aplicação de multa, é facultada a defesa do interessado no prazo de quinze dias úteis, contado da intimação (art. 157). Não se confunde com a glosa, e não pode ser aplicada sob essa denominação para dispensar o rito.
+
+## Hipóteses mais frequentes
+
+- Falta sem substituição. Glosa-se o custo do posto pelo período descoberto, segundo a planilha.
+- Vale-transporte e auxílio-alimentação. Discute-se se a base é o valor planilhado ou o efetivamente despendido, o que depende do regime de remuneração do contrato.
+- Uniformes, equipamentos e materiais não entregues. Glosa-se o item não fornecido, pela cota prevista na planilha.
+- Atraso em obrigação acessória. Em regra é matéria de medição de resultado ou de sanção, não de glosa.
+
+## Glosa posterior ao pagamento
+
+O ateste e o pagamento não impedem a Administração de rever valor pago indevidamente. A revisão, contudo, afeta situação já consolidada em favor do contratado e deve ser precedida de processo com contraditório, antes de qualquer compensação em faturas seguintes ou execução da garantia.
+
+## Parcela não questionada
+
+Havendo controvérsia sobre a execução do objeto, quanto a dimensão, qualidade e quantidade, a parcela incontroversa deve ser liberada no prazo previsto para pagamento (Lei 14.133/2021, art. 143). A divergência sobre um item não autoriza a retenção da fatura inteira. Ver Parcela incontroversa (https://praxeconsultoria.com.br/blog/parcela-incontroversa-art-143.html).
+
+## Perguntas frequentes
+
+**Glosa é penalidade?**
+Não. A glosa é o não pagamento de parcela do objeto que não foi executada ou não foi comprovada. Penalidade é a sanção administrativa, que depende de processo com defesa prévia.
+
+**O órgão pode glosar e multar pelo mesmo fato?**
+São consequências de natureza diferente. A glosa evita o pagamento do que não foi entregue; a multa pune o inadimplemento. A cumulação depende do que o contrato prevê e do devido processo para a sanção.
+
+**Pode haver glosa depois de a nota ter sido atestada e paga?**
+A Administração pode rever pagamento indevido, mas deve fazê-lo em processo que assegure contraditório ao contratado antes de qualquer compensação em faturas seguintes.
+
+**A glosa de vale-transporte usa o valor da planilha ou o efetivamente pago?**
+Depende da forma de remuneração prevista no contrato. É ponto a ser verificado no instrumento e em seus anexos, pois há contratos que remuneram pelo custo planilhado e outros pelo custo efetivo.
+
+---
+
+# Atraso de pagamento pela Administração: quando o contratado pode suspender a execução
+
+URL: https://praxeconsultoria.com.br/blog/atraso-de-pagamento-e-suspensao-do-contrato.html
+Publicado em: 2026-12-04
+Base normativa: Lei 14.133/2021, arts. 137, §§ 2º e 3º, 138, 141 e 143; Lei 8.666/1993, art. 78, XV
+
+O marco de dois meses da Lei 14.133/2021, a diferença entre suspender e extinguir o contrato e os limites dessa prerrogativa nos serviços com mão de obra.
+
+A Lei 14.133/2021 reconhece ao contratado, diante de atraso prolongado de pagamento, o direito à extinção do contrato e a faculdade de suspender a execução. O exercício dessas prerrogativas é cercado de condições que, ignoradas, convertem um direito em inadimplemento. Este texto examina os requisitos.
+
+## O marco legal
+
+O contratado tem direito à extinção do contrato em caso de atraso superior a dois meses, contado da emissão da nota fiscal, dos pagamentos ou de parcelas de pagamentos devidos pela Administração (art. 137, § 2º, IV). A lei anterior fixava prazo de noventa dias (Lei 8.666/1993, art. 78, XV), que continua aplicável aos contratos por ela regidos.
+
+## Suspender não é extinguir
+
+Verificada a hipótese, o contratado pode optar pela suspensão do cumprimento das obrigações assumidas até a normalização da situação, admitido o restabelecimento do equilíbrio econômico-financeiro (art. 137, § 3º, II). São caminhos distintos:
+
+|  | Suspensão | Extinção |
+| Efeito | Paralisa a execução; o contrato subsiste | Encerra o vínculo |
+| Forma | Opção do contratado, formalmente comunicada | Consensual, arbitral ou judicial (art. 138) |
+| Retomada | Com a normalização dos pagamentos | Não há |
+
+O contratado não dispõe de poder de extinção unilateral, que é prerrogativa da Administração. Sem acordo, a extinção depende de decisão arbitral ou judicial.
+
+## Exceções
+
+A suspensão e a extinção por atraso não são admitidas em caso de calamidade pública, de grave perturbação da ordem interna ou de guerra, nem quando o atraso decorrer de ato ou fato que o contratado tenha praticado, do qual tenha participado ou para o qual tenha contribuído (art. 137, § 3º, I).
+
+## Como se conta o prazo
+
+A lei adota como termo inicial a emissão da nota fiscal. Na prática, a contagem pressupõe documento fiscal regularmente emitido e instruído com o que o contrato exige para a liquidação. Nota apresentada sem a documentação contratual, ou devolvida para correção, dá margem à alegação de que o contratado contribuiu para o atraso, o que afasta a prerrogativa.
+O prazo para pagamento, por sua vez, é o do contrato, e as obrigações são pagas segundo a ordem cronológica de exigibilidade em cada fonte de recursos (art. 141). Ver Ordem cronológica de pagamentos (https://praxeconsultoria.com.br/blog/ordem-cronologica-de-pagamentos.html).
+
+## Serviços com dedicação exclusiva de mão de obra
+
+O atraso da Administração não transfere ao trabalhador o risco do contrato. Salários, benefícios e encargos são obrigações do empregador, exigíveis nas datas legais independentemente do recebimento da fatura. A suspensão da execução, quando cabível, não suspende os contratos de trabalho nem autoriza o atraso de salários, e o inadimplemento trabalhista sujeita o contratado às sanções contratuais e às medidas do art. 121, § 3º, da Lei 14.133/2021.
+
+## Cautelas
+
+- Conferir a lei de regência do contrato, que define o prazo aplicável.
+- Verificar se a nota fiscal foi emitida e instruída conforme o contrato.
+- Comunicar formalmente a intenção de suspender, com indicação das faturas em atraso.
+- Avaliar a essencialidade do serviço e as consequências da paralisação.
+- Havendo divergência parcial sobre a fatura, lembrar que a parcela incontroversa deve ser paga no prazo (art. 143).
+
+## Perguntas frequentes
+
+**Depois de quanto tempo de atraso a empresa pode suspender o serviço?**
+Na Lei 14.133/2021, após atraso superior a dois meses, contado da emissão da nota fiscal (art. 137, § 2º, IV). Nos contratos regidos pela Lei 8.666/1993, o prazo é de noventa dias (art. 78, XV).
+
+**A suspensão é automática?**
+Não. É uma opção do contratado, que deve ser comunicada formalmente à Administração, e não se aplica em caso de calamidade pública, grave perturbação da ordem interna ou guerra, nem quando o contratado contribuiu para o atraso.
+
+**O atraso do órgão autoriza atrasar salários?**
+Não. As obrigações trabalhistas são do empregador e não se condicionam ao recebimento da fatura.
+
+**O contratado pode rescindir o contrato por conta própria?**
+Não. A extinção por iniciativa do contratado se dá de forma consensual ou por decisão arbitral ou judicial (art. 138).
+
+---
+
+# CADIN e contratos administrativos: o que mudou com a Lei 14.973/2024
+
+URL: https://praxeconsultoria.com.br/blog/cadin-e-contratos-administrativos.html
+Publicado em: 2026-12-04
+Base normativa: Lei 10.522/2002, arts. 6º e 6º-A; Lei 14.973/2024; Parecer 63/2024/DECOR/CGU/AGU
+
+O registro no CADIN passou a impedir a celebração de contratos e aditamentos com a administração federal. Alcance da regra, prorrogações e contratos em curso.
+
+O Cadastro Informativo de Créditos não Quitados do Setor Público Federal (CADIN) era, até 2024, um registro de consulta obrigatória sem efeito impeditivo sobre as contratações. A Lei 14.973/2024 alterou a Lei 10.522/2002 e atribuiu ao registro consequência direta: a existência de inscrição passou a impedir a celebração de contratos e de seus aditamentos com a administração pública federal.
+
+## A alteração
+
+O art. 6º da Lei 10.522/2002 determina a consulta prévia ao CADIN, pelos órgãos e entidades da administração federal, para a celebração de convênios, acordos, ajustes ou contratos que envolvam desembolso de recursos públicos, e de seus aditamentos. O art. 6º-A, incluído pela Lei 14.973/2024, passou a qualificar a existência de registro como fator impeditivo para a prática desses atos. A regra produz efeitos desde 16 de setembro de 2024.
+
+## Atos alcançados
+
+- celebração de contratos administrativos;
+- termos aditivos, inclusive os de prorrogação de vigência;
+- convênios, acordos e demais ajustes com desembolso de recursos federais.
+
+A lei associa o impedimento ao momento da celebração. A consulta é feita antes da assinatura, e não na habilitação, embora a verificação antecipada seja recomendável para evitar a frustração da contratação.
+
+## Contratos em curso e prorrogação
+
+O ponto de maior repercussão é a prorrogação de serviços contínuos. Como ela se formaliza por termo aditivo, a regra é a de que o registro impede a prorrogação. Para os contratos celebrados antes de 16 de setembro de 2024, a Advocacia-Geral da União admitiu a prorrogação em caráter excepcional, à luz dos arts. 20 a 22 da Lei de Introdução às Normas do Direito Brasileiro, que mandam considerar as consequências práticas da decisão (Parecer 63/2024/DECOR/CGU/AGU).
+Para os contratos posteriores, a doutrina especializada admite a prorrogação apenas em situações extremas, devidamente motivadas, quando a substituição abrupta do contratado gerar risco relevante ao interesse público, e sempre com fixação de prazo para a regularização.
+
+## Reajuste e repactuação
+
+O reajuste e a repactuação previstos no contrato são registrados por apostila e não constituem alteração contratual (Lei 14.133/2021, art. 136, I). A extensão do impedimento a esses atos é tema em discussão nos órgãos de assessoramento jurídico, e a orientação aplicável deve ser verificada junto ao órgão contratante.
+
+## Pagamento de serviços prestados
+
+O pagamento de obrigação já executada não figura entre os atos que a lei condiciona à inexistência de registro. A questão se aproxima daquela tratada em Regularidade fiscal e retenção de pagamento (https://praxeconsultoria.com.br/blog/regularidade-fiscal-e-retencao-de-pagamento.html): a irregularidade superveniente do contratado tem consequências contratuais próprias, que não se confundem com a recusa de pagar o que foi recebido.
+
+## CADIN e regularidade fiscal
+
+O CADIN não se limita a débitos tributários. Reúne obrigações pecuniárias vencidas e não pagas perante órgãos e entidades federais, como multas de agências reguladoras e de órgãos de fiscalização. A certidão de regularidade fiscal perante a Fazenda Nacional não atesta, por si, a inexistência de registro.
+
+## Gestão do risco
+
+- Consultar a situação da empresa antes de cada assinatura e com antecedência em relação às prorrogações.
+- Identificar o órgão responsável pela inscrição e a natureza do débito.
+- Regularizar ou discutir o débito pela via própria, com atenção ao prazo de baixa do registro.
+
+## Perguntas frequentes
+
+**Empresa registrada no CADIN pode participar de licitação?**
+A lei estabelece o impedimento para a celebração dos ajustes, e a consulta é feita previamente a esse ato. Há doutrina no sentido de que o registro não impede a participação no certame, mas impede a contratação enquanto perdurar.
+
+**O registro impede a prorrogação do contrato?**
+Em regra, sim, porque a prorrogação se formaliza por termo aditivo, e os aditamentos estão alcançados. A AGU admitiu prorrogação excepcional de contratos anteriores a 16 de setembro de 2024, com base na Lei de Introdução às Normas do Direito Brasileiro.
+
+**Certidão negativa da Receita Federal substitui a consulta ao CADIN?**
+Não. São verificações distintas. O CADIN reúne débitos com diversos órgãos e entidades federais, e não apenas os tributários.
+
+**Como levantar o impedimento?**
+Pela regularização do débito que deu causa ao registro perante o órgão ou a entidade responsável pela inscrição.
+
+---
+
+# Fatura pendente após o encerramento do contrato: restos a pagar, exercícios anteriores e reconhecimento de dívida
+
+URL: https://praxeconsultoria.com.br/blog/fatura-pendente-apos-o-encerramento-do-contrato.html
+Publicado em: 2026-12-04
+Base normativa: Lei 4.320/1964, arts. 35 a 37 e 58 a 64; Decreto 93.872/1986, art. 22; Lei 14.133/2021, arts. 131 e 149
+
+O fim da vigência não extingue a obrigação de pagar o que foi executado. Os três caminhos orçamentários para a quitação e o que distingue cada um.
+
+É comum que o encerramento de um contrato deixe valores por pagar: a última fatura, uma medição final, diferenças de reajuste apostilado tardiamente. A extinção da vigência não extingue a obrigação de pagamento. O que muda, conforme a situação orçamentária da despesa, é o caminho pelo qual a Administração a quita.
+
+## Vigência e pagamento são coisas distintas
+
+A vigência contratual delimita o período em que as obrigações podem ser executadas. O pagamento é ato posterior, que depende da liquidação, isto é, da verificação do direito do credor com base na comprovação da entrega ou da prestação (Lei 4.320/1964, art. 63). Obrigação regularmente constituída durante a vigência permanece exigível após o seu término. Sobre os estágios da despesa, ver Empenho, liquidação e pagamento (https://praxeconsultoria.com.br/blog/empenho-liquidacao-e-pagamento.html).
+
+## Três caminhos
+
+|  | Pagamento no exercício | Restos a pagar | Despesas de exercícios anteriores |
+| Situação | Há empenho com saldo no exercício corrente | Despesa empenhada e não paga até 31 de dezembro | Exercício encerrado, sem empenho válido ou com empenho insuficiente ou cancelado |
+| Orçamento que suporta | O do exercício | O do exercício em que houve o empenho | O do exercício em que ocorre o pagamento |
+| Base | Lei 4.320/1964, arts. 58 a 64 | Lei 4.320/1964, art. 36 | Lei 4.320/1964, art. 37 |
+
+## Restos a pagar
+
+Consideram-se restos a pagar as despesas empenhadas e não pagas até 31 de dezembro, distinguindo-se as processadas (já liquidadas) das não processadas (art. 36). A inscrição preserva o empenho para pagamento no exercício seguinte. A manutenção de restos a pagar não processados está sujeita a prazos e a cancelamento segundo as normas de execução financeira de cada ente, o que explica a relevância de acompanhar a situação do empenho na virada do exercício.
+
+## Despesas de exercícios anteriores
+
+O art. 37 da Lei 4.320/1964 autoriza o pagamento, à conta de dotação específica do orçamento vigente, de três grupos de obrigações de exercícios encerrados: as despesas para as quais o orçamento respectivo consignava crédito próprio, com saldo suficiente, mas que não foram processadas na época própria; os restos a pagar com prescrição interrompida; e os compromissos reconhecidos após o encerramento do exercício. Na esfera federal, o tema é detalhado pelo art. 22 do Decreto 93.872/1986.
+
+## Reconhecimento de dívida
+
+O pagamento à conta de despesas de exercícios anteriores é precedido de processo de reconhecimento de dívida, no qual a autoridade competente identifica o credor, o valor, a origem da obrigação e a razão pela qual a despesa não foi paga no exercício próprio. Trata-se de procedimento interno da Administração, usualmente submetido à assessoria jurídica e ao ordenador de despesas, e depende de disponibilidade no orçamento corrente.
+
+## Execução sem cobertura contratual
+
+Situação diversa é a da prestação realizada sem contrato vigente ou além do saldo contratado. A Lei 14.133/2021 preserva o dever de a Administração indenizar o contratado pelo que houver executado e por outros prejuízos regularmente comprovados, desde que não lhe sejam imputáveis, promovendo-se a responsabilização de quem deu causa (art. 149). O pagamento, nesse caso, tem natureza indenizatória.
+
+## Diferenças de reajuste e de repactuação
+
+Valores decorrentes de reajuste ou repactuação requeridos na vigência e concedidos depois dela seguem a mesma lógica orçamentária: parcelas do exercício corrente são pagas à conta do empenho vigente, e as de exercícios encerrados, por reconhecimento de dívida. A extinção do contrato não impede o reconhecimento de desequilíbrio tempestivamente pleiteado, que se formaliza por termo indenizatório (art. 131).
+
+## Perguntas frequentes
+
+**A Administração pode pagar depois do fim da vigência?**
+Sim. A vigência delimita o período de execução das obrigações. O pagamento do que foi regularmente executado nesse período pode ocorrer depois dela.
+
+**Qual a diferença entre restos a pagar e despesas de exercícios anteriores?**
+Restos a pagar são despesas empenhadas e não pagas até 31 de dezembro. Despesas de exercícios anteriores são pagas à conta do orçamento vigente, quando o empenho não existiu, foi insuficiente ou foi cancelado.
+
+**O que é reconhecimento de dívida?**
+É o ato pelo qual a autoridade competente, em processo próprio, reconhece obrigação de exercício encerrado para pagamento à conta de despesas de exercícios anteriores.
+
+**Serviço prestado sem cobertura contratual é pago?**
+A Administração tem o dever de indenizar o que foi executado em seu proveito, sem prejuízo da apuração de responsabilidade de quem deu causa à irregularidade (Lei 14.133/2021, art. 149).
+
+---
+
+# Nota de empenho substitui o contrato? Hipóteses do art. 95 da Lei 14.133/2021
+
+URL: https://praxeconsultoria.com.br/blog/nota-de-empenho-substitui-o-contrato.html
+Publicado em: 2026-12-04
+Base normativa: Lei 14.133/2021, arts. 6º, X, 92 e 95; Lei 4.320/1964, arts. 58 a 61
+
+Em que casos a nota de empenho faz as vezes do termo de contrato, o que ela precisa conter e os pontos de conferência que evitam problemas na liquidação.
+
+Em parte expressiva das compras públicas, o fornecedor não assina termo de contrato: recebe uma nota de empenho. A substituição é prevista em lei, mas não é livre, e a nota de empenho, quando faz as vezes do contrato, precisa trazer o conteúdo mínimo que a lei exige do instrumento contratual.
+
+## Empenho e contrato
+
+O empenho é o ato emanado de autoridade competente que cria para o Estado obrigação de pagamento, pendente ou não de implemento de condição (Lei 4.320/1964, art. 58). A nota de empenho é o documento que o materializa, com a indicação do credor, da especificação e da importância da despesa (art. 61). É instrumento orçamentário. O contrato, por sua vez, disciplina as obrigações das partes. Em hipóteses determinadas, a lei admite que o primeiro documento cumpra também a função do segundo.
+
+## Hipóteses de substituição
+
+O instrumento de contrato é obrigatório, salvo em duas situações, nas quais pode ser substituído por carta-contrato, nota de empenho de despesa, autorização de compra ou ordem de execução de serviço (Lei 14.133/2021, art. 95):
+
+- dispensa de licitação em razão de valor;
+- compras com entrega imediata e integral dos bens adquiridos e das quais não resultem obrigações futuras, inclusive quanto a assistência técnica, independentemente de seu valor.
+
+Considera-se imediata a entrega com prazo de até trinta dias da ordem de fornecimento (art. 6º, X). Compras com entrega parcelada, ou que envolvam garantia técnica estendida ou assistência, não se enquadram na segunda hipótese.
+
+## Conteúdo mínimo
+
+Às hipóteses de substituição aplica-se, no que couber, o art. 92, que enumera as cláusulas necessárias dos contratos (art. 95, § 1º). Na prática, a nota de empenho deve identificar o objeto, o preço, o prazo e o local de entrega, as condições de pagamento e remeter ao edital ou ao termo de referência, que integram a contratação.
+
+## Contrato verbal
+
+É nulo e de nenhum efeito o contrato verbal com a Administração, salvo o de pequenas compras ou o de prestação de serviços de pronto pagamento, de valor limitado em lei (art. 95, § 2º). Pedido por telefone ou mensagem, sem instrumento formal, não obriga a Administração nos termos de um contrato.
+
+## Pontos de conferência
+
+- CNPJ. O empenho é emitido em favor de um estabelecimento determinado. A nota fiscal emitida por CNPJ diferente, de matriz ou de filial, costuma gerar exigência na liquidação e deve ser tratada com o órgão antes do faturamento.
+- Valor e quantidade. O empenho limita o que pode ser pago. Fornecimento acima do empenhado depende de reforço prévio.
+- Tipo de empenho. O empenho estimativo cobre despesa de valor não previamente determinável; a insuficiência do saldo deve ser detectada antes da execução, e não depois.
+- Prazo de entrega. Conta-se conforme a nota de empenho ou a ordem de fornecimento, e a entrega fora do prazo sujeita o fornecedor a sanção.
+- Vigência da ata ou do contrato de origem. O empenho deve ter sido emitido dentro dela.
+- Exercício financeiro. Empenho não liquidado até 31 de dezembro depende de inscrição em restos a pagar.
+
+Sobre o que ocorre quando o pagamento não se conclui no exercício, ver Fatura pendente após o encerramento do contrato (https://praxeconsultoria.com.br/blog/fatura-pendente-apos-o-encerramento-do-contrato.html).
+
+## Perguntas frequentes
+
+**A nota de empenho pode substituir o termo de contrato em qualquer valor?**
+Sim, nas compras com entrega imediata e integral das quais não resultem obrigações futuras, independentemente do valor. Fora dessa hipótese, a substituição é admitida na dispensa de licitação em razão do valor.
+
+**O que é entrega imediata?**
+Aquela com prazo de entrega de até trinta dias da ordem de fornecimento (Lei 14.133/2021, art. 6º, X).
+
+**O fornecedor pode entregar antes de receber o empenho?**
+Não deve. É vedada a realização de despesa sem prévio empenho (Lei 4.320/1964, art. 60), e a entrega antecipada deixa o fornecedor sem instrumento que respalde a obrigação de pagar.
+
+**Empenho recebido após o fim da ata de registro de preços é válido?**
+A contratação deve ser formalizada dentro da vigência da ata. A data de emissão do empenho, e não a de seu recebimento pelo fornecedor, é o dado a verificar.
+
+---
+
+# IPCA, IST, ICTI, INCC: qual índice de reajuste se aplica a cada contrato
+
+URL: https://praxeconsultoria.com.br/blog/indices-de-reajuste-ipca-ist-icti-incc.html
+Publicado em: 2026-12-04
+Base normativa: Lei 14.133/2021, arts. 6º, LVIII, 25, §§ 7º e 8º, e 92, § 3º; Lei 10.192/2001, art. 2º; IN SGD/ME 94/2022, art. 24
+
+Índices gerais e setoriais no reajuste de contratos administrativos: critérios de escolha, o caso obrigatório do ICTI em tecnologia da informação e a adoção de mais de um índice.
+
+A Lei 14.133/2021 exige que todo edital preveja índice de reajustamento de preços e define o reajuste em sentido estrito como a aplicação de índice que deve retratar a variação efetiva do custo de produção (art. 6º, LVIII). A escolha do índice, portanto, não é indiferente: um índice geral aplicado a objeto de custos muito específicos distorce o equilíbrio do contrato, para um lado ou para o outro.
+
+## Índice geral ou setorial
+
+A Lei 10.192/2001 admite reajuste por índices de preços gerais, setoriais ou que reflitam a variação dos custos de produção ou dos insumos utilizados (art. 2º). A Lei 14.133/2021 manifesta preferência por índices específicos ou setoriais nos serviços contínuos sem dedicação exclusiva de mão de obra (art. 25, § 8º, I) e admite mais de um índice no mesmo contrato, conforme a realidade de mercado dos insumos (art. 25, § 7º). O Tribunal de Contas da União entende que a definição do critério de reajuste não é matéria de discricionariedade do gestor.
+
+## Os índices mais usados
+
+| Índice | Quem divulga | Uso típico |
+| IPCA | IBGE | Índice geral de preços ao consumidor; adotado em serviços e fornecimentos sem índice setorial próprio |
+| INCC | FGV | Obras e serviços de engenharia |
+| IST | Anatel | Serviços de telecomunicações |
+| ICTI | Ipea | Serviços de tecnologia da informação |
+| IGP-M | FGV | Tradicional em locações; sensível a câmbio e preços no atacado |
+
+## ICTI nos contratos de tecnologia da informação
+
+O Índice de Custo da Tecnologia da Informação é calculado e divulgado mensalmente pelo Ipea. Nas contratações dos órgãos integrantes do Sistema de Administração dos Recursos de Tecnologia da Informação (SISP), sua adoção é obrigatória nos contratos de serviços de tecnologia reajustados por índice (IN SGD/ME 94/2022, art. 24). Quando o contrato de tecnologia envolve dedicação exclusiva de mão de obra, a parcela de pessoal segue a repactuação.
+
+## IST nos contratos de telecomunicações
+
+O Índice de Serviços de Telecomunicações é composto por uma cesta de índices que busca refletir os custos do setor e é divulgado pela Anatel. É o índice de uso corrente em contratos de telefonia e de comunicação de dados. Sua aplicação depende de previsão contratual; na falta dela, vale o índice que o contrato elegeu.
+
+## Obras
+
+Em obras e serviços de engenharia, são usuais o INCC e as colunas setoriais divulgadas pela FGV. A composição do orçamento por referenciais como o SINAPI não se confunde com o índice de reajuste: o primeiro serve à formação do preço, o segundo à sua atualização.
+
+## Mais de um índice
+
+Contratos com componentes de custo heterogêneos podem prever cesta de índices, com pesos definidos, ou índices distintos por parcela. Em serviços com mão de obra, é comum que a parcela de pessoal seja repactuada e que os insumos sejam reajustados por índice, como exposto em Reajuste, repactuação e revisão (https://praxeconsultoria.com.br/blog/reajuste-repactuacao-e-revisao.html).
+
+## Índice extinto ou inadequado
+
+Se o índice contratual deixar de ser divulgado, os contratos costumam prever a adoção do que vier a substituí-lo ou, na falta, de outro definido de comum acordo. A mera constatação de que outro índice seria mais favorável a uma das partes não autoriza a troca. A substituição supõe demonstração de que o índice pactuado deixou de retratar os custos do objeto, e se formaliza por termo aditivo.
+
+## Antes de calcular
+
+- Identificar, no contrato, o índice e a parcela do preço a que se aplica.
+- Confirmar a data-base, tratada em Data-base do reajuste na Lei 14.133/2021 (https://praxeconsultoria.com.br/blog/data-base-do-reajuste-na-lei-14133.html).
+- Usar a série de números-índice da fonte oficial, como descrito em Como calcular o reajuste contratual pelo IPCA (https://praxeconsultoria.com.br/blog/como-calcular-o-reajuste-contratual-pelo-ipca.html).
+
+## Perguntas frequentes
+
+**O contrato pode ter mais de um índice de reajuste?**
+Sim. A Lei 14.133/2021 admite o estabelecimento de mais de um índice específico ou setorial, em conformidade com a realidade de mercado dos respectivos insumos (art. 25, § 7º).
+
+**O índice pode ser trocado durante a execução?**
+O índice é o previsto no edital e no contrato. A substituição é excepcional e pressupõe, em regra, a extinção do índice ou a demonstração de que ele deixou de refletir os custos do objeto, com formalização por termo aditivo.
+
+**O ICTI é obrigatório?**
+Para os órgãos integrantes do SISP, é obrigatória a adoção do ICTI nos contratos de serviços de tecnologia da informação reajustados por índice.
+
+**Qual índice se usa em contratos de telefonia?**
+É usual o Índice de Serviços de Telecomunicações (IST), divulgado pela Anatel, quando previsto no contrato.
+
+---
+
+# Liberação da conta vinculada no encerramento do contrato
+
+URL: https://praxeconsultoria.com.br/blog/liberacao-da-conta-vinculada-no-fim-do-contrato.html
+Publicado em: 2026-12-04
+Base normativa: Lei 14.133/2021, art. 121, §§ 3º e 4º; IN SEGES/MP 5/2017, Anexo XII
+
+O destino do saldo da conta-depósito vinculada ao fim do contrato, as condições para a liberação e o caso da contratada que permanece com os mesmos empregados.
+
+A conta-depósito vinculada reúne, ao longo do contrato, provisões retidas do pagamento da contratada para assegurar férias, décimo terceiro salário e verbas rescisórias dos empregados alocados. O encerramento do contrato é o momento em que se define o destino do saldo, e é também quando se concentram as dúvidas. Para o funcionamento geral do mecanismo, ver Conta vinculada e pagamento pelo fato gerador (https://praxeconsultoria.com.br/blog/conta-vinculada-e-fato-gerador.html).
+
+## Natureza dos valores
+
+A Lei 14.133/2021 autoriza a Administração, nos serviços contínuos com dedicação exclusiva de mão de obra, a efetuar depósito de valores em conta vinculada, mediante disposição em edital ou contrato (art. 121, § 3º, III), e declara esses valores absolutamente impenhoráveis (§ 4º). Os recursos têm origem no preço contratual, mas ficam afetados a uma finalidade: a quitação das verbas trabalhistas a que se referem.
+
+## Movimentações durante o contrato
+
+Na sistemática do Anexo XII da IN SEGES/MP 5/2017, a contratada solicita autorização ao órgão para movimentar a conta quando ocorrem os eventos provisionados: pagamento de férias, de décimo terceiro e de verbas rescisórias. A liberação se dá mediante comprovação da ocorrência e do valor, e os recursos se destinam ao pagamento dos trabalhadores.
+
+## No encerramento
+
+Ao fim do contrato, o saldo remanescente é liberado à empresa, na presença do sindicato da categoria, após a comprovação da quitação de todos os encargos trabalhistas e previdenciários relativos ao serviço contratado. Três verificações costumam anteceder a liberação:
+
+- o destino dos empregados: desligamento, com as respectivas rescisões, ou realocação em outro contrato da empresa;
+- o recolhimento do FGTS e das contribuições previdenciárias do período;
+- a inexistência de pendência trabalhista vinculada ao contrato.
+
+## Quando os empregados permanecem
+
+Dois cenários afastam as rescisões e geram dúvida recorrente. No primeiro, a empresa realoca os empregados em outros contratos. No segundo, a mesma empresa vence a licitação seguinte e mantém a equipe no mesmo órgão. Em ambos, os vínculos de emprego continuam, e as provisões de férias e décimo terceiro referem-se a direitos em formação, ainda não pagos.
+A solução depende do edital, do contrato e da orientação do órgão. Em geral, discute-se entre a liberação do saldo mediante comprovação da continuidade dos vínculos e da regularidade dos encargos, e a manutenção dos valores correspondentes a direitos ainda não quitados até o respectivo pagamento. É matéria a tratar com a gestão do contrato antes do término da vigência.
+
+## Débitos trabalhistas pendentes
+
+Constatado o inadimplemento de verbas trabalhistas, a Administração pode efetuar diretamente o pagamento aos trabalhadores, deduzindo-o do que for devido ao contratado (art. 121, § 3º, IV). Os valores da conta vinculada se prestam a essa finalidade, e a liberação do saldo à empresa fica condicionada à solução das pendências.
+
+## Transição para o fato gerador
+
+Quando o contrato novo adota o pagamento pelo fato gerador e o anterior adotava a conta vinculada, ou o inverso, as provisões acumuladas em um regime não se transportam automaticamente para o outro. Férias e décimo terceiro cujo período aquisitivo se formou no contrato encerrado devem ter seu custeio definido no encerramento, para que o evento futuro não fique sem cobertura em nenhum dos dois contratos.
+
+## Providências antes do término
+
+- Solicitar ao órgão o extrato da conta e conciliar as retenções mês a mês.
+- Reunir os comprovantes de quitação de salários, FGTS e contribuições previdenciárias.
+- Definir, com antecedência, a situação de cada empregado no encerramento.
+- Formalizar o pedido de liberação com a documentação exigida pelo contrato.
+
+## Perguntas frequentes
+
+**O saldo da conta vinculada pertence à empresa?**
+Os valores são retidos do pagamento devido à contratada e permanecem vinculados à quitação de verbas trabalhistas. O saldo remanescente é liberado à empresa no encerramento do contrato, comprovada a quitação dos encargos trabalhistas e previdenciários.
+
+**Os valores podem ser penhorados?**
+Não. A Lei 14.133/2021 declara absolutamente impenhoráveis os valores depositados na conta vinculada (art. 121, § 4º).
+
+**Se a mesma empresa vencer a nova licitação, o saldo é liberado?**
+A continuidade dos empregados afasta as rescisões, mas não elimina a necessidade de comprovar a quitação das verbas do contrato encerrado. O tratamento do saldo deve ser definido com o órgão, à luz do edital e do Anexo XII da IN 5/2017.
+
+**Qual a diferença para o pagamento pelo fato gerador?**
+No fato gerador não há depósito: a Administração só paga férias, décimo terceiro e verbas rescisórias quando o evento ocorre.
+
+---
+
+# Reequilíbrio econômico-financeiro por alta de combustíveis, reforma tributária e reoneração da folha
+
+URL: https://praxeconsultoria.com.br/blog/reequilibrio-por-combustiveis-tributos-e-reoneracao-da-folha.html
+Publicado em: 2026-12-04
+Base normativa: Lei 14.133/2021, arts. 22, 103, 124, II, "d", 131 e 134; Lei Complementar 214/2025, arts. 373 a 377; Lei 14.973/2024
+
+Os pressupostos da revisão contratual aplicados aos três fundamentos mais invocados em 2026: variação de insumos, alteração de tributos e encargos sobre a folha.
+
+Os pedidos de reequilíbrio econômico-financeiro voltaram ao centro da gestão contratual em 2026, impulsionados por três ordens de fatos: a alta dos combustíveis, a implantação gradual da reforma tributária sobre o consumo e a reoneração da folha de pagamento. Os três fundamentos não têm o mesmo tratamento jurídico. Para a distinção entre revisão, reajuste e repactuação, ver Reajuste, repactuação e revisão (https://praxeconsultoria.com.br/blog/reajuste-repactuacao-e-revisao.html).
+
+## Pressupostos da revisão
+
+A revisão restabelece o equilíbrio inicial do contrato em caso de força maior, caso fortuito, fato do príncipe ou em decorrência de fatos imprevisíveis, ou previsíveis de consequências incalculáveis, que inviabilizem a execução do contrato tal como pactuado, respeitada a repartição objetiva de riscos estabelecida no contrato (Lei 14.133/2021, art. 124, II, "d"). Daí decorrem quatro verificações:
+
+- o fato é posterior à apresentação da proposta;
+- não era previsível, ou seus efeitos não eram calculáveis;
+- não foi alocado ao contratado na matriz de riscos (arts. 22 e 103);
+- há nexo demonstrado entre o fato e o aumento de custos, em medida que excede a variação ordinária.
+
+## Variação de preço de insumos
+
+A oscilação de preços de combustíveis, materiais e demais insumos integra, em regra, o risco ordinário do negócio e é compensada pelo reajuste anual. A revisão por esse fundamento é excepcional. Os órgãos de controle e de assessoramento jurídico exigem demonstração de que a variação foi anormal em relação ao comportamento histórico do insumo, de que ele tem peso relevante na composição do preço e de que o índice de reajuste contratual não a absorve.
+A comprovação se faz com a planilha de custos da proposta, documentos fiscais de aquisição anteriores e posteriores ao evento e séries de preços de fontes oficiais. A simples juntada de notícias ou de tabelas de preço de referência não costuma ser aceita como prova do desequilíbrio do contrato específico.
+
+## Alteração de tributos e encargos
+
+O art. 134 da Lei 14.133/2021 trata de hipótese própria: os preços contratados serão alterados, para mais ou para menos, se houver, após a data da apresentação da proposta, criação, alteração ou extinção de quaisquer tributos ou encargos legais ou a superveniência de disposições legais, com comprovada repercussão sobre os preços contratados. Aqui não se discute imprevisibilidade. Discute-se a repercussão efetiva sobre o contrato, e a regra opera nos dois sentidos.
+
+## Reoneração da folha de pagamento
+
+A Lei 14.973/2024 estabeleceu a transição para o fim da desoneração da folha, com recomposição gradual da contribuição previdenciária patronal sobre a remuneração para os setores antes abrangidos. Para as empresas desses setores, trata-se de alteração de encargo legal subsequente à proposta, a ser examinada sob o art. 134. A demonstração exige indicar o regime adotado na planilha da proposta e o efeito, em cada exercício da transição, sobre os custos do contrato.
+
+## Reforma tributária
+
+A Lei Complementar 214/2025 reservou capítulo específico ao reequilíbrio de contratos administrativos afetados pela instituição do IBS e da CBS (arts. 373 a 377), com disciplina própria sobre o pedido e sobre o prazo de decisão da Administração. Como a substituição dos tributos atuais é gradual, o impacto varia a cada ano da transição e conforme o regime tributário do contratado, podendo resultar em aumento ou em redução da carga. A análise é, por isso, individual para cada contrato.
+
+## Momento e forma
+
+O pedido de restabelecimento do equilíbrio deve ser formulado durante a vigência do contrato e antes de eventual prorrogação (art. 131, parágrafo único). A revisão não se submete ao interregno de um ano e, por alterar as condições originais, formaliza-se por termo aditivo. Reconhecido o desequilíbrio após a extinção do contrato, a recomposição se dá por termo indenizatório (art. 131, caput).
+
+## Revisão e reajuste no mesmo contrato
+
+A concessão de revisão não elimina o reajuste anual, mas os dois não podem recompor a mesma variação. Concedido o reequilíbrio por aumento de determinado insumo, o reajuste subsequente deve ser calculado de modo a não computar novamente a parcela já compensada.
+
+## Perguntas frequentes
+
+**Aumento do preço de combustível autoriza reequilíbrio?**
+Não por si só. A variação ordinária de insumos é absorvida pelo reajuste anual. A revisão exige fato imprevisível, ou previsível de consequências incalculáveis, com impacto comprovado e desproporcional sobre o contrato.
+
+**Mudança de tributo gera direito à revisão?**
+Sim. A criação, alteração ou extinção de tributos ou encargos legais após a apresentação da proposta, com comprovada repercussão sobre os preços, implica a alteração do valor contratado, para mais ou para menos (art. 134).
+
+**O reequilíbrio precisa aguardar um ano?**
+Não. A revisão não se sujeita à anualidade e deve ser pedida durante a vigência do contrato e antes de eventual prorrogação (art. 131, parágrafo único).
+
+**A reforma tributária tem regra própria?**
+Sim. A Lei Complementar 214/2025 dedica os arts. 373 a 377 ao reequilíbrio de contratos administrativos em razão da instituição do IBS e da CBS.
+
+---
+
+# Parcela incontroversa: o art. 143 da Lei 14.133/2021 e os limites da retenção de pagamento
+
+URL: https://praxeconsultoria.com.br/blog/parcela-incontroversa-art-143.html
+Publicado em: 2026-12-04
+Base normativa: Lei 14.133/2021, arts. 121, § 3º, 140, 141 e 143
+
+A lei determina o pagamento, no prazo, da parte da fatura que não está em discussão. Alcance da regra e sua convivência com as retenções legítimas.
+
+A Lei 14.133/2021 introduziu regra expressa para uma situação antiga: a fatura cujo valor a fiscalização aceita apenas em parte. Na vigência da lei anterior, não era raro que a divergência sobre um item paralisasse o pagamento do todo. O art. 143 afastou essa prática.
+
+## O texto
+
+No caso de controvérsia sobre a execução do objeto, quanto a dimensão, qualidade e quantidade, a parcela incontroversa deverá ser liberada no prazo previsto para pagamento (art. 143). A norma tem dois elementos: delimita o tipo de controvérsia a que se refere e fixa o prazo, que é o ordinário do contrato.
+
+## Alcance
+
+A regra pressupõe que o recebimento do objeto tenha identificado divergência parcial (art. 140). Parcela incontroversa é o que a própria fiscalização reconhece como executado. Sobre ela, a obrigação de pagar é exigível, e a pendência do restante não lhe altera o vencimento nem a posição na ordem cronológica de pagamentos (art. 141). Ver Ordem cronológica de pagamentos (https://praxeconsultoria.com.br/blog/ordem-cronologica-de-pagamentos.html).
+
+## O que a regra não alcança
+
+| Situação | Fundamento | Relação com o art. 143 |
+| Divergência sobre quantidade ou qualidade de parte do objeto | Art. 143 | Paga-se o restante no prazo |
+| Retenção de tributos na fonte | Legislação tributária | Dedução legal; não é controvérsia |
+| Depósito em conta vinculada | Art. 121, § 3º, III | Destinação prevista em contrato |
+| Falta de comprovação de quitação de obrigações trabalhistas | Art. 121, § 3º, II | Condição própria dos contratos com dedicação exclusiva de mão de obra |
+| Pagamento direto de verbas trabalhistas inadimplidas | Art. 121, § 3º, IV | Dedução do valor devido ao contratado |
+| Irregularidade fiscal superveniente | Cláusulas contratuais | Não autoriza reter pagamento de serviço prestado |
+
+As medidas do art. 121, § 3º, dependem de previsão em edital ou contrato e se limitam aos contratos de serviços contínuos com regime de dedicação exclusiva de mão de obra. Quanto à irregularidade fiscal, ver Regularidade fiscal e retenção de pagamento (https://praxeconsultoria.com.br/blog/regularidade-fiscal-e-retencao-de-pagamento.html).
+
+## Convivência entre os arts. 121 e 143
+
+Os dois dispositivos tratam de problemas diferentes. O art. 143 responde à pergunta sobre quanto do objeto foi executado. O art. 121, § 3º, responde à pergunta sobre como assegurar que os trabalhadores alocados recebam o que lhes é devido. Uma fatura pode estar integralmente aceita quanto à execução e, ainda assim, sujeita à comprovação de quitação trabalhista. E pode ocorrer o inverso. As duas análises são independentes e devem ser motivadas separadamente.
+
+## Parcela controvertida
+
+A parte em discussão segue o rito de apuração previsto no contrato: manifestação do contratado, decisão da fiscalização ou da gestão e, se mantida a divergência, glosa ou complementação do pagamento. Sobre a natureza desses descontos, ver Glosa em contratos de terceirização (https://praxeconsultoria.com.br/blog/glosa-em-contratos-de-terceirizacao.html).
+
+## Formalização
+
+A lei não disciplina o modo de operacionalizar o pagamento parcial, e a prática dos órgãos varia entre a liquidação parcial do documento fiscal e a emissão de documentos distintos. Convém que o contratado, ao receber a comunicação de divergência, solicite por escrito a identificação do valor não questionado e a sua liberação no prazo contratual.
+
+## Perguntas frequentes
+
+**O que é parcela incontroversa?**
+É a parte do valor faturado sobre a qual não há divergência entre a fiscalização e o contratado quanto a dimensão, qualidade e quantidade do que foi executado.
+
+**A divergência sobre um item autoriza reter toda a fatura?**
+Não. A parcela incontroversa deve ser liberada no prazo previsto para pagamento (art. 143).
+
+**A regra impede a retenção por pendência trabalhista?**
+Não. O art. 143 trata de controvérsia sobre a execução do objeto. As medidas do art. 121, § 3º, voltadas a assegurar obrigações trabalhistas, têm fundamento próprio.
+
+**Como se formaliza o pagamento parcial?**
+A prática varia entre os órgãos: liquidação parcial do documento fiscal ou emissão de documentos distintos para a parte aceita e para a parte em discussão.
+
+---
+
+# Ordem cronológica de pagamentos: como funciona a fila do art. 141 da Lei 14.133/2021
+
+URL: https://praxeconsultoria.com.br/blog/ordem-cronologica-de-pagamentos.html
+Publicado em: 2026-12-03
+Base normativa: Lei 14.133/2021, art. 141; IN SEGES/ME 77/2022; Lei 4.320/1964, arts. 62 e 63; Código Penal, art. 337-H
+
+Marco de ingresso, categorias, fontes de recursos, prazos da IN SEGES/ME 77/2022 e hipóteses de alteração da ordem cronológica de exigibilidade.
+
+O art. 141 da Lei 14.133/2021 impõe à Administração o dever de pagar suas obrigações contratuais segundo a ordem cronológica de exigibilidade. A regra, que já constava do art. 5º da Lei 8.666/1993, ganhou densidade normativa com a nova lei e, no âmbito federal, foi regulamentada pela Instrução Normativa SEGES/ME nº 77, de 4 de novembro de 2022. Este texto descreve a estrutura da fila, o momento em que o crédito nela ingressa e as hipóteses em que a sequência pode ser alterada.
+
+## Estrutura: fontes de recursos e categorias
+
+Não há uma fila única. A ordem é organizada para cada fonte diferenciada de recursos e, dentro de cada fonte, subdividida em quatro categorias de contratos (Lei 14.133/2021, art. 141, caput; IN 77/2022, art. 4º):
+
+- fornecimento de bens;
+- locações;
+- prestação de serviços;
+- realização de obras.
+
+A IN 77/2022 acrescenta um recorte: as listas são formadas separadamente por unidade administrativa. Na prática, o crédito de uma prestadora de serviços concorre apenas com os demais créditos de serviços custeados pela mesma fonte, na mesma unidade gestora. Recursos vinculados a finalidade específica compõem listas próprias.
+
+## Marco de ingresso: a liquidação da despesa
+
+O ponto mais relevante, e o mais frequentemente mal compreendido, é o marco inicial. Nos termos do art. 5º da IN 77/2022, a inclusão do crédito na sequência de pagamentos ocorre com a liquidação da despesa, entendida como a verificação do direito adquirido pelo credor após a execução do objeto ou de etapa do contrato, em linha com o art. 63 da Lei 4.320/1964.
+A apresentação da nota fiscal, portanto, não posiciona o crédito. Entre o protocolo do documento de cobrança e o ingresso na fila há a fase de recebimento e ateste, cujo prazo é disciplinado em separado.
+
+## Prazos de liquidação e de pagamento
+
+O art. 7º da IN 77/2022 fixa prazos que, por força do art. 6º da mesma norma e do art. 92, VI, da Lei 14.133/2021, constituem cláusula necessária do contrato:
+
+| Fase | Prazo | Termo inicial |
+| Liquidação | 10 dias úteis | Recebimento da nota fiscal ou documento de cobrança equivalente |
+| Pagamento | 10 dias úteis | Liquidação da despesa |
+
+Para contratações de valor inferior ao limite do art. 75, II, da Lei 14.133/2021, os prazos são reduzidos pela metade (art. 7º, § 2º). O prazo de liquidação pode ser prorrogado por igual período quando houver necessidade de diligências (§ 3º).
+
+## Suspensão da contagem e pagamento parcial
+
+Três regras do art. 7º da IN 77/2022 merecem registro:
+
+- Saneamento pelo contratado (§ 4º). O tempo consumido pelo contratado para corrigir falhas na execução ou no documento fiscal, apontadas na análise prévia à liquidação, não é computado no prazo de liquidação.
+- Caso fortuito ou força maior (§ 5º). O prazo de pagamento fica suspenso até a regularização, preservada a posição do crédito na ordem.
+- Insuficiência de recursos (§ 6º). Admite-se o pagamento parcial; o saldo remanescente permanece na mesma posição.
+
+## Hipóteses de alteração da ordem
+
+A preterição da ordem é excepcional e taxativa. Exige justificativa prévia da autoridade competente e comunicação posterior ao órgão de controle interno e ao tribunal de contas, o que, no âmbito federal, deve ocorrer em até 30 dias (IN 77/2022, art. 9º, parágrafo único). As hipóteses do art. 141, § 1º, são:
+
+- grave perturbação da ordem, situação de emergência ou calamidade pública;
+- pagamento a microempresa, empresa de pequeno porte, agricultor familiar, produtor rural pessoa física, microempreendedor individual e sociedade cooperativa, demonstrado o risco de descontinuidade do objeto;
+- pagamento de serviços necessários ao funcionamento dos sistemas estruturantes, com o mesmo requisito;
+- pagamento de direitos oriundos de contratos em caso de falência, recuperação judicial ou dissolução da contratada;
+- pagamento de contrato cujo objeto seja imprescindível à integridade do patrimônio público ou à manutenção das atividades finalísticas do órgão.
+
+## Transparência e responsabilização
+
+O órgão ou entidade deve disponibilizar mensalmente, em seção específica de acesso à informação de seu sítio eletrônico, a ordem cronológica de seus pagamentos e as justificativas de eventual alteração (Lei 14.133/2021, art. 141, § 3º; IN 77/2022, art. 10).
+A inobservância imotivada da ordem enseja apuração de responsabilidade do agente (art. 141, § 2º). Na esfera penal, o art. 337-H do Código Penal, incluído pela própria Lei 14.133/2021, tipifica a conduta de pagar fatura com preterição da ordem cronológica de sua exigibilidade.
+
+## Âmbito de aplicação
+
+A IN 77/2022 alcança a Administração Pública federal direta, autárquica e fundacional (art. 1º) e os órgãos e entidades estaduais, distritais e municipais quando executarem recursos da União decorrentes de transferências voluntárias (art. 2º). Fora dessas hipóteses, cada ente federativo edita regulamento próprio, observado o art. 141 da Lei 14.133/2021, que é norma geral.
+
+## Perguntas frequentes
+
+**A emissão da nota fiscal já coloca o crédito na fila?**
+Não. No regime da IN SEGES/ME 77/2022, o crédito ingressa na ordem cronológica com a liquidação da despesa (art. 5º), e não com a emissão ou o protocolo do documento fiscal.
+
+**Existe uma fila única para todos os contratos do órgão?**
+Não. A ordem é formada para cada fonte diferenciada de recursos, por unidade administrativa, e subdividida em quatro categorias: fornecimento de bens, locações, prestação de serviços e realização de obras.
+
+**Microempresas têm prioridade automática?**
+Não. O pagamento a ME, EPP, MEI, agricultor familiar, produtor rural pessoa física e cooperativa só pode preterir a ordem mediante justificativa prévia da autoridade e demonstração de risco de descontinuidade do objeto.
+
+**O pagamento parcial retira o crédito da posição?**
+Não. Havendo insuficiência de recursos, admite-se pagamento parcial, e o saldo remanescente permanece na mesma posição da ordem (IN 77/2022, art. 7º, § 6º).
+
+---
+
+# Reajuste, repactuação e revisão: os três regimes de recomposição de preços na Lei 14.133/2021
+
+URL: https://praxeconsultoria.com.br/blog/reajuste-repactuacao-e-revisao.html
+Publicado em: 2026-12-03
+Base normativa: Lei 14.133/2021, arts. 6º, LVIII e LIX, 25, §§ 7º e 8º, 92, 124, 131 e 134 a 136; Lei 10.192/2001; IN SEGES/MP 5/2017
+
+Distinção entre reajustamento em sentido estrito, repactuação e reequilíbrio econômico-financeiro: fato gerador, marco anual, formalização e preclusão.
+
+A manutenção do equilíbrio econômico-financeiro do contrato administrativo tem assento constitucional (art. 37, XXI) e se realiza, na Lei 14.133/2021, por três institutos de natureza e pressupostos distintos: o reajustamento em sentido estrito, a repactuação e a revisão (ou reequilíbrio). A confusão entre eles é fonte recorrente de indeferimentos e de preclusão. Este texto sistematiza as diferenças.
+
+## Quadro comparativo
+
+|  | Reajuste em sentido estrito | Repactuação | Revisão (reequilíbrio) |
+| Fato gerador | Variação inflacionária ordinária | Variação efetiva dos custos do contrato | Evento extraordinário, superveniente e extracontratual |
+| Critério | Índice previsto no edital e no contrato | Demonstração analítica em planilha de custos | Comprovação do impacto sobre a equação original |
+| Periodicidade | Anual | Anual | A qualquer tempo |
+| Base legal | Arts. 6º, LVIII; 25, §§ 7º e 8º, I; 92, § 3º | Arts. 6º, LIX; 25, § 8º, II; 135 | Arts. 124, II, "d"; 131; 134 |
+| Formalização | Apostila | Apostila | Termo aditivo |
+
+## Reajustamento em sentido estrito
+
+Consiste na aplicação de índice de correção previsto no instrumento convocatório e no contrato, que deve retratar a variação efetiva do custo de produção (art. 6º, LVIII). A previsão do índice é obrigatória, independentemente do prazo de duração do contrato, com data-base vinculada à data do orçamento estimado (arts. 25, § 7º, e 92, § 3º).
+O interregno mínimo é de um ano, por força do art. 25, § 8º, e da Lei 10.192/2001. Nos serviços contínuos, o reajuste por índice é o critério aplicável quando não houver regime de dedicação exclusiva de mão de obra nem predominância de mão de obra.
+Quanto à iniciativa, o Tribunal de Contas da União registra, em seu manual de licitações e contratos, a existência de precedentes no sentido de que o reajuste deve ser concedido de ofício pela Administração, ao mesmo tempo em que reconhece não haver jurisprudência consolidada sobre a incidência de preclusão nessa hipótese. A orientação prudente é formular o requerimento a cada aniversário da data-base.
+
+## Repactuação
+
+É a forma de manutenção do equilíbrio própria dos serviços contínuos com regime de dedicação exclusiva de mão de obra ou com predominância de mão de obra (arts. 6º, LIX, e 25, § 8º, II). Ao contrário do reajuste, não decorre de índice: exige demonstração analítica da variação dos componentes de custo.
+O art. 135 da Lei 14.133/2021 vincula a data-base a dois marcos distintos:
+
+- custos de mercado (insumos): data da apresentação da proposta (inciso I);
+- custos de mão de obra: acordo, convenção ou dissídio coletivo ao qual a proposta esteja vinculada (inciso II).
+
+Daí resulta que a repactuação pode ser dividida em tantas parcelas quantas forem necessárias, em momentos distintos, respeitada a anualidade de cada componente (art. 135, § 4º), inclusive por categoria profissional, quando houver mais de um instrumento coletivo (§ 5º).
+Dois limites materiais devem ser observados. A Administração não se vincula a disposições de instrumentos coletivos que tratem de matéria não trabalhista, de participação nos lucros ou que fixem direitos não previstos em lei, como índices obrigatórios de encargos (art. 135, § 1º). É vedada, ainda, a vinculação a cláusulas que se apliquem exclusivamente a contratos com a Administração Pública (§ 2º).
+A repactuação é precedida de solicitação do contratado, instruída com a planilha de custos e formação de preços ou com o novo instrumento coletivo (art. 135, § 6º). O prazo de resposta é, preferencialmente, de um mês, contado do fornecimento da documentação (art. 92, § 6º).
+
+## Revisão ou reequilíbrio econômico-financeiro
+
+A revisão recompõe a equação original diante de força maior, caso fortuito, fato do príncipe ou fatos imprevisíveis, ou previsíveis de consequências incalculáveis, que inviabilizem a execução do contrato tal como pactuado, respeitada a repartição objetiva de riscos estabelecida no contrato (art. 124, II, "d"). A referência à matriz de riscos é central: evento alocado ao contratado não autoriza a revisão.
+Hipótese específica é a do art. 134: criação, alteração ou extinção de tributos ou encargos legais, após a apresentação da proposta, com comprovada repercussão sobre os preços, impõe a alteração do valor contratado, para mais ou para menos.
+Por implicar alteração das condições originais, a revisão é formalizada por termo aditivo, e não por apostila.
+
+## Preclusão
+
+O ponto de maior risco é temporal. O pedido de restabelecimento do equilíbrio econômico-financeiro deve ser formulado durante a vigência do contrato e antes de eventual prorrogação (art. 131, parágrafo único). No mesmo sentido, o TCU orienta que o pedido de repactuação seja apresentado antes da prorrogação: a assinatura do termo aditivo de prorrogação sem ressalva configura preclusão lógica do direito relativo ao período anterior.
+A extinção do contrato, por outro lado, não impede o reconhecimento de desequilíbrio já pleiteado, hipótese em que a recomposição se dá por termo indenizatório (art. 131, caput).
+
+## Formalização
+
+Nos termos do art. 136, I, a variação do valor contratual para fazer face ao reajuste ou à repactuação previstos no próprio contrato não caracteriza alteração contratual e pode ser registrada por simples apostila, dispensado o termo aditivo. O apostilamento não se presta, contudo, a alterações quantitativas ou qualitativas do objeto.
+
+## Perguntas frequentes
+
+**Reajuste e repactuação podem ser aplicados ao mesmo contrato?**
+Sim, em parcelas distintas do preço. Em contratos com dedicação exclusiva de mão de obra, é usual repactuar os custos de mão de obra com base no instrumento coletivo e reajustar insumos por índice, desde que o contrato assim preveja.
+
+**A repactuação depende de pedido do contratado?**
+Sim. O art. 135, § 6º, da Lei 14.133/2021 exige solicitação do contratado, acompanhada de demonstração analítica da variação dos custos.
+
+**Reajuste exige termo aditivo?**
+Não. A variação do valor contratual decorrente de reajuste ou repactuação previstos no contrato pode ser registrada por simples apostila (art. 136, I).
+
+**O reequilíbrio exige o interregno de um ano?**
+Não. A revisão decorre de fato superveniente e extraordinário e pode ser pleiteada a qualquer tempo, durante a vigência do contrato e antes de eventual prorrogação (art. 131, parágrafo único).
+
+---
+
+# Conta-depósito vinculada e pagamento pelo fato gerador nos contratos com dedicação exclusiva de mão de obra
+
+URL: https://praxeconsultoria.com.br/blog/conta-vinculada-e-fato-gerador.html
+Publicado em: 2026-12-03
+Base normativa: Lei 14.133/2021, art. 121; IN SEGES/MP 5/2017, art. 18 e Anexos VII-B e XII; IN SEGES/ME 98/2022; Caderno de Logística: Conta Vinculada (SEGES, 2018)
+
+Fundamento no art. 121, § 3º, da Lei 14.133/2021, rubricas e percentuais provisionados, hipóteses de liberação e destino do saldo ao fim do contrato.
+
+Nos serviços contínuos com regime de dedicação exclusiva de mão de obra, a Administração responde subsidiariamente pelos encargos trabalhistas e solidariamente pelos previdenciários quando comprovada falha na fiscalização do contrato (Lei 14.133/2021, art. 121, § 2º). Para mitigar esse risco, a lei autoriza um conjunto de medidas de controle, entre as quais a conta-depósito vinculada e o pagamento pelo fato gerador. Ambas alteram o fluxo financeiro do contrato e devem ser consideradas na formação do preço.
+
+## Fundamento legal
+
+O art. 121, § 3º, da Lei 14.133/2021 faculta à Administração, mediante disposição em edital ou em contrato:
+
+- exigir caução, fiança bancária ou seguro-garantia com cobertura para verbas rescisórias inadimplidas;
+- condicionar o pagamento à comprovação de quitação das obrigações trabalhistas vencidas relativas ao contrato;
+- efetuar o depósito de valores em conta vinculada;
+- em caso de inadimplemento, efetuar diretamente o pagamento das verbas trabalhistas, deduzindo-as do pagamento devido ao contratado;
+- estabelecer que os valores destinados a férias, décimo terceiro salário, ausências legais e verbas rescisórias sejam pagos somente na ocorrência do fato gerador.
+
+No plano infralegal, a matéria é detalhada pela IN SEGES/MP nº 5/2017 (art. 18 e Anexos VII-B e XII), cuja aplicação aos contratos regidos pela nova lei foi autorizada pela IN SEGES/ME nº 98/2022.
+
+## Rubricas e percentuais provisionados
+
+Na conta vinculada, a Administração destaca do valor mensal devido à contratada as provisões abaixo e as deposita em conta aberta em nome da empresa, bloqueada para movimentação. Os percentuais de referência abaixo incidem sobre a remuneração e são os do Anexo XII da IN 5/2017, conforme o Caderno de Logística da SEGES (versão 2018):
+
+| Rubrica | Percentual |
+| 13º salário | 8,33% |
+| Férias e 1/3 constitucional | 12,10% |
+| Multa sobre o FGTS e contribuição social sobre o aviso prévio indenizado e trabalhado | 5,00% |
+| Subtotal | 25,43% |
+| Incidência do Submódulo 2.2 sobre férias, 1/3 e 13º | 7,39% a 7,82%, conforme o grau de risco (RAT de 1% a 3%) |
+| Total | 32,82% a 33,25% |
+
+A rubrica relativa à multa do FGTS foi dimensionada quando ainda vigorava a contribuição social de 10% da Lei Complementar 110/2001, extinta pela Lei 13.932/2019 a partir de 1º de janeiro de 2020. O percentual aplicável a cada contrato deve ser conferido no edital e na planilha de custos.
+Os valores provisionados deixam de compor a parcela mensal paga diretamente à empresa. O efeito sobre o capital de giro é imediato e precisa ser precificado na proposta.
+
+## Hipóteses de liberação
+
+A movimentação depende de autorização do órgão contratante, à vista de documentos comprobatórios, e ocorre nas seguintes situações (IN 5/2017, Anexo VII-B):
+
+- 13º salário: parcial e anualmente, pelo valor correspondente;
+- férias: parcialmente, pelo valor das férias e do terço constitucional, quando do gozo pelos empregados vinculados ao contrato;
+- dispensa de empregado: parcialmente, pelo 13º proporcional, férias proporcionais e indenização compensatória do FGTS;
+- término da vigência: para pagamento das verbas rescisórias.
+
+É possível requerer a liberação antes do pagamento ao empregado; nesse caso, a contratada deve comprovar a quitação em até três dias úteis contados da movimentação.
+
+## Saldo ao fim do contrato
+
+O saldo remanescente somente é liberado à empresa com a execução completa do contrato e após a comprovação da quitação de todos os encargos trabalhistas e previdenciários relativos ao serviço. A liberação não é automática: depende de requerimento da contratada, instruído com os comprovantes de quitação.
+
+## Pagamento pelo fato gerador
+
+Na sistemática alternativa (art. 121, § 3º, V), não há depósito em conta. As parcelas relativas a férias, 13º salário, ausências legais e verbas rescisórias simplesmente não integram o faturamento mensal ordinário: são pagas pela Administração apenas quando o evento efetivamente ocorre e é comprovado.
+
+|  | Conta vinculada | Fato gerador |
+| Destino da provisão | Depósito mensal em conta bloqueada | Permanece com a Administração |
+| Liberação | Autorização do órgão, mediante comprovação | Pagamento na ocorrência do evento |
+| Saldo final | Liberado após quitação integral dos encargos | Não há saldo: valores não ocorridos não são devidos |
+
+A diferença é material. Na conta vinculada, a provisão é da contratada e a ela retorna ao final, se cumpridas as obrigações. No fato gerador, custos provisionados que não se realizam, como ausências legais abaixo do estimado, não são pagos.
+
+## Impenhorabilidade
+
+Os valores depositados na conta vinculada são absolutamente impenhoráveis (art. 121, § 4º), o que os preserva de constrições judiciais estranhas às obrigações trabalhistas do próprio contrato.
+
+## Perguntas frequentes
+
+**A conta vinculada pertence à contratada?**
+A conta é aberta em nome da prestadora de serviço, mas é bloqueada para movimentação: os valores só são liberados com autorização do órgão contratante, mediante comprovação do evento.
+
+**Os valores da conta vinculada podem ser penhorados?**
+Não. O art. 121, § 4º, da Lei 14.133/2021 declara absolutamente impenhoráveis os valores depositados na conta vinculada.
+
+**Conta vinculada e pagamento pelo fato gerador podem ser cumulados?**
+São mecanismos alternativos de controle do mesmo risco. O edital ou o contrato define qual deles se aplica.
+
+**Quando o saldo remanescente é liberado?**
+Ao término do contrato, após a comprovação da quitação de todos os encargos trabalhistas e previdenciários relativos ao serviço contratado.
+
+---
+
+# Regularidade fiscal na fase de pagamento: retenção, glosa e os limites do art. 8º da IN 77/2022
+
+URL: https://praxeconsultoria.com.br/blog/regularidade-fiscal-e-retencao-de-pagamento.html
+Publicado em: 2026-12-03
+Base normativa: Lei 14.133/2021, arts. 92, XVI, 121 e 139, IV; IN SEGES/ME 77/2022, arts. 5º e 8º; TCU, Acórdãos 964/2012 e 2.079/2014, Plenário; STJ, REsp 633.432
+
+A perda das condições de habilitação autoriza reter o pagamento por serviço já prestado? O que dizem a IN SEGES/ME 77/2022, o TCU e o STJ.
+
+A manutenção das condições de habilitação durante toda a execução é obrigação contratual expressa (Lei 14.133/2021, art. 92, XVI). A questão recorrente é saber qual a consequência do descumprimento na fase de pagamento: pode a Administração reter o valor de serviço regularmente prestado e atestado porque a contratada apresenta pendência fiscal? A resposta normativa e jurisprudencial é negativa, com exceções delimitadas.
+
+## A regra do art. 8º da IN 77/2022
+
+A IN SEGES/ME nº 77/2022 disciplina a matéria em quatro passos:
+
+- Verificação prévia (caput). Antes do pagamento, a Administração deve verificar a manutenção das condições exigidas para a habilitação.
+- Vedação de retenção automática (§ 1º). A eventual perda dessas condições não enseja, por si, retenção de pagamento.
+- Notificação (§ 2º). Constatada a irregularidade, o contratado deve ser notificado para regularizar sua situação.
+- Extinção contratual (§ 3º). A persistência da irregularidade pode conduzir à extinção do contrato, assegurados o contraditório e a ampla defesa.
+
+O § 4º ressalva a retenção de créditos decorrentes do contrato até o limite dos prejuízos causados à Administração, na forma do art. 139, IV, da Lei 14.133/2021. Trata-se de medida vinculada à extinção por ato unilateral e à existência de prejuízo apurado, e não de mecanismo de coerção fiscal.
+
+## Fundamento: vedação ao enriquecimento sem causa
+
+A orientação decorre de premissa simples: o pagamento é contraprestação por obrigação já cumprida. Retê-lo por fato alheio à execução equivale a apropriar-se do serviço sem remunerá-lo, além de configurar sanção não prevista em lei.
+O Tribunal de Contas da União consolidou esse entendimento. No Acórdão 964/2012-Plenário, assentou que a irregularidade fiscal autoriza a aplicação de sanções e a rescisão, mas não a retenção de pagamento por serviço já executado ou fornecimento já entregue, formulação reiterada no Acórdão 2.079/2014-Plenário.
+O Superior Tribunal de Justiça decide no mesmo sentido desde a vigência da Lei 8.666/1993. No REsp 633.432, a Corte afirmou a impossibilidade de retenção do pagamento das faturas como meio de compelir a contratada à regularização fiscal, por ausência de previsão legal.
+
+## Exceção delimitada: dedicação exclusiva de mão de obra
+
+Nos contratos com regime de dedicação exclusiva de mão de obra, a lógica é parcialmente diversa, porque a Administração pode responder pelos encargos inadimplidos (art. 121, § 2º). A IN 77/2022 trata a hipótese no art. 5º:
+
+- a irregularidade no pagamento de verbas trabalhistas, previdenciárias ou do FGTS não afeta o ingresso do crédito na ordem cronológica, mas autoriza a dedução, limitada ao valor inadimplido (§ 2º);
+- o edital ou o contrato pode condicionar o ingresso na ordem à comprovação de quitação das obrigações trabalhistas vencidas (§ 3º), em linha com o art. 121, § 3º, II, da Lei 14.133/2021.
+
+O TCU admite a retenção nessa hipótese como medida acautelatória, proporcional ao débito trabalhista, e não como sanção (Acórdão 3.301/2015-Plenário). O pagamento direto aos empregados, com dedução do valor devido à contratada, tem previsão no art. 121, § 3º, IV.
+
+## Retenção, glosa e retenção tributária
+
+Três figuras costumam ser confundidas nos despachos de pagamento:
+
+| Figura | Natureza | Pressuposto |
+| Glosa | Supressão de valor não devido | Serviço não executado ou executado em desconformidade, apurado na liquidação |
+| Retenção cautelar | Suspensão de valor devido | Hipótese legal específica: prejuízo apurado (art. 139, IV) ou encargo trabalhista inadimplido |
+| Retenção tributária | Substituição tributária na fonte | Previsão na legislação fiscal (IRRF, CSLL, PIS/Cofins, INSS, ISS) |
+
+Somente a segunda guarda relação com o tema deste texto, e apenas nos limites indicados. A recusa de pagamento integral de fatura atestada, fundada exclusivamente em certidão vencida, não encontra amparo na norma federal vigente.
+
+## Perguntas frequentes
+
+**Certidão vencida autoriza o órgão a bloquear o pagamento?**
+Não por si só. O art. 8º, § 1º, da IN SEGES/ME 77/2022 estabelece que a perda das condições de habilitação não enseja, por si, retenção de pagamento.
+
+**Qual é a consequência da irregularidade fiscal persistente?**
+A Administração deve notificar a contratada para regularização. Persistindo a irregularidade, a consequência prevista é a extinção do contrato, com contraditório e ampla defesa, além das sanções cabíveis.
+
+**Qual é a diferença entre retenção e glosa?**
+A glosa é a supressão de valor correspondente a serviço não executado ou executado em desconformidade. A retenção é a suspensão do pagamento de valor devido, admitida apenas nas hipóteses legais.
+
+**Em contratos com dedicação exclusiva de mão de obra, o órgão pode descontar valores?**
+Sim, de forma limitada: diante de inadimplemento de verbas trabalhistas, previdenciárias ou de FGTS, a dedução é restrita ao valor inadimplido (IN 77/2022, art. 5º, § 2º).
+
+---
+
+# Empenho, liquidação e pagamento: os estágios da despesa pública sob a ótica do contratado
+
+URL: https://praxeconsultoria.com.br/blog/empenho-liquidacao-e-pagamento.html
+Publicado em: 2026-12-03
+Base normativa: Lei 4.320/1964, arts. 36, 37 e 58 a 65; Decreto 93.872/1986, arts. 67 a 69; Lei 14.133/2021, arts. 92 e 140; IN SEGES/ME 77/2022, arts. 5º e 7º
+
+O que cada estágio da despesa significa juridicamente, quais documentos o comprovam e como restos a pagar e despesas de exercícios anteriores afetam o crédito.
+
+A despesa pública percorre três estágios definidos pela Lei 4.320/1964: empenho, liquidação e pagamento. Cada um tem conteúdo jurídico próprio e produz documentos distintos no SIAFI. Para quem contrata com a Administração, identificar em que estágio se encontra cada parcela é condição para qualquer análise de exigibilidade.
+
+## Empenho
+
+O empenho é o ato emanado de autoridade competente que cria para o Estado obrigação de pagamento pendente ou não de implemento de condição (art. 58). Consiste na reserva de dotação orçamentária para um credor e um objeto determinados, e é formalizado pela nota de empenho (art. 61).
+É vedada a realização de despesa sem prévio empenho (art. 60). São três as modalidades:
+
+- ordinário: valor determinado, pago de uma só vez;
+- por estimativa: valor não previamente determinável, como despesas de consumo variável;
+- global: valor determinado, com pagamento parcelado, típico dos contratos de prestação continuada.
+
+O empenho não constitui, por si, direito ao recebimento. Reserva o recurso e vincula a dotação; a obrigação de pagar depende do adimplemento.
+
+## Liquidação
+
+A liquidação consiste na verificação do direito adquirido pelo credor, com base nos títulos e documentos comprobatórios do respectivo crédito (art. 63). A lei indica o que deve ser apurado: a origem e o objeto do que se deve pagar, a importância exata e a quem se deve pagar para extinguir a obrigação (§ 1º).
+Nos contratos de fornecimento e de serviços, a liquidação toma por base o contrato, a nota de empenho e os comprovantes da entrega do material ou da prestação efetiva do serviço (§ 2º). É nesse estágio que se inserem o recebimento provisório e definitivo do objeto (Lei 14.133/2021, art. 140) e o ateste do fiscal.
+A liquidação é o estágio de maior relevância para o contratado por três razões:
+
+- somente após a liquidação o pagamento pode ser ordenado (Lei 4.320/1964, art. 62);
+- é a liquidação que insere o crédito na ordem cronológica de exigibilidade (IN SEGES/ME 77/2022, art. 5º);
+- é dela que se conta o prazo de pagamento de dez dias úteis no âmbito federal (IN 77/2022, art. 7º, II).
+
+## Pagamento
+
+A ordem de pagamento é o despacho exarado por autoridade competente determinando que a despesa seja paga (art. 64). No Governo Federal, materializa-se na ordem bancária emitida no SIAFI, que identifica a unidade gestora, o favorecido, o empenho de origem e os documentos de cobrança quitados.
+Sobre o valor bruto incidem as retenções tributárias na fonte previstas na legislação fiscal, de modo que o valor creditado não corresponde ao valor da nota fiscal. A conciliação entre documento de cobrança e ordem bancária deve considerar essas deduções.
+
+## Restos a pagar
+
+Consideram-se restos a pagar as despesas empenhadas, mas não pagas até 31 de dezembro (art. 36). A distinção relevante é a seguinte:
+
+| Espécie | Situação em 31/12 | Regime |
+| Processados | Empenho liquidado e não pago | Direito do credor já verificado; não se sujeitam ao bloqueio automático |
+| Não processados | Empenho ainda não liquidado | Inscrição condicionada; sujeitos a bloqueio e cancelamento nos prazos do Decreto 93.872/1986, art. 68 |
+
+Para o contratado, a inscrição em restos a pagar não processados é ponto de atenção: o empenho que ampara a despesa pode ser cancelado se a liquidação não ocorrer dentro dos prazos regulamentares.
+
+## Despesas de exercícios anteriores
+
+Quando a obrigação pertence a exercício encerrado e não há empenho ou resto a pagar que a ampare, o pagamento ocorre à conta de dotação específica do orçamento vigente, sob a rubrica de despesas de exercícios anteriores (art. 37). A hipótese abrange despesas para as quais havia crédito próprio não processado na época, restos a pagar com prescrição interrompida e compromissos reconhecidos após o encerramento do exercício.
+O pagamento por essa via exige processo administrativo de reconhecimento de dívida, com manifestação do ordenador de despesas, o que amplia o prazo de tramitação em relação ao fluxo ordinário.
+
+## Cláusulas contratuais correlatas
+
+A Lei 14.133/2021 exige que o contrato indique o crédito pelo qual correrá a despesa, com a classificação funcional programática e a categoria econômica (art. 92, VIII), além dos prazos de liquidação e de pagamento (art. 92, VI). A leitura conjunta dessas cláusulas com a nota de empenho permite ao contratado conhecer, desde a assinatura, a fonte de recursos que definirá sua posição na ordem cronológica.
+
+## Perguntas frequentes
+
+**A nota de empenho garante o pagamento?**
+O empenho reserva dotação e cria obrigação de pagamento pendente de implemento de condição. O direito ao pagamento só se aperfeiçoa com a liquidação, isto é, com a verificação de que o objeto foi entregue.
+
+**É possível executar serviço sem empenho prévio?**
+A Lei 4.320/1964 veda a realização de despesa sem prévio empenho (art. 60). A execução sem cobertura orçamentária sujeita o crédito a procedimento de reconhecimento de dívida.
+
+**O que são restos a pagar processados?**
+São despesas empenhadas e liquidadas, mas não pagas até 31 de dezembro. Diferem dos não processados, em que a liquidação ainda não ocorreu.
+
+**Qual é a diferença entre ordem bancária e ordem de pagamento?**
+A ordem de pagamento é o despacho da autoridade que determina o pagamento (Lei 4.320/1964, art. 64). A ordem bancária é o documento do SIAFI que efetiva a transferência ao credor.
+
