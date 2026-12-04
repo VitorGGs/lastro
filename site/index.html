@@ -10,67 +10,73 @@
 <meta property="og:description" content="Rigor técnico em contratos com o setor público.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://praxeconsultoria.com.br/">
-<meta name="theme-color" content="#061a33">
+<meta name="theme-color" content="#eef3f9">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/praxe.css">
 <style>
-/* VOICE work: consultoria consolidada, sóbria e viva
-   IDEA a página de entrada das grandes consultorias: frase curta e um mosaico de blocos em movimento que levam ao conteúdo
-   PICTURE o mosaico: quatro blocos de tamanhos diferentes, cada um com um desenho animado do tema (prazos, encargos, prescrição) e um destaque que passeia entre eles
-   COLOUR azul profundo #061a33 (confiança), azul elétrico #2251ff (ação), branco, gelo #eef3fb
+/* VOICE work: consultoria séria, clara e serena
+   IDEA um painel de azulejos de Brasília: módulos geométricos azuis e brancos, calmos, que giram devagar
+   PICTURE o painel de azulejos ocupando o lado direito da abertura; abaixo, o mosaico de blocos que levam aos artigos
+   COLOUR branco, gelo #eef3f9, azul acinzentado #7d9bc2, azul de ação #3e68c6, texto ardósia #1e2f48
    TYPE Schibsted Grotesk nos títulos + Inter no texto
-   LAYOUT faixa azul: título em cima à esquerda, mosaico em largura total embaixo; no celular, blocos empilhados */
-.hero{background:var(--deep);color:var(--on);padding-block:clamp(36px,6vw,72px) clamp(40px,5vw,72px)}
-.hero .top{display:grid;grid-template-columns:minmax(0,1fr);gap:20px 64px;align-items:end;margin-bottom:clamp(28px,4vw,44px)}
-@media(min-width:900px){.hero .top{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}}
-.hero h1{font:600 clamp(38px,5.4vw,68px)/1.02 var(--head);margin:0;letter-spacing:-.03em}
-.hero h1 span{color:var(--sky)}
-.hero .sub{margin:0 0 18px;font-size:18px;color:#c6d2e3}
-.mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(200px,1fr));gap:14px;min-height:min(56vh,520px)}
-.tile{position:relative;display:flex;flex-direction:column;text-decoration:none;color:#fff;overflow:hidden;background:var(--deep2);outline:1px solid #1d3558;transition:transform .35s ease,outline-color .35s}
-.tile .art{flex:1;min-height:90px}
-.tile .txt{padding:16px 18px 18px;background:var(--deep2);position:relative}
-.tile .tag{color:var(--sky)}
-.tile h2{font:600 19px/1.25 var(--head);margin:6px 0 0;letter-spacing:-.01em}
-.tile .go{position:absolute;right:16px;bottom:18px;font:600 18px/1 var(--sans);transition:transform .35s}
-.tile:hover,.tile.on{transform:translateY(-4px);outline-color:var(--sky)}
-.tile:hover .go,.tile.on .go{transform:translateX(5px)}
-.t1{grid-column:span 2;grid-row:span 2}
-.t1 h2{font-size:clamp(22px,2.3vw,30px);max-width:18ch}
-.t4{grid-column:span 2;background:var(--blue);outline-color:var(--blue)}
-.t4 .txt{background:var(--blue)}
-.t4 .tag{color:#d8e3ff}
-.t1 .txt,.t2 .txt,.t3 .txt{padding-right:44px}
-@media(max-width:900px){.mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;min-height:0}.t1{grid-column:span 2;grid-row:auto;min-height:340px}.tile{min-height:230px}.t4{grid-column:span 2}}
-@media(max-width:560px){.mosaic{grid-template-columns:minmax(0,1fr)}.t1,.t4{grid-column:auto}}
+   LAYOUT abertura clara: texto à esquerda, azulejos à direita até a borda; depois o mosaico; no celular, azulejos viram uma faixa */
+.hero{position:relative;background:var(--ice);overflow:hidden}
+.hero .in{position:relative;z-index:1;min-height:clamp(420px,62vh,600px);display:flex;align-items:center}
+.hero .txt{width:min(100%,600px);padding-block:56px}
+.hero h1{font:600 clamp(38px,5vw,64px)/1.04 var(--head);margin:0 0 20px;letter-spacing:-.03em}
+.hero h1 span{color:var(--blue)}
+.hero .sub{margin:0 0 30px;font-size:19px;color:var(--ink2);max-width:27em}
+.hero .wall{position:absolute;top:0;bottom:0;right:0;width:54%}
+.hero .wall .tiles{height:100%}
+@media(max-width:900px){.hero .in{min-height:0}.hero .txt{padding-block:44px 36px}.hero .wall{position:static;width:auto;height:168px}}
 
 .sec{padding-block:clamp(56px,8vw,104px)}
+.mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(210px,auto));gap:20px}
+.tile{position:relative;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);overflow:hidden;background:#fff;border:1px solid var(--rule);border-radius:6px;transition:transform .4s ease,box-shadow .4s ease,border-color .4s}
+.tile .art{flex:1;min-height:110px}
+.tile .tx{padding:18px 48px 20px 20px;position:relative}
+.tile h3{font:600 19px/1.25 var(--head);margin:6px 0 0;letter-spacing:-.01em}
+.tile .go{position:absolute;right:18px;bottom:20px;font:600 18px/1 var(--sans);color:var(--blue);transition:transform .35s}
+.tile:hover,.tile.on{transform:translateY(-5px);box-shadow:0 14px 30px -18px rgba(46,84,160,.45);border-color:var(--haze)}
+.tile:hover .go,.tile.on .go{transform:translateX(5px)}
+.t1{grid-column:span 2;grid-row:span 2}
+.t1 h3{font-size:clamp(22px,2.2vw,29px);max-width:19ch}
+.t4{grid-column:span 2;background:var(--blue);border-color:var(--blue);color:#fff}
+.t4 .tag{color:#dbe6fb}
+.t4 .go{color:#fff}
+@media(max-width:900px){.mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}.t1{grid-row:auto;min-height:330px}.tile{min-height:240px}}
+@media(max-width:560px){.mosaic{grid-template-columns:minmax(0,1fr)}.t1,.t4{grid-column:auto}}
+
 .sol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 @media(max-width:900px){.sol{grid-template-columns:minmax(0,1fr)}}
-.sol a{display:block;text-decoration:none;background:var(--ice);padding:0 0 24px;transition:background .2s}
-.sol a:hover{background:#e3ebf8}
+.sol div.it{background:#fff;border-radius:6px;overflow:hidden;padding-bottom:26px}
 .sol .art{height:150px;margin-bottom:22px}
 .sol h3{font:600 22px/1.2 var(--head);margin:0 24px 8px}
 .sol p{margin:0 24px;color:var(--ink2);font-size:15.5px}
-
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s;border-top:1px solid var(--rule)}
-@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
-.steps div{padding:24px 24px 8px 0}
-.steps b{display:block;font:600 44px/1 var(--head);color:var(--blue);letter-spacing:-.03em;margin-bottom:12px}
-.steps h3{font:600 19px/1.25 var(--head);margin:0 0 6px}
-.steps p{margin:0;color:var(--ink2);font-size:15.5px}
 .ice{background:var(--ice)}
 
-.close{background:var(--blue);color:#fff;padding-block:clamp(48px,6vw,80px)}
-.close .in{display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}
-.close h2{font:600 clamp(28px,3.4vw,44px)/1.08 var(--head);margin:0;max-width:18ch}
-.close p{margin:10px 0 0;color:#dbe4ff}
-.close .btn{background:#fff;color:var(--blue)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps div{padding:22px 0 14px;border-top:2px solid var(--haze)}
+.steps b{display:block;font:600 40px/1 var(--head);color:var(--steel);letter-spacing:-.03em;margin-bottom:14px}
+.steps h3{font:600 19px/1.25 var(--head);margin:0 0 6px}
+.steps p{margin:0;color:var(--ink2);font-size:15.5px}
+
+.close{position:relative;background:var(--blue);color:#fff;overflow:hidden}
+.close .in{position:relative;z-index:1;padding-block:clamp(52px,7vw,88px)}
+.close .tx{max-width:560px}
+.close h2{font:600 clamp(28px,3.4vw,44px)/1.08 var(--head);margin:0}
+.close p{margin:12px 0 26px;color:#e3ebfb;font-size:18px}
+.close .btn{background:#fff;color:var(--blue2)}
 .close .btn:hover{background:var(--ice)}
+.close .mail{display:inline-block;margin-left:18px;color:#fff;font-weight:500;overflow-wrap:anywhere}
+.close .wall{position:absolute;top:0;bottom:0;right:0;width:50%}
+.close .wall .tiles{height:100%}
+@media(max-width:900px){.close .wall{display:none}.close .mail{display:block;margin:16px 0 0}}
 </style>
 </head>
 <body>
@@ -78,7 +84,7 @@
 <header class="hd band">
   <div class="in">
     <a class="logo" href="./" aria-label="Praxe Consultoria, início">
-      <svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" fill="#2251ff"/><path d="M9 23V8h7.2a4.6 4.6 0 0 1 0 9.2H9" fill="none" stroke="#fff" stroke-width="2.4"/></svg>
+      <svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="3" fill="#3e68c6"/><path d="M9 23V8h7.2a4.6 4.6 0 0 1 0 9.2H9" fill="none" stroke="#fff" stroke-width="2.4"/></svg>
       <b>Praxe</b><span>Consultoria</span>
     </a>
     <nav>
@@ -90,48 +96,53 @@
   </div>
 </header>
 
-<section class="hero band">
-  <div class="in">
-    <div class="top">
+<section class="hero">
+  <div class="band"><div class="in">
+    <div class="txt">
       <h1>Rigor técnico em contratos com o <span>setor público</span>.</h1>
-      <div>
-        <p class="sub">Conferimos a execução financeira de contratos administrativos com base nos registros oficiais.</p>
-        <a class="btn" href="#contato">Solicitar análise preliminar</a>
-      </div>
+      <p class="sub">Conferimos a execução financeira de contratos administrativos com base nos registros oficiais.</p>
+      <a class="btn" href="#contato">Solicitar análise preliminar</a>
     </div>
+  </div></div>
+  <div class="wall"><div class="tiles" data-live data-palette="soft" data-fade="left" data-size="80" data-seed="5"></div></div>
+</section>
+
+<section class="sec band" id="conteudo">
+  <div class="in">
+    <div class="sechd"><div><span class="tag">Conteúdo</span><h2 class="h2">Em destaque</h2></div><a class="more" href="blog/index.html">Ver todos os artigos →</a></div>
     <div class="mosaic" id="mosaic">
       <a class="tile t1" href="blog/prazo-de-pagamento.html">
-        <div class="art" data-art="clock" data-tone="mid"></div>
-        <div class="txt"><span class="tag">Artigo · Prazos</span><h2>Qual é o prazo para a Administração pagar uma nota fiscal?</h2><span class="go">→</span></div>
+        <div class="art" data-art="clock" data-tone="mist"></div>
+        <div class="tx"><span class="tag">Artigo · Prazos</span><h3>Qual é o prazo para a Administração pagar uma nota fiscal?</h3><span class="go">→</span></div>
       </a>
       <a class="tile t2" href="blog/pagamento-em-atraso.html">
-        <div class="art" data-art="bars" data-tone="deep"></div>
-        <div class="txt"><span class="tag">Artigo · Encargos</span><h2>Pagamento em atraso: o que o contrato garante</h2><span class="go">→</span></div>
+        <div class="art" data-art="bars" data-tone="ice"></div>
+        <div class="tx"><span class="tag">Artigo · Encargos</span><h3>Pagamento em atraso: o que o contrato garante</h3><span class="go">→</span></div>
       </a>
       <a class="tile t3" href="blog/prescricao-cinco-anos.html">
-        <div class="art" data-art="grid" data-tone="deep"></div>
-        <div class="txt"><span class="tag">Artigo · Prescrição</span><h2>Cinco anos: o prazo que corre contra quem não pede</h2><span class="go">→</span></div>
+        <div class="art" data-art="grid" data-tone="ice"></div>
+        <div class="tx"><span class="tag">Artigo · Prescrição</span><h3>Cinco anos: o prazo que corre contra quem não pede</h3><span class="go">→</span></div>
       </a>
       <a class="tile t4" href="#contato">
         <div class="art" data-art="lines" data-tone="blue"></div>
-        <div class="txt"><span class="tag">Análise preliminar</span><h2>Sem custo. Envie o CNPJ e retornamos por escrito.</h2><span class="go">→</span></div>
+        <div class="tx"><span class="tag">Análise preliminar</span><h3>Sem custo. Envie o CNPJ e retornamos por escrito.</h3><span class="go">→</span></div>
       </a>
     </div>
   </div>
 </section>
 
-<section class="sec band" id="solucoes">
+<section class="sec band ice" id="solucoes">
   <div class="in">
     <div class="sechd"><div><span class="tag">Soluções</span><h2 class="h2">Onde atuamos</h2></div></div>
     <div class="sol">
-      <a href="blog/prazo-de-pagamento.html"><div class="art" data-art="grid" data-tone="ice"></div><h3>Pagamentos e prazos</h3><p>Nota por nota, do ateste à ordem bancária.</p></a>
-      <a href="blog/pagamento-em-atraso.html"><div class="art" data-art="bars" data-tone="ice"></div><h3>Encargos e reajustes</h3><p>O que deixou de ser aplicado, com memória de cálculo.</p></a>
-      <a href="#como"><div class="art" data-art="arcs" data-tone="ice"></div><h3>Pedidos administrativos</h3><p>Requerimento, prazos e recurso até a decisão.</p></a>
+      <div class="it"><div class="art" data-art="grid" data-tone="mist"></div><h3>Pagamentos e prazos</h3><p>Nota por nota, do ateste à ordem bancária.</p></div>
+      <div class="it"><div class="art" data-art="bars" data-tone="mist"></div><h3>Encargos e reajustes</h3><p>O que deixou de ser aplicado, com memória de cálculo.</p></div>
+      <div class="it"><div class="art" data-art="arcs" data-tone="mist"></div><h3>Pedidos administrativos</h3><p>Requerimento, prazos e recurso até a decisão.</p></div>
     </div>
   </div>
 </section>
 
-<section class="sec band ice" id="como">
+<section class="sec band" id="como">
   <div class="in">
     <div class="sechd"><div><span class="tag">Como trabalhamos</span><h2 class="h2">Partimos do que já está registrado</h2></div></div>
     <div class="steps">
@@ -143,25 +154,16 @@
   </div>
 </section>
 
-<section class="sec band" id="conteudo">
-  <div class="in">
-    <div class="sechd"><div><span class="tag">Conteúdo</span><h2 class="h2">Análises e guias</h2></div><a class="more" href="blog/index.html">Ver todos os artigos →</a></div>
-    <div class="cards">
-      <a class="card" href="blog/prazo-de-pagamento.html"><div class="art" data-art="clock" data-tone="deep"></div><span class="tag">Prazos</span><h3>Qual é o prazo para a Administração pagar uma nota fiscal?</h3><p>O que a Lei 14.133 e a IN SEGES 77/2022 dizem sobre liquidação e pagamento.</p><span class="meta">28 nov 2026 · 5 min</span></a>
-      <a class="card" href="blog/pagamento-em-atraso.html"><div class="art" data-art="bars" data-tone="deep"></div><span class="tag">Encargos</span><h3>Pagamento em atraso: o que o contrato garante ao fornecedor</h3><p>Como funciona a cláusula de encargos moratórios e como o valor é calculado.</p><span class="meta">01 dez 2026 · 6 min</span></a>
-      <a class="card" href="blog/prescricao-cinco-anos.html"><div class="art" data-art="grid" data-tone="deep"></div><span class="tag">Prescrição</span><h3>Cinco anos: o prazo que corre contra quem não pede</h3><p>Decreto 20.910/1932, o pedido administrativo e o efeito sobre a prescrição.</p><span class="meta">03 dez 2026 · 4 min</span></a>
-    </div>
-  </div>
-</section>
-
-<section class="close band" id="contato">
-  <div class="in">
-    <div>
+<section class="close" id="contato">
+  <div class="band"><div class="in">
+    <div class="tx">
       <h2>Solicite uma análise preliminar.</h2>
       <p>Envie o CNPJ da empresa. Retornamos em até dois dias úteis.</p>
+      <a class="btn" href="mailto:contato@praxeconsultoria.com.br?subject=An%C3%A1lise%20preliminar">Escrever para a Praxe</a>
+      <a class="mail" href="mailto:contato@praxeconsultoria.com.br">contato@praxeconsultoria.com.br</a>
     </div>
-    <a class="btn" href="mailto:contato@praxeconsultoria.com.br?subject=An%C3%A1lise%20preliminar">contato@praxeconsultoria.com.br</a>
-  </div>
+  </div></div>
+  <div class="wall"><div class="tiles" data-live data-palette="blue" data-fade="left" data-size="80" data-seed="9"></div></div>
 </section>
 
 <footer class="ft band">

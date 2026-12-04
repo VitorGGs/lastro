@@ -11,7 +11,7 @@ HEAD = """<!doctype html>
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta name="theme-color" content="#061a33">
+<meta name="theme-color" content="#eef3f9">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,7 +22,7 @@ HEAD = """<!doctype html>
 <header class="hd band">
   <div class="in">
     <a class="logo" href="../index.html" aria-label="Praxe Consultoria, início">
-      <svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" fill="#2251ff"/><path d="M9 23V8h7.2a4.6 4.6 0 0 1 0 9.2H9" fill="none" stroke="#fff" stroke-width="2.4"/></svg>
+      <svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="3" fill="#3e68c6"/><path d="M9 23V8h7.2a4.6 4.6 0 0 1 0 9.2H9" fill="none" stroke="#fff" stroke-width="2.4"/></svg>
       <b>Praxe</b><span>Consultoria</span>
     </a>
     <nav>
@@ -109,21 +109,21 @@ ARTS = [
 ]
 
 def card(a, rel=""):
-    return f'<a class="card" href="{rel}{a["slug"]}.html"><div class="art" data-art="{a["art"]}" data-tone="deep"></div><span class="tag">{a["tag"]}</span><h3>{a["title"]}</h3><p>{a["desc"]}</p><span class="meta">{a["date"]} · {a["min"]}</span></a>'
+    return f'<a class="card" href="{rel}{a["slug"]}.html"><div class="art" data-art="{a["art"]}" data-tone="mist"></div><span class="tag">{a["tag"]}</span><h3>{a["title"]}</h3><p>{a["desc"]}</p><span class="meta">{a["date"]} · {a["min"]}</span></a>'
 
 for i, a in enumerate(ARTS):
     others = "".join(card(o) for o in ARTS if o is not a)
     html = HEAD.format(title=f'{a["title"]} | Praxe Consultoria', desc=a["desc"]) + f"""
 <article>
-<div class="ahd band"><div class="in"><span class="tag">{a["tag"]}</span><h1>{a["title"]}</h1><p>{a["desc"]}</p><div class="meta">Equipe Praxe · {a["date"]} · {a["min"]} de leitura</div></div></div>
+<div class="ahd band"><div class="in"><span class="tag">{a["tag"]}</span><h1>{a["title"]}</h1><p>{a["desc"]}</p><div class="meta">Equipe Praxe · {a["date"]} · {a["min"]} de leitura</div></div><div class="wall"><div class="tiles" data-live data-fade="left" data-size="80" data-seed="{i+3}"></div></div></div>
 <div class="band"><div class="body">{a["body"]}{CTA}</div></div>
 </article>
-<section class="band" style="padding-block:0 clamp(56px,7vw,96px)"><div class="in"><div class="sechd"><h2 class="h2">Leia também</h2><a class="more" href="index.html">Todos os artigos →</a></div><div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">{others}</div></div></section>
+<section class="band" style="padding-block:0 clamp(56px,7vw,96px)"><div class="in"><div class="sechd"><h2 class="h2">Leia também</h2><a class="more" href="index.html">Todos os artigos →</a></div><div class="cards two">{others}</div></div></section>
 """ + FOOT
     (OUT / f'{a["slug"]}.html').write_text(html)
 
 idx = HEAD.format(title="Conteúdo | Praxe Consultoria", desc="Análises e guias sobre pagamentos, prazos e encargos em contratos com a Administração Pública.") + f"""
-<div class="ahd band"><div class="in"><span class="tag">Conteúdo</span><h1>Análises e guias</h1><p>Pagamentos, prazos e encargos em contratos com a Administração Pública, explicados com base na lei e nos registros oficiais.</p></div></div>
+<div class="ahd band"><div class="in"><span class="tag">Conteúdo</span><h1>Análises e guias</h1><p>Pagamentos, prazos e encargos em contratos com a Administração Pública, explicados com base na lei e nos registros oficiais.</p></div><div class="wall"><div class="tiles" data-live data-fade="left" data-size="80" data-seed="7"></div></div></div>
 <section class="band" style="padding-block:clamp(48px,6vw,88px)"><div class="in"><div class="cards">{"".join(card(a) for a in reversed(ARTS))}</div></div></section>
 """ + FOOT
 (OUT / "index.html").write_text(idx)
