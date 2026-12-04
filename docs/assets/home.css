@@ -59,3 +59,14 @@
 @media(max-width:700px){.facts{grid-template-columns:minmax(0,1fr)}}
 .facts li{border-top:2px solid var(--haze);padding-top:16px;font-size:15.5px;color:var(--ink2)}
 .facts b{display:block;font:600 17px/1.3 var(--head);color:var(--ink);margin-bottom:6px}
+
+/* consulta gratuita no topo */
+.hero .cq{max-width:520px;margin:0}
+.hero .cq label{display:block;font:600 15px/1.4 var(--sans);color:var(--ink);margin-bottom:10px}
+.hero .cq .row{display:flex;gap:8px}
+.hero .cq input{flex:1;min-width:0;font:500 18px/1 var(--sans);letter-spacing:.02em;padding:14px 16px;border:1.5px solid var(--haze);border-radius:3px;color:var(--ink);background:#fff;outline:none;transition:border-color .2s,box-shadow .2s}
+.hero .cq input:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(62,104,198,.13)}
+.hero .cq .btn{border:0;cursor:pointer;flex:none}
+.hero .alt{display:inline-block;margin-top:18px;font:600 15px/1 var(--sans);color:var(--blue);text-decoration:none}
+.hero .alt:hover{text-decoration:underline}
+@media(max-width:480px){.hero .cq .row{flex-direction:column}.hero .cq .btn{text-align:center}}

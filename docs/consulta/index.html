@@ -289,6 +289,9 @@ a.go{display:block;text-align:center;text-decoration:none;color:#fff}
     h1.textContent = d.length === 14 ? (ok ? 'CNPJ válido' : 'CNPJ inválido. Confira os números.') : '';
   });
 
+  // CNPJ digitado na página inicial chega pela URL
+  if (q.get('cnpj')) { inp.value = q.get('cnpj'); inp.dispatchEvent(new Event('input')); }
+
   const nameOf = async d => {
     try {
       const ctl = new AbortController(); setTimeout(() => ctl.abort(), 2500);
