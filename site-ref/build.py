@@ -227,7 +227,11 @@ def build_home(arts):
     <div class="txt">
       <h1>Rigor técnico em contratos com o <span>setor público</span>.</h1>
       <p class="sub">Consultoria especializada em contratos administrativos de serviços continuados.</p>
-      <a class="btn" href="#contato">Fale com a Praxe</a>
+      <form class="cq" action="consulta/" method="get">
+        <label for="hcnpj">Consulta gratuita: sua empresa tem valores a receber em contratos federais?</label>
+        <div class="row"><input id="hcnpj" name="cnpj" inputmode="numeric" autocomplete="off" placeholder="CNPJ da empresa" maxlength="18" required><button class="btn" type="submit">Consultar</button></div>
+      </form>
+      <a class="alt" href="#contato">ou fale com a Praxe →</a>
     </div>
   </div></div>
   <div class="wall"><div class="tiles" data-live data-palette="soft" data-fade="left" data-size="80" data-seed="5"></div></div>
@@ -281,6 +285,9 @@ def build_home(arts):
   </div></div>
   <div class="wall"><div class="tiles" data-live data-palette="blue" data-fade="left" data-size="80" data-seed="9"></div></div>
 </section>
+<script>
+(function(){{var i=document.getElementById('hcnpj');if(!i)return;i.addEventListener('input',function(){{var d=i.value.replace(/\\D/g,'').slice(0,14),o=d.slice(0,2);if(d.length>2)o+='.'+d.slice(2,5);if(d.length>5)o+='.'+d.slice(5,8);if(d.length>8)o+='/'+d.slice(8,12);if(d.length>12)o+='-'+d.slice(12);i.value=o}})}})();
+</script>
 </main>
 """ + footer("") + """<script>
 {
