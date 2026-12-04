@@ -107,6 +107,36 @@ h1,h2,h3{font-family:var(--head);letter-spacing:-.02em}
 @media(max-width:900px){.cards.two{grid-template-columns:minmax(0,1fr)}.cards.two .art{aspect-ratio:16/9}}
 .ahd{position:relative;overflow:hidden}
 .ahd .in{position:relative;z-index:1}
-.ahd .wall{position:absolute;top:0;bottom:0;right:0;width:calc((100% - 720px)/2 - 32px)}
+.ahd .wall{position:absolute;top:0;bottom:0;right:0;width:calc((100% - 1080px)/2 + 220px)}
 .ahd .wall .tiles{height:100%}
-@media(max-width:1180px){.ahd .wall{display:none}}
+@media(max-width:1280px){.ahd .wall{display:none}}
+
+/* artigo técnico: sumário lateral, base normativa, perguntas */
+.crumb{font-size:13.5px;color:var(--ink2);margin-bottom:22px}
+.crumb a{text-decoration:none}
+.crumb a:hover{color:var(--blue)}
+.alay{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:240px minmax(0,720px);gap:64px;justify-content:center;align-items:start}
+.alay .body{margin:0;max-width:none}
+.toc{position:sticky;top:104px;padding-block:clamp(40px,5vw,72px) 24px;font-size:14.5px}
+.toc b{display:block;font:600 13px/1.2 var(--sans);color:var(--ink);margin:0 0 12px}
+.toc ol,.toc ul{list-style:none;margin:0 0 30px;padding:0;border-left:2px solid var(--mist)}
+.toc li{margin:0}
+.toc a{display:block;padding:6px 0 6px 14px;margin-left:-2px;border-left:2px solid transparent;color:var(--ink2);text-decoration:none;line-height:1.35}
+.toc a:hover{color:var(--blue);border-left-color:var(--blue)}
+.toc .normas li{padding:6px 0 6px 14px;color:var(--ink2);line-height:1.35}
+@media(max-width:1020px){.alay{grid-template-columns:minmax(0,720px);gap:0}.toc{position:static;padding-bottom:0}.toc .normas,.toc b:nth-of-type(2){display:none}.toc ol{margin-bottom:0}}
+.ahd .in{max-width:1080px}
+.ahd h1{max-width:24ch;font-size:clamp(30px,3.6vw,44px);line-height:1.1}
+.body h2{scroll-margin-top:96px}
+.body ol li{margin-bottom:8px}
+.body td:first-child{white-space:normal}
+.body details{border-bottom:1px solid var(--rule)}
+.body summary{cursor:pointer;padding:16px 28px 16px 0;font:600 17px/1.4 var(--head);list-style:none;position:relative}
+.body summary::-webkit-details-marker{display:none}
+.body summary::after{content:"+";position:absolute;right:4px;top:14px;font:400 22px/1 var(--sans);color:var(--blue)}
+.body details[open] summary::after{content:"−"}
+.body details p{margin:0 0 18px;color:var(--ink2)}
+
+/* os desenhos não podem empurrar o tamanho da caixa que os contém */
+.art,.tiles{position:relative}
+.art>svg,.tiles>svg{position:absolute;inset:0;width:100%;height:100%}
