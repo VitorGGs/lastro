@@ -1,7 +1,7 @@
 // Praxe · painel interno de leads da consulta gratuita (praxeconsultoria.com.br/painel/)
 // POST {codigo, acao:"listar"}                      devolve leads, fila do robô e situação dos robôs
 // POST {token, acao:"robo", robo, resultado, url}   sinal de vida dos robôs do GitHub Actions
-// POST {codigo, acao:"prospeccao"|"prospecto"|"importar"|"toque"|"toque_apagar"} controle da prospecção ativa
+// POST {codigo, acao:"prospeccao"|"sugestoes"|"prospecto"|"importar"|"toque"|"toque_apagar"} controle da prospecção ativa
 // POST {codigo, acao:"atualizar", id, status?, nota?} muda a situação ou a anotação de um lead
 // O código de acesso é pessoal; só o hash fica em praxe_config (chave painel_acessos). Nada de chave de serviço no navegador.
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
@@ -108,7 +108,20 @@ Deno.serve(async (req) => {
     const { data: ls } = cn.length ? await db.from("praxe_leads").select("cnpj,criado_em,email,origem").in("cnpj", cn).order("criado_em", { ascending: true }) : { data: [] };
     const consultou = new Map<string, string>();
     for (const l of ls ?? []) if (!(l.origem as any)?.teste && !TESTE.test(l.email) && !consultou.has(l.cnpj)) consultou.set(l.cnpj, l.criado_em);
-    return json(o, { quem, agora: new Date().toISOString(), prospectos: (ps ?? []).map((p) => ({ ...p, toques: porP.get(p.id) ?? [], consultou_em: p.cnpj ? consultou.get(p.cnpj) ?? null : null })) });
+    // estimativa do Garimpeiro para quem está na base (uso interno, para priorizar)
+    const { data: bs } = cn.length ? await db.from("praxe_base").select("cnpj,valor,valor12").in("cnpj", cn) : { data: [] };
+    const est = new Map((bs ?? []).map((r) => [r.cnpj, { valor: r.valor, potencial: Math.max(r.valor, r.valor12 * 5) }]));
+    return json(o, { quem, agora: new Date().toISOString(), prospectos: (ps ?? []).map((p) => ({ ...p, toques: porP.get(p.id) ?? [], consultou_em: p.cnpj ? consultou.get(p.cnpj) ?? null : null, estimativa: p.cnpj ? est.get(p.cnpj) ?? null : null })) });
+  }
+
+  if (b.acao === "sugestoes") { // empresas calculadas pelo Garimpeiro que ainda não estão na lista
+    const piso = Math.max(0, Math.round(Number(b.piso) || 0));
+    const { data: ja } = await db.from("praxe_prospectos").select("cnpj").not("cnpj", "is", null);
+    const tem = new Set((ja ?? []).map((r) => r.cnpj));
+    const { data: bs, error } = await db.from("praxe_base").select("cnpj,nome,valor,valor12,orgaos,contratos,objeto,atualizado").gte("valor", piso).order("valor", { ascending: false }).limit(1000);
+    if (error) return json(o, { erro: "Não foi possível ler a base." }, 500);
+    const fora = (bs ?? []).filter((r) => !tem.has(r.cnpj));
+    return json(o, { total: fora.length, sugestoes: fora.slice(0, 200).map((r) => ({ cnpj: r.cnpj, empresa: r.nome, valor: r.valor, potencial: Math.max(r.valor, r.valor12 * 5), orgaos: r.orgaos, contratos: r.contratos, setor: r.objeto, atualizado: r.atualizado })) });
   }
 
   if (b.acao === "prospecto") {

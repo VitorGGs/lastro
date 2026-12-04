@@ -208,6 +208,18 @@ button,input,select,textarea{font:inherit;color:inherit}
 .caixa textarea.cp{width:100%;min-height:130px;font-size:13.5px;resize:vertical}
 .caixa .pe{display:flex;gap:8px;margin-top:14px;align-items:center;flex-wrap:wrap}
 .caixa .pe span{font-size:13.5px;color:var(--bad)}
+.sug{max-height:420px;overflow:auto;border:1px solid var(--rule);border-radius:5px}
+.sug label{display:grid;grid-template-columns:22px minmax(0,1fr) 130px 150px;gap:0 14px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--rule);cursor:pointer;font-size:14.5px}
+.sug label:last-child{border-bottom:0}
+.sug label:hover{background:#f8fafd}
+.sug b{font:600 15px/1.3 var(--head)}
+.sug small{display:block;color:var(--ink2);font-size:13px}
+.sug .v{text-align:right;font:600 15.5px/1.2 var(--head);color:var(--blue)}
+.sug .v small{font:400 12.5px/1.3 var(--sans)}
+.sug .o{color:var(--ink2);font-size:13.5px}
+.sugtop{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px;font-size:14.5px}
+.est{display:block;font:600 13px/1.3 var(--sans);color:var(--blue);margin-top:3px}
+@media(max-width:700px){.sug label{grid-template-columns:22px minmax(0,1fr) auto}.sug .o{display:none}}
 
 .vazio-livro{padding:64px 24px;text-align:center;color:var(--ink2)}
 .vazio-livro b{display:block;font:600 24px/1.2 var(--head);color:var(--ink);margin-bottom:8px;letter-spacing:-.02em}
@@ -288,6 +300,7 @@ button,input,select,textarea{font:inherit;color:inherit}
     <div class="barra">
       <div class="abas" id="pabas"></div>
       <input class="busca" id="pbusca" type="search" placeholder="Buscar empresa, pessoa, órgão ou CNPJ">
+      <button class="bt" id="bsug">Sugestões do Garimpeiro</button>
       <button class="lnk" id="bnova">Adicionar empresa</button>
       <button class="lnk" id="bcola">Colar lista</button>
     </div>
@@ -576,7 +589,7 @@ button,input,select,textarea{font:inherit;color:inherit}
     const tel = (p.telefone || '').replace(/\D/g, ''), ab = abertos.has(p.id);
     return `<article class="reg preg${ab ? ' ab' : ''}" data-id="${p.id}">
       <div class="lin">
-        <div class="emp"><b>${esc(p.empresa)}</b><span>${p.cnpj ? cnpj(p.cnpj) : 'sem CNPJ'}${p.orgao ? ' · ' + esc(p.orgao) : ''}</span>${p.consultou_em ? `<br><span class="selo">fez a consulta no site em ${dia(p.consultou_em)}</span>` : ''}</div>
+        <div class="emp"><b>${esc(p.empresa)}</b><span>${p.cnpj ? cnpj(p.cnpj) : 'sem CNPJ'}${p.orgao ? ' · ' + esc(p.orgao) : p.setor ? ' · ' + esc(p.setor) : ''}</span>${p.estimativa ? `<span class="est">estimativa ${curto(p.estimativa.valor)} · 5 anos: ${curto(p.estimativa.potencial)}</span>` : ''}${p.consultou_em ? `<br><span class="selo">fez a consulta no site em ${dia(p.consultou_em)}</span>` : ''}</div>
         <div class="ctt">${esc(p.contato || 'Contato a descobrir')}${p.cargo ? ' · ' + esc(p.cargo) : ''}<span>${esc(p.email || 'sem e-mail')}${tel ? ' · ' + esc(fone(tel)) : ''}</span></div>
         <div><div class="toq">${chips}</div><small>${ult}</small></div>
         <div class="prox${cls}">${prox}</div>
@@ -656,6 +669,9 @@ button,input,select,textarea{font:inherit;color:inherit}
   $('#pbusca').addEventListener('input', ev => { ptermo = ev.target.value.trim(); desenhaP(); });
 
   // adicionar empresa / colar lista
+  $('#bsug').onclick = async () => { if (pform === 'sug') { pform = null; desenhaForm(true); return; } pform = 'sug'; await buscaSug(); };
+  let SUG = null, piso = 20000, marcadas = new Set();
+  async function buscaSug() { try { SUG = await chama({ acao: 'sugestoes', piso }); marcadas = new Set(); desenhaForm(true); } catch (e) { toast(e.message); } }
   $('#bnova').onclick = () => { pform = pform === 'nova' ? null : 'nova'; desenhaForm(true); };
   $('#bcola').onclick = () => { pform = pform === 'cola' ? null : 'cola'; desenhaForm(true); };
   function desenhaForm(forca) {
@@ -666,10 +682,14 @@ button,input,select,textarea{font:inherit;color:inherit}
     el.innerHTML = pform === 'nova' ? `<form class="caixa" id="fnova"><h3>Adicionar empresa</h3><p>Só o nome é obrigatório. O resto pode ser completado depois, na ficha.</p>
         <div class="edit">${campo('empresa', 'Empresa', 'text', 'larga')}${campo('cnpj', 'CNPJ')}${campo('orgao', 'Órgão do contrato')}${campo('contato', 'Pessoa')}${campo('cargo', 'Cargo')}${campo('email', 'E-mail', 'email')}${campo('telefone', 'Telefone', 'tel')}</div>
         <div class="pe"><button class="bt">Adicionar</button><button type="button" class="lnk" data-fecha>Cancelar</button><span></span></div></form>`
+      : pform === 'sug' ? `<form class="caixa" id="fsug"><h3>Sugestões do Garimpeiro</h3><p>Empresas que o robô já calculou e que ainda não estão na lista, da maior estimativa para a menor. Marque quem vocês vão abordar. O contato (pessoa, e-mail, telefone) é preenchido depois, na ficha.</p>
+        <div class="sugtop"><span>Estimativa a partir de</span><select class="cp" id="spiso">${[2000, 10000, 20000, 50000, 100000].map(v => `<option value="${v}"${v === piso ? ' selected' : ''}>${curto(v)}</option>`).join('')}</select><span>${SUG.total} ${SUG.total === 1 ? 'empresa' : 'empresas'}${SUG.total > SUG.sugestoes.length ? ', mostrando as ' + SUG.sugestoes.length + ' maiores' : ''}</span><button type="button" class="lnk" data-todas>Marcar todas</button></div>
+        ${SUG.sugestoes.length ? `<div class="sug">${SUG.sugestoes.map(x => `<label><input type="checkbox" value="${x.cnpj}"${marcadas.has(x.cnpj) ? ' checked' : ''}><div><b>${esc(x.empresa)}</b><small>${cnpj(x.cnpj)}${x.setor ? ' · ' + esc(x.setor) : ''}</small></div><div class="o">${x.orgaos} ${x.orgaos === 1 ? 'órgão' : 'órgãos'} · ${x.contratos} ${x.contratos === 1 ? 'contrato' : 'contratos'}</div><div class="v">${reais(x.valor)}<small>5 anos: ${curto(x.potencial)}</small></div></label>`).join('')}</div>` : '<p>Nenhuma empresa nova nessa faixa. Baixe o piso ou espere a próxima rodada do robô.</p>'}
+        <div class="pe"><button class="bt" id="bpoe">Pôr na lista</button><button type="button" class="lnk" data-fecha>Fechar</button><span></span></div></form>`
       : pform === 'cola' ? `<form class="caixa" id="fcola"><h3>Colar lista</h3><p>Cole direto da planilha, com a primeira linha de títulos. Colunas aceitas: empresa (ou razao_social), cnpj, contato, cargo, email, telefone, orgao, setor. CNPJ que já está na lista é ignorado.</p>
         <textarea class="cp" name="txt" placeholder="email,companyName,razao_social,cnpj,contrato,orgao,setor,telefone"></textarea>
         <div class="pe"><button class="bt">Importar</button><button type="button" class="lnk" data-fecha>Cancelar</button><span></span></div></form>` : '';
-    el.querySelector('input,textarea')?.focus();
+    if (pform !== 'sug') el.querySelector('input,textarea')?.focus();
   }
   function lerLista(txt) {
     const linhas = txt.split(/\r?\n/).filter(l => l.trim()); if (linhas.length < 2) return [];
@@ -679,12 +699,24 @@ button,input,select,textarea{font:inherit;color:inherit}
     const cab = corta(linhas[0]).map(h => nomes[h.toLowerCase()] || null);
     return linhas.slice(1).map(l => { const v = corta(l), o = {}; cab.forEach((k, i) => { if (k && v[i]) o[k] = v[i]; }); if (!o.empresa && o.fantasia) o.empresa = o.fantasia; delete o.fantasia; return o; }).filter(o => o.empresa);
   }
-  $('#pform').addEventListener('click', ev => { if (ev.target.closest('[data-fecha]')) { pform = null; desenhaForm(true); } });
+  $('#pform').addEventListener('click', ev => {
+    if (ev.target.closest('[data-fecha]')) { pform = null; desenhaForm(true); }
+    if (ev.target.closest('[data-todas]')) { const cs = [...document.querySelectorAll('#fsug .sug input')], liga = cs.some(c => !c.checked); cs.forEach(c => { c.checked = liga; liga ? marcadas.add(c.value) : marcadas.delete(c.value); }); }
+  });
+  $('#pform').addEventListener('change', ev => {
+    if (ev.target.id === 'spiso') { piso = +ev.target.value; buscaSug(); }
+    else if (ev.target.matches('#fsug .sug input')) ev.target.checked ? marcadas.add(ev.target.value) : marcadas.delete(ev.target.value);
+  });
   $('#pform').addEventListener('submit', async ev => {
     ev.preventDefault();
     const f = ev.target, err = f.querySelector('.pe span'); err.textContent = '';
     try {
-      if (f.id === 'fnova') {
+      if (f.id === 'fsug') {
+        const linhas = SUG.sugestoes.filter(x => marcadas.has(x.cnpj)).map(x => ({ empresa: x.empresa, cnpj: x.cnpj, setor: x.setor }));
+        if (!linhas.length) throw new Error('Marque pelo menos uma empresa.');
+        const r = await chama({ acao: 'importar', linhas });
+        toast(r.entraram + (r.entraram === 1 ? ' empresa entrou na lista.' : ' empresas entraram na lista.'));
+      } else if (f.id === 'fnova') {
         const dados = Object.fromEntries([...new FormData(f)].filter(([, v]) => String(v).trim()));
         const r = await chama({ acao: 'prospecto', dados });
         abertos.add(r.id); toast('Empresa adicionada.');
