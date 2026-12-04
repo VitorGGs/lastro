@@ -41,3 +41,4 @@ Contato: contato@praxeconsultoria.com.br. Os textos têm caráter informativo e 
 
 - [Página inicial](https://praxeconsultoria.com.br/): áreas de atuação e contato
 - [Todas as análises](https://praxeconsultoria.com.br/blog/)
+- [Consulta gratuita por CNPJ](https://praxeconsultoria.com.br/consulta/): verificação gratuita e confidencial de valores a receber em contratos com a Administração Pública federal
