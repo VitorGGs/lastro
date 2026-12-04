@@ -214,7 +214,6 @@ button,input,select,textarea{font:inherit;color:inherit}
   <div class="barra">
     <div class="abas" id="abas"></div>
     <input class="busca" id="busca" type="search" placeholder="Buscar empresa, pessoa, e-mail ou CNPJ">
-    <label class="chk"><input type="checkbox" id="vert"> mostrar testes</label>
   </div>
 
   <section class="livro">
@@ -275,6 +274,7 @@ button,input,select,textarea{font:inherit;color:inherit}
   // ---------- dados ----------
   async function carrega(primeira) {
     const j = await chama({ acao: 'listar' });
+    j.leads = j.leads.filter(l => !l.teste);   // registros de teste nunca aparecem no painel
     const reaisIds = j.leads.filter(l => !l.teste).map(l => l.id);
     if (conhecidos) {
       const novos = j.leads.filter(l => !l.teste && !conhecidos.has(l.id));
@@ -348,7 +348,6 @@ button,input,select,textarea{font:inherit;color:inherit}
 
     // abas
     $('#abas').innerHTML = Object.entries(grupos).map(([k, [n, f]]) => `<button data-aba="${k}" class="${k === aba ? 'on' : ''}">${n}<em>${todos.filter(f).length}</em></button>`).join('');
-    $('#vert').closest('label').hidden = !nTeste;
 
     // registros
     const t = termo.toLowerCase(), td = termo.replace(/\D/g, '');
@@ -431,7 +430,6 @@ button,input,select,textarea{font:inherit;color:inherit}
     }
   });
   $('#busca').addEventListener('input', ev => { termo = ev.target.value.trim(); desenha(); });
-  $('#vert').addEventListener('change', ev => { verTestes = ev.target.checked; desenha(); });
   $('#bcsv').onclick = () => {
     const cols = ['criado_em', 'empresa', 'cnpj', 'nome', 'cargo', 'email', 'telefone', 'encontrado', 'valor', 'potencial', 'status', 'nota'];
     const q = v => '"' + String(v ?? '').replace(/"/g, '""').replace(/^([=+\-@])/, "'$1") + '"';
