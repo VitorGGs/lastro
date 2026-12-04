@@ -334,8 +334,10 @@ def build_consulta():
 
 def build_painel():
     """Painel interno de leads (/painel/): página sem dados, fora do menu, do sitemap e dos buscadores. Os dados só vêm da função praxe-painel com código pessoal."""
+    hd = head("Leads da consulta · Praxe", "Uso interno.", "painel/", "../").replace('content="index,follow,max-image-preview:large"', 'content="noindex,nofollow,noarchive"')
+    hd = hd.replace("</head>", '<meta name="referrer" content="no-referrer">\n</head>')
     (SITE / "painel").mkdir(exist_ok=True)
-    (SITE / "painel" / "index.html").write_text((REF / "painel.html").read_text())
+    (SITE / "painel" / "index.html").write_text(hd + header("../") + (REF / "painel.html").read_text() + "\n" + footer("../") + "</body>\n</html>\n")
 
 
 def build_misc(arts):
