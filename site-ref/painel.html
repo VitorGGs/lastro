@@ -81,7 +81,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .emp span{font-size:13.5px;line-height:1.45;color:var(--ink2);font-variant-numeric:tabular-nums}
 .tagn{display:inline-block;font:600 11.5px/1 var(--sans);color:#fff;background:var(--blue);border-radius:999px;padding:4px 8px;margin-left:8px;vertical-align:2px;letter-spacing:0}
 .tagt{background:var(--steel)}
-.ctt{font-size:15px;line-height:1.4}
+.ctt{font-size:15px;line-height:1.4;overflow-wrap:anywhere}
 .ctt span{display:block;font-size:13.5px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .val{text-align:right;font:600 18px/1.2 var(--head);letter-spacing:-.02em;color:var(--blue)}
 .val small{display:block;font:400 13px/1.4 var(--sans);color:var(--ink2);letter-spacing:0}
@@ -559,7 +559,7 @@ select.cp{cursor:pointer}
       <div class="lin">
         <div class="emp"><b>${esc(p.empresa)}</b><span>${p.cnpj ? cnpj(p.cnpj) : 'sem CNPJ'}${p.local ? ' · ' + esc(p.local) : ''}${p.setor ? ' · ' + esc(p.setor) : ''}</span><span style="display:block">${p.orgao ? esc(p.orgao) : p.orgaos ? p.orgaos + (p.orgaos === 1 ? ' órgão' : ' órgãos') + ' · ' + p.contratos + (p.contratos === 1 ? ' contrato' : ' contratos') : ''}</span>${p.consultou_em ? `<br><span class="selo">fez a consulta no site em ${dia(p.consultou_em)}</span>` : ''}</div>
         ${val}
-        <div class="ctt">${p.contato ? esc(p.contato) + (p.cargo ? ' · ' + esc(p.cargo) : '') : esc(p.email || (tel ? fone(tel) : 'Sem contato ainda'))}<span>${p.contato ? esc(p.email || 'sem e-mail') + (tel ? ' · ' + esc(fone(tel)) : '') : (p.email && tel ? esc(fone(tel)) + ' · ' : '') + (p.email || tel ? 'falta o nome da pessoa' : 'o robô ainda não achou e-mail nem telefone')}</span></div>
+        <div class="ctt">${p.contato ? esc(p.contato) + (p.cargo ? ' · ' + esc(p.cargo) : '') : esc(p.email || (tel ? fone(tel) : 'Sem contato ainda'))}<span>${p.contato ? esc(p.email || 'sem e-mail') + (tel ? ' · ' + esc(fone(tel)) : '') : (p.email ? (tel ? esc(fone(tel)) : 'sem telefone') : tel ? 'sem e-mail' : 'o robô ainda não achou e-mail nem telefone')}</span></div>
         <div><div class="toq">${chips}</div><small>${ult}</small></div>
         <div class="prox${cls}">${prox}</div>
         <div class="sit"><select data-s="${p.status}" data-campo="status" aria-label="Situação">${Object.entries(PSIT).map(([k, v]) => `<option value="${k}"${k === p.status ? ' selected' : ''}>${v}</option>`).join('')}</select></div>
