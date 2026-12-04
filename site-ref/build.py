@@ -20,7 +20,7 @@ FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel=
 
 ORG = {"@type": "ProfessionalService", "@id": URL + "/#org", "name": "Praxe Consultoria", "url": URL + "/",
        "logo": URL + "/assets/logo.png", "image": URL + "/assets/og.png", "email": EMAIL,
-       "description": "Consultoria especializada em contratos administrativos de serviços continuados.",
+       "description": "Consultoria especializada em contratos administrativos.",
        "address": {"@type": "PostalAddress", "addressLocality": "Brasília", "addressRegion": "DF", "addressCountry": "BR"},
        "areaServed": "BR", "knowsAbout": ["Contratos administrativos", "Lei 14.133/2021", "Execução contratual", "Reajuste e repactuação", "Processo administrativo"]}
 
@@ -219,14 +219,14 @@ def build_home(arts):
 """
     ld = [dict({"@context": "https://schema.org"}, **ORG),
           {"@context": "https://schema.org", "@type": "WebSite", "name": "Praxe Consultoria", "url": URL + "/", "inLanguage": "pt-BR", "publisher": {"@id": URL + "/#org"}}]
-    desc = "Consultoria de Brasília especializada em contratos administrativos de serviços continuados: execução contratual, equilíbrio econômico-financeiro e processo administrativo."
+    desc = "Consultoria de Brasília especializada em contratos administrativos: execução contratual, equilíbrio econômico-financeiro e processo administrativo."
     page = head("Praxe Consultoria | Contratos administrativos", desc, "", "", extra='<link rel="stylesheet" href="assets/home.css">\n', ld=ld) + header("") + f"""
 <main>
 <section class="hero">
   <div class="band"><div class="in">
     <div class="txt">
       <h1>Rigor técnico em contratos com o <span>setor público</span>.</h1>
-      <p class="sub">Consultoria especializada em contratos administrativos de serviços continuados.</p>
+      <p class="sub">Consultoria especializada em contratos administrativos.</p>
       <form class="cq" action="consulta/" method="get">
         <label for="hcnpj">Consulta gratuita: sua empresa tem valores a receber em contratos federais?</label>
         <div class="row"><input id="hcnpj" name="cnpj" inputmode="numeric" autocomplete="off" placeholder="CNPJ da empresa" maxlength="18" required><button class="btn" type="submit">Consultar</button></div>
@@ -264,7 +264,7 @@ def build_home(arts):
   <div class="in about">
     <div><span class="tag">Sobre</span><h2 class="h2">A Praxe</h2></div>
     <div>
-      <p class="stmt">Uma consultoria de Brasília dedicada às empresas que prestam serviços continuados à Administração Pública federal e distrital.</p>
+      <p class="stmt">Uma consultoria de Brasília dedicada às empresas que contratam com a Administração Pública federal e distrital.</p>
       <ul class="facts">
         <li><b>Especialização</b>Um único tema: o contrato administrativo, da assinatura ao encerramento.</li>
         <li><b>Fundamentação</b>Lei 14.133/2021, normas da SEGES e jurisprudência do TCU.</li>
@@ -343,7 +343,7 @@ def build_misc(arts):
     grupos = {}
     for a in arts:
         grupos.setdefault(a["tag"], []).append(a)
-    llms = ("# Praxe Consultoria\n\n> Consultoria de Brasília especializada em contratos administrativos de serviços continuados com a Administração Pública federal e distrital. "
+    llms = ("# Praxe Consultoria\n\n> Consultoria de Brasília especializada em contratos administrativos com a Administração Pública federal e distrital. "
             "O site publica análises técnicas sobre execução contratual, pagamento e equilíbrio econômico-financeiro, à luz da Lei 14.133/2021.\n\n"
             f"Contato: {EMAIL}. Os textos têm caráter informativo e geral e não substituem a análise do contrato e do caso concreto. "
             f"Versão integral das análises em texto simples: {URL}/llms-full.txt\n\n")
