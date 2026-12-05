@@ -5,6 +5,8 @@
 // POST {codigo, acao:"prospeccao"|"sugestoes"|"prospecto"|"importar"|"toque"|"toque_apagar"} controle da prospecção ativa
 // POST {codigo, acao:"atualizar", id, status?, nota?} muda a situação ou a anotação de um lead
 // O código de acesso é pessoal; só o hash fica em praxe_config (chave painel_acessos). Nada de chave de serviço no navegador.
+// Federal x estados: praxe_base é o federal, praxe_base_uf tem uma linha por estado e CNPJ. Leads e universo levam "partes"
+// ([{esfera:"federal"|UF, valor}]) para o painel mostrar de onde vem cada valor.
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
@@ -26,6 +28,24 @@ const ROBOS = ["sob_demanda", "garimpeiro"];
 const PSTATUS = ["a_abordar", "abordado", "respondeu", "reuniao_marcada", "reuniao_feita", "cliente", "sem_interesse", "nao_contatar"];
 const CANAIS: Record<string, string[]> = { email: ["enviado", "respondeu", "voltou"], ligacao: ["atendeu", "nao_atendeu", "caixa_postal", "pediu_retorno", "numero_errado"], whatsapp: ["enviado", "respondeu"] };
 const TESTE = /@(example\.(com|org)|exemplo\.invalid)$/;
+
+type Parte = { esfera: string; valor: number };
+// partes (federal e cada estado) de uma lista de CNPJs, lidas na hora das duas bases
+async function partesDe(cnpjs: string[]) {
+  const m = new Map<string, Parte[]>();
+  const add = (c: string, p: Parte) => { if (!m.has(c)) m.set(c, []); m.get(c)!.push(p); };
+  for (let i = 0; i < cnpjs.length; i += 300) {
+    const pedaco = cnpjs.slice(i, i + 300);
+    const [{ data: f }, { data: u }] = await Promise.all([
+      db.from("praxe_base").select("cnpj,valor").in("cnpj", pedaco),
+      db.from("praxe_base_uf").select("cnpj,uf,valor").in("cnpj", pedaco),
+    ]);
+    for (const r of f ?? []) add(r.cnpj, { esfera: "federal", valor: r.valor });
+    for (const r of u ?? []) add(r.cnpj, { esfera: r.uf, valor: r.valor });
+  }
+  for (const v of m.values()) v.sort((a, z) => z.valor - a.valor);
+  return m;
+}
 
 // os robôs (GitHub Actions) batem aqui ao fim de cada rodada; o painel só lê o último sinal de cada um
 async function robos() {
@@ -131,13 +151,24 @@ Deno.serve(async (req) => {
     const { data: ls } = cn.length ? await db.from("praxe_leads").select("cnpj,criado_em,email,origem").in("cnpj", cn).order("criado_em", { ascending: true }) : { data: [] };
     const consultou = new Map<string, string>();
     for (const l of ls ?? []) if (!(l.origem as any)?.teste && !TESTE.test(l.email) && !consultou.has(l.cnpj)) consultou.set(l.cnpj, l.criado_em);
-    // universo: toda empresa que o Garimpeiro já calculou (base da consulta), em páginas de 1000
-    const universo: unknown[] = [];
+    // universo: toda empresa que o Garimpeiro já calculou no federal, mais as dos estados com R$ 2 mil ou mais, em páginas de 1000
+    const porCnpj = new Map<string, any>();
     for (let de = 0; de < 20000; de += 1000) {
       const { data: bs } = await db.from("praxe_base").select("cnpj,nome,valor,valor12,orgaos,contratos,objeto,faixa,email,telefone,fantasia,uf,municipio,socios,contato_em").order("valor", { ascending: false }).order("cnpj").range(de, de + 999);
-      for (const r of bs ?? []) universo.push({ cnpj: r.cnpj, empresa: r.nome, valor: r.valor, potencial: Math.max(r.valor, r.valor12 * 5), orgaos: r.orgaos, contratos: r.contratos, setor: r.objeto, porte: r.faixa, email: r.email, telefone: r.telefone, fantasia: r.fantasia, uf: r.uf, municipio: r.municipio, socios: r.socios, contato_em: r.contato_em });
+      for (const r of bs ?? []) porCnpj.set(r.cnpj, { cnpj: r.cnpj, empresa: r.nome, valor: r.valor, potencial: Math.max(r.valor, r.valor12 * 5), orgaos: r.orgaos, contratos: r.contratos, setor: r.objeto, porte: r.faixa, email: r.email, telefone: r.telefone, fantasia: r.fantasia, uf: r.uf, municipio: r.municipio, socios: r.socios, contato_em: r.contato_em, partes: [{ esfera: "federal", valor: r.valor }] });
       if ((bs?.length ?? 0) < 1000) break;
     }
+    for (let de = 0; de < 40000; de += 1000) {
+      const { data: us } = await db.from("praxe_base_uf").select("cnpj,uf,nome,valor,orgaos,contratos").gte("valor", 2000).order("valor", { ascending: false }).order("cnpj").order("uf").range(de, de + 999);
+      for (const r of us ?? []) {
+        const u = porCnpj.get(r.cnpj);
+        if (u) { u.valor += r.valor; u.potencial += r.valor; u.orgaos += r.orgaos; u.contratos += r.contratos; u.partes.push({ esfera: r.uf, valor: r.valor }); }
+        else porCnpj.set(r.cnpj, { cnpj: r.cnpj, empresa: r.nome, valor: r.valor, potencial: r.valor, orgaos: r.orgaos, contratos: r.contratos, partes: [{ esfera: r.uf, valor: r.valor }] });
+      }
+      if ((us?.length ?? 0) < 1000) break;
+    }
+    const universo = [...porCnpj.values()];
+    for (const u of universo) u.partes.sort((a: Parte, z: Parte) => z.valor - a.valor);
     return json(o, { quem, agora: new Date().toISOString(), universo, prospectos: (ps ?? []).map((p) => ({ ...p, toques: porP.get(p.id) ?? [], consultou_em: p.cnpj ? consultou.get(p.cnpj) ?? null : null })) });
   }
 
@@ -197,18 +228,20 @@ Deno.serve(async (req) => {
 
   if (b.acao !== "listar") return json(o, { erro: "Ação desconhecida." }, 400);
   const { data: leads, error } = await db.from("praxe_leads")
-    .select("id,criado_em,cnpj,empresa,nome,email,cargo,telefone,encontrado,valor,potencial,status,etapa_email,proximo_email_em,descadastrado_em,analisado_em,analise_obs,origem,nota,nota_por,nota_em")
+    .select("id,criado_em,cnpj,empresa,nome,email,cargo,telefone,encontrado,valor,potencial,valor_federal,valores_uf,status,etapa_email,proximo_email_em,descadastrado_em,analisado_em,analise_obs,origem,nota,nota_por,nota_em")
     .order("criado_em", { ascending: false }).limit(2000);
   if (error) return json(o, { erro: "Não foi possível ler os leads." }, 500);
   const { data: envios } = await db.from("praxe_envios").select("lead_id,etapa,ok,enviado_em").eq("ok", true).order("enviado_em", { ascending: false }).limit(5000);
   const ult = new Map<string, { etapa: number; em: string }>();
   for (const e of envios ?? []) if (e.lead_id && !ult.has(e.lead_id)) ult.set(e.lead_id, { etapa: e.etapa, em: e.enviado_em });
-  const { count: nBase } = await db.from("praxe_base").select("cnpj", { count: "exact", head: true });
-  const { data: recente } = await db.from("praxe_base").select("atualizado").order("atualizado", { ascending: false }).limit(1);
+  const { data: resumo } = await db.from("praxe_base_resumo").select("*");
+  const esferas = (resumo ?? []).sort((a, z) => (a.esfera === "federal" ? -1 : z.esfera === "federal" ? 1 : z.soma - a.soma));
+  const reais = (leads ?? []).filter((l) => !(l.origem as any)?.teste && !TESTE.test(l.email));
+  const partes = await partesDe([...new Set(reais.map((l) => l.cnpj))]);
   return json(o, {
     quem, agora: new Date().toISOString(),
-    leads: (leads ?? []).filter((l) => !(l.origem as any)?.teste && !TESTE.test(l.email)).map((l) => ({ ...l, teste: false, email_enviado: ult.get(l.id) ?? null })),
-    base: { empresas: nBase ?? 0, atualizada: recente?.[0]?.atualizado ?? null },
+    leads: reais.map((l) => ({ ...l, teste: false, email_enviado: ult.get(l.id) ?? null, partes: partes.get(l.cnpj) ?? [] })),
+    base: { empresas: esferas.find((e) => e.esfera === "federal")?.empresas ?? 0, atualizada: esferas.map((e) => e.atualizado).filter(Boolean).sort().pop() ?? null, esferas },
     email_ligado: !!Deno.env.get("RESEND_API_KEY"),
     aviso_ligado: !!(await cfg("ntfy_topico")),
     robos: await robos(),
