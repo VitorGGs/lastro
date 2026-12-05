@@ -80,6 +80,8 @@ label.f{display:block;font:600 13.5px/1.2 var(--sans);margin:0 0 7px;color:var(-
 .hint{min-height:22px;font-size:13.5px;color:var(--ink2);margin:8px 0 0}
 .hint.bad{color:#b4472e}
 .hint.ok{color:#2f6b4f}
+.tst{display:none;margin:0 0 14px;padding:9px 12px;border:1px dashed #b08a2e;border-radius:4px;background:#fbf5e6;color:#6b5418;font-size:13.5px;line-height:1.4}
+.tst.on{display:block}
 .go{width:100%;margin-top:18px;border:0;cursor:pointer;background:var(--blue);color:#fff;font:600 16px/1 var(--sans);padding:17px 20px;border-radius:4px;transition:background .2s,transform .2s}
 .go:hover{background:var(--blue2)}
 .go:disabled{background:var(--haze);cursor:not-allowed}
@@ -192,6 +194,7 @@ a.go.zap svg{width:20px;height:20px;flex:none}
     </div>
 
     <div class="box" aria-live="polite">
+      <p class="tst" id="tst"><b>Modo de teste.</b> CNPJ fictício: o resultado é simulado e nada é gravado, enviado ou avisado.</p>
       <!-- 1. CNPJ -->
       <form class="st on" id="s1" novalidate>
         <div class="steps"><i class="on"></i><i></i><i></i></div>
@@ -286,6 +289,9 @@ a.go.zap svg{width:20px;height:20px;flex:none}
     : 'mailto:contato@praxeconsultoria.com.br?subject=' + encodeURIComponent('Consulta gratuita') + '&body=' + encodeURIComponent(txt);
   const zapIco = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.5 3.9 1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>';
   const $ = s => document.querySelector(s);
+  // CNPJs de teste (raiz 99.999.001): resultado fictício, sem lead, sem e-mail, sem aviso e fora das métricas
+  const isTeste = d => d.slice(0, 8) === '99999001';
+  const track = (ev, d) => { if (!isTeste(d) && window.umami) umami.track(ev); };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const dig = s => (s || '').replace(/\D/g, '');
   const fmtCnpj = d => d.replace(/^(\d{0,2})(\d{0,3})(\d{0,3})(\d{0,4})(\d{0,2}).*/, (m, a, b, c, e, f) => [a, b && '.' + b, c && '.' + c, e && '/' + e, f && '-' + f].filter(Boolean).join(''));
@@ -332,11 +338,12 @@ a.go.zap svg{width:20px;height:20px;flex:none}
   $('#s1').addEventListener('submit', async e => {
     e.preventDefault();
     const d = dig(inp.value); if (!okCnpj(d)) return;
-    window.umami&&umami.track('consulta_cnpj');
+    track('consulta_cnpj', d);
+    $('#tst').classList.toggle('on', isTeste(d));
     show('s2');
     const lis = [...document.querySelectorAll('#s2 .run li')];
     lis.forEach(l => l.className = '');
-    const nm = nameOf(d);
+    const nm = isTeste(d) ? Promise.resolve('Empresa de teste ' + fmtCnpj(d)) : nameOf(d);
     cur = { cnpj: d };
     for (let i = 0; i < lis.length; i++) {
       lis[i].className = 'on';
@@ -347,7 +354,7 @@ a.go.zap svg{width:20px;height:20px;flex:none}
     await wait(250);
     $('#s3name').textContent = cur.name;
     show('s3');
-    window.umami&&umami.track('consulta_formulario');
+    track('consulta_formulario', cur.cnpj);
     $('#nome').focus({ preventScroll: true });
   });
 
@@ -373,7 +380,7 @@ a.go.zap svg{width:20px;height:20px;flex:none}
         declara: true, consentimento: true, origem }) });
       const j = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(j.erro || 'Não foi possível concluir agora. Tente de novo em instantes.');
-      window.umami&&umami.track('consulta_resultado');
+      track('consulta_resultado', cur.cnpj);
       result(j, nome.split(' ')[0], email, nome);
     } catch (err) {
       h.className = 'hint bad'; h.textContent = err.message && !/fetch|network/i.test(err.message) ? err.message : 'Sem conexão com o servidor. Tente de novo em instantes.';
@@ -418,9 +425,9 @@ a.go.zap svg{width:20px;height:20px;flex:none}
         <div class="pot"><span>Enquanto isso, conheça as análises técnicas da Praxe sobre execução de contratos.</span></div>
         <a class="go" href="../blog/index.html">Ler as análises</a>`;
     }
-    $('#s4body').innerHTML = html;
+    $('#s4body').innerHTML = x.teste ? html.replace(/ data-umami-event="[^"]*"/g, '') : html;
     show('s4');
-    if (window.gtag) gtag('event', 'generate_lead', { value: x.valor || 0, currency: 'BRL' });
+    if (window.gtag && !x.teste) gtag('event', 'generate_lead', { value: x.valor || 0, currency: 'BRL' });
     const c = $('#count');
     if (c) {
       const end = Math.round(x.valor / 1000), t0 = performance.now();

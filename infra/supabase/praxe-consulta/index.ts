@@ -5,6 +5,7 @@
 // POST {acao:"carga_uf", token, uf, lote, linhas} sobe a base de um estado (praxe_base_uf), em lotes de até 1000
 // POST {acao:"carga_uf_fim", token, uf, lote}   fecha a carga do estado: apaga o que não veio neste lote e libera leads da fila
 // GET  ?sair=<token>             descadastra
+// CNPJs de teste (raiz 99.999.001, ver TESTE): resposta fictícia, sem gravar lead, sem e-mail e sem aviso
 // A estimativa é a soma do federal (praxe_base) com cada estado (praxe_base_uf); o lead guarda as partes (valor_federal, valores_uf).
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 
@@ -55,12 +56,17 @@ type Uf = { uf: string; nome: string | null; valor: number; orgaos: number; cont
 // estimativa de um CNPJ somando federal e estados
 // chave praxe_config.consulta_estados = "sim" liga os estados no resultado público (o painel interno vê sempre)
 async function estimativa(cnpj: string) {
+  const t = TESTE[cnpj];
+  if (t) return calcular(t.fed, t.ufs, true); // CNPJ de teste: dados fictícios, nada lido do banco
   const [{ data: fed }, { data: ufs }, { data: liga }] = await Promise.all([
     db.from("praxe_base").select("*").eq("cnpj", cnpj).maybeSingle(),
     db.from("praxe_base_uf").select("uf,nome,valor,orgaos,contratos,contratos_lista").eq("cnpj", cnpj).order("valor", { ascending: false }),
     db.from("praxe_config").select("valor").eq("chave", "consulta_estados").maybeSingle(),
   ]);
-  const est = (liga?.valor === "sim" ? ufs ?? [] : []) as Uf[];
+  return calcular(fed, (ufs ?? []) as Uf[], liga?.valor === "sim");
+}
+function calcular(fed: any, ufs: Uf[], ligaEstados: boolean) {
+  const est = ligaEstados ? ufs : [];
   const somaUf = est.reduce((s, u) => s + u.valor, 0);
   const valores_uf = est.length ? Object.fromEntries(est.map((u) => [u.uf, u.valor])) : null;
   // estado sozinho só conta como "na base" quando já passa do mínimo; abaixo disso o robô ainda procura o federal
@@ -74,6 +80,35 @@ async function estimativa(cnpj: string) {
     contratos: (fed?.contratos ?? 0) + est.reduce((s, u) => s + u.contratos, 0),
   };
 }
+
+// ---------- CNPJs de teste ----------
+// Raiz 99.999.001 (não existe na Receita; conferido na BrasilAPI em 05/12/2026). Cada filial é um cenário.
+// Com eles a consulta responde com dados fictícios e não grava lead: sem e-mail, sem aviso de lead novo (ntfy),
+// fora do painel. A página mostra a faixa "Modo de teste".
+const ct = (numero: string, unidade: string, orgao: string) => ({ numero, unidade, orgao, objeto: "" });
+const TESTE: Record<string, { fed: any; ufs: Uf[] }> = {
+  // 1. só federal, acima de R$ 2 mil
+  "99999001000159": { fed: { nome: "EMPRESA TESTE 1 SO FEDERAL LTDA", valor: 48300, valor12: 26000, orgaos: 4, contratos: 9,
+    contratos_lista: [ct("12/2024", "Superintendência Regional de Teste", "Ministério de Teste"), ct("3/2025", "Coordenação de Logística de Teste", "Ministério de Teste")] }, ufs: [] },
+  // 2. só um estado (Minas Gerais), acima de R$ 2 mil
+  "99999001000230": { fed: null, ufs: [{ uf: "MG", nome: "EMPRESA TESTE 2 SO ESTADO LTDA", valor: 27600, orgaos: 2, contratos: 5,
+    contratos_lista: [ct("9001/2024", "Secretaria de Estado de Teste", "")] }] },
+  // 3. federal + dois estados (Goiás e Minas Gerais)
+  "99999001000310": { fed: { nome: "EMPRESA TESTE 3 FEDERAL E ESTADOS LTDA", valor: 61200, valor12: 33000, orgaos: 5, contratos: 12,
+    contratos_lista: [ct("21/2024", "Diretoria de Administração de Teste", "Fundação de Teste")] },
+    ufs: [{ uf: "GO", nome: null, valor: 18400, orgaos: 2, contratos: 3, contratos_lista: [ct("44/2025", "Secretaria de Estado de Teste", "")] },
+      { uf: "MG", nome: null, valor: 9100, orgaos: 1, contratos: 2, contratos_lista: null }] },
+  // 4. federal abaixo de R$ 2 mil (tela de valor baixo)
+  "99999001000400": { fed: { nome: "EMPRESA TESTE 4 PEQUENA FEDERAL LTDA", valor: 1350, valor12: 700, orgaos: 1, contratos: 2,
+    contratos_lista: [ct("7/2025", "Gerência Executiva de Teste", "Instituto de Teste")] }, ufs: [] },
+  // 5. federal + estado que somados ficam abaixo de R$ 2 mil
+  "99999001000582": { fed: { nome: "EMPRESA TESTE 5 PEQUENA FEDERAL E ESTADO LTDA", valor: 600, valor12: 300, orgaos: 1, contratos: 1, contratos_lista: null },
+    ufs: [{ uf: "ES", nome: null, valor: 900, orgaos: 1, contratos: 1, contratos_lista: null }] },
+  // 6. fora da base (análise encaminhada)
+  "99999001000663": { fed: null, ufs: [] },
+  // 7. só estado abaixo de R$ 2 mil: como no real, conta como fora da base (o robô ainda procuraria o federal)
+  "99999001000744": { fed: null, ufs: [{ uf: "RS", nome: "EMPRESA TESTE 7 PEQUENA ESTADUAL LTDA", valor: 800, orgaos: 1, contratos: 1, contratos_lista: null }] },
+};
 
 async function razaoSocial(d: string): Promise<string | null> {
   try {
@@ -180,6 +215,29 @@ async function liberar(cnpjs: string[], obs: string) {
   return n;
 }
 
+// o que a página recebe (igual na consulta real e na de teste)
+function resposta(e: Awaited<ReturnType<typeof estimativa>>, empresa: string | null, enviado: boolean) {
+  const { encontrado, valor } = e;
+  const resp: Record<string, unknown> = { empresa, encontrado, enviado };
+  if (encontrado) {
+    resp.orgaos = e.orgaos; resp.contratos = e.contratos;
+    if (valor! >= MIN) {
+      resp.valor = valor;
+      // de onde vem o valor: federal e cada estado (sem período, método ou atraso)
+      const partes: { esfera: string; nome: string; valor: number }[] = [];
+      if ((e.fed?.valor ?? 0) > 0) partes.push({ esfera: "federal", nome: "Contratos federais", valor: e.fed.valor });
+      for (const u of e.est) if (u.valor > 0) partes.push({ esfera: u.uf, nome: UFS[u.uf] ?? u.uf, valor: u.valor });
+      resp.partes = partes.sort((a, z) => z.valor - a.valor);
+    } else resp.baixo = true;
+    // até 2 contratos abertos; o resto só a contagem (a página borra linhas de enfeite, sem dado real)
+    const fedL = (Array.isArray(e.fed?.contratos_lista) ? e.fed.contratos_lista : []).map((c: any) => ({ numero: c.numero, unidade: titulo(c.unidade || c.orgao || ""), orgao: titulo(c.orgao || "") }));
+    const ufL = e.est.flatMap((u) => (Array.isArray(u.contratos_lista) ? u.contratos_lista : []).map((c: any) => ({ numero: c.numero, unidade: titulo(c.unidade || ""), orgao: UFS[u.uf] ?? "" })));
+    const abertos = [...fedL, ...ufL].filter((c) => c.unidade).slice(0, 2);
+    if (abertos.length) { resp.lista = abertos; resp.lista_ocultos = Math.max(0, e.contratos - abertos.length); }
+  }
+  return resp;
+}
+
 // ---------- rotas ----------
 Deno.serve(async (req) => {
   const o = req.headers.get("origin");
@@ -280,6 +338,11 @@ Deno.serve(async (req) => {
   if (b.declara !== true) return json(o, { erro: "Confirme que você representa a empresa consultada." }, 400);
   if (b.consentimento !== true) return json(o, { erro: "Precisamos da sua autorização para enviar o resultado." }, 400);
 
+  if (TESTE[cnpj]) { // CNPJ de teste: devolve o cenário fictício sem gravar lead nem enviar nada
+    const e = await estimativa(cnpj);
+    return json(o, { teste: true, ...resposta(e, titulo(e.nome ?? "") || "Empresa Teste Fora da Base Ltda", false) });
+  }
+
   const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim();
   const ipHash = await sha("praxe:" + ip);
   const hora = new Date(Date.now() - 36e5).toISOString(), dia = new Date(Date.now() - 864e5).toISOString();
@@ -305,22 +368,5 @@ Deno.serve(async (req) => {
 
   const enviado = await enviar(lead as Lead, 1);
   if (!encontrado) await avisarEquipe(`Consulta fora da base: ${empresa ?? fmtCnpj(cnpj)}`, [`${nome} <${email}>${lead.telefone ? " · " + lead.telefone : ""} consultou ${empresa ?? ""} (${fmtCnpj(cnpj)}).`, "O robô tenta calcular no próximo dia útil (10h). Se não der, chega outro aviso para análise manual. Prazo prometido: 2 dias úteis."]);
-  const resp: Record<string, unknown> = { empresa, encontrado, enviado };
-  if (encontrado) {
-    resp.orgaos = e.orgaos; resp.contratos = e.contratos;
-    if (valor! >= MIN) {
-      resp.valor = valor;
-      // de onde vem o valor: federal e cada estado (sem período, método ou atraso)
-      const partes: { esfera: string; nome: string; valor: number }[] = [];
-      if ((e.fed?.valor ?? 0) > 0) partes.push({ esfera: "federal", nome: "Contratos federais", valor: e.fed.valor });
-      for (const u of e.est) if (u.valor > 0) partes.push({ esfera: u.uf, nome: UFS[u.uf] ?? u.uf, valor: u.valor });
-      resp.partes = partes.sort((a, z) => z.valor - a.valor);
-    } else resp.baixo = true;
-    // até 2 contratos abertos; o resto só a contagem (a página borra linhas de enfeite, sem dado real)
-    const fedL = (Array.isArray(e.fed?.contratos_lista) ? e.fed.contratos_lista : []).map((c: any) => ({ numero: c.numero, unidade: titulo(c.unidade || c.orgao || ""), orgao: titulo(c.orgao || "") }));
-    const ufL = e.est.flatMap((u) => (Array.isArray(u.contratos_lista) ? u.contratos_lista : []).map((c: any) => ({ numero: c.numero, unidade: titulo(c.unidade || ""), orgao: UFS[u.uf] ?? "" })));
-    const abertos = [...fedL, ...ufL].filter((c) => c.unidade).slice(0, 2);
-    if (abertos.length) { resp.lista = abertos; resp.lista_ocultos = Math.max(0, e.contratos - abertos.length); }
-  }
-  return json(o, resp);
+  return json(o, resposta(e, empresa, enviado));
 });
