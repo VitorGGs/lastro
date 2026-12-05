@@ -228,7 +228,7 @@ Deno.serve(async (req) => {
 
   if (b.acao !== "listar") return json(o, { erro: "Ação desconhecida." }, 400);
   const { data: leads, error } = await db.from("praxe_leads")
-    .select("id,criado_em,cnpj,empresa,nome,email,cargo,telefone,encontrado,valor,potencial,valor_federal,valores_uf,status,etapa_email,proximo_email_em,descadastrado_em,analisado_em,analise_obs,origem,nota,nota_por,nota_em")
+    .select("id,criado_em,cnpj,empresa,nome,email,cargo,telefone,encontrado,valor,potencial,valor_federal,valores_uf,espera,achado_depois_em,status,etapa_email,proximo_email_em,descadastrado_em,analisado_em,analise_obs,origem,nota,nota_por,nota_em")
     .order("criado_em", { ascending: false }).limit(2000);
   if (error) return json(o, { erro: "Não foi possível ler os leads." }, 500);
   const { data: envios } = await db.from("praxe_envios").select("lead_id,etapa,ok,enviado_em").eq("ok", true).order("enviado_em", { ascending: false }).limit(5000);
