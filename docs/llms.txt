@@ -1,6 +1,6 @@
 # Praxe Consultoria
 
-> Consultoria de Brasília especializada em contratos administrativos com a Administração Pública federal e distrital. O site publica análises técnicas sobre execução contratual, pagamento e equilíbrio econômico-financeiro, à luz da Lei 14.133/2021.
+> Consultoria de Brasília especializada em contratos administrativos com a Administração Pública federal, estadual e distrital. O site publica análises técnicas sobre execução contratual, pagamento e equilíbrio econômico-financeiro, à luz da Lei 14.133/2021.
 
 Contato: contato@praxeconsultoria.com.br. Os textos têm caráter informativo e geral e não substituem a análise do contrato e do caso concreto. Versão integral das análises em texto simples: https://praxeconsultoria.com.br/llms-full.txt
 

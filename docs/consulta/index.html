@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Consulta gratuita de valores a receber | Praxe Consultoria</title>
-<meta name="description" content="Consulta gratuita e confidencial: verifique se a sua empresa tem valores a receber em contratos com a Administração Pública federal.">
+<meta name="description" content="Consulta gratuita e confidencial: verifique se a sua empresa tem valores a receber em contratos com a União e com os governos estaduais.">
 <link rel="canonical" href="https://praxeconsultoria.com.br/consulta/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:site_name" content="Praxe Consultoria">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Consulta gratuita de valores a receber | Praxe Consultoria">
-<meta property="og:description" content="Consulta gratuita e confidencial: verifique se a sua empresa tem valores a receber em contratos com a Administração Pública federal.">
+<meta property="og:description" content="Consulta gratuita e confidencial: verifique se a sua empresa tem valores a receber em contratos com a União e com os governos estaduais.">
 <meta property="og:url" content="https://praxeconsultoria.com.br/consulta/">
 <meta property="og:image" content="https://praxeconsultoria.com.br/assets/og.png">
 <meta property="og:image:secure_url" content="https://praxeconsultoria.com.br/assets/og.png">
@@ -22,7 +22,7 @@
 <meta property="og:image:alt" content="Consulta gratuita de valores a receber | Praxe Consultoria">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Consulta gratuita de valores a receber | Praxe Consultoria">
-<meta name="twitter:description" content="Consulta gratuita e confidencial: verifique se a sua empresa tem valores a receber em contratos com a Administração Pública federal.">
+<meta name="twitter:description" content="Consulta gratuita e confidencial: verifique se a sua empresa tem valores a receber em contratos com a União e com os governos estaduais.">
 <meta name="twitter:image" content="https://praxeconsultoria.com.br/assets/og.png">
 <meta name="theme-color" content="#eef3f9">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -166,6 +166,14 @@ select.inp{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns=
 a.go{display:block;text-align:center;text-decoration:none;color:#fff}
 a.go.zap{display:flex;align-items:center;justify-content:center;gap:10px}
 a.go.zap svg{width:20px;height:20px;flex:none}
+.esf{border:1px solid var(--rule);border-radius:6px;overflow:hidden;margin:-4px 0 18px}
+.esf .hd{font:600 11.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);padding:12px 14px;background:var(--ice)}
+.esf .ln{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:11px 14px;border-top:1px solid var(--rule);font-size:14.5px}
+.esf .ln span{display:flex;align-items:center;gap:10px;min-width:0}
+.esf .ln i{font:600 11px/1 var(--sans);font-style:normal;letter-spacing:.04em;border-radius:3px;padding:5px 7px;flex:none;min-width:30px;text-align:center}
+.esf .ln i.f{background:var(--blue);color:#fff}
+.esf .ln i.e{background:var(--mist);color:var(--blue2)}
+.esf .ln b{font:600 15.5px/1 var(--head);white-space:nowrap}
 .zapnote{font-size:13.5px;color:var(--ink2);margin:10px 0 0;text-align:center}
 </style>
 <main>
@@ -175,7 +183,7 @@ a.go.zap svg{width:20px;height:20px;flex:none}
     <div>
       <span class="tag">Consulta gratuita</span>
       <h1>Sua empresa tem valores a <span>receber</span> da Administração?</h1>
-      <p class="sub">Informe o CNPJ. Em menos de um minuto, a Praxe estima o que pode estar pendente nos seus contratos federais.</p>
+      <p class="sub">Informe o CNPJ. Em menos de um minuto, a Praxe estima o que pode estar pendente nos seus contratos com a União e com os governos estaduais.</p>
       <ul class="pts">
         <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8.2" fill="#3e68c6"/><path d="M5.2 9.3l2.5 2.4 5-5.2" fill="none" stroke="#fff" stroke-width="1.8"/></svg>Sem custo</li>
         <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8.2" fill="#3e68c6"/><path d="M5.2 9.3l2.5 2.4 5-5.2" fill="none" stroke="#fff" stroke-width="1.8"/></svg>Sem envio de documentos</li>
@@ -188,7 +196,7 @@ a.go.zap svg{width:20px;height:20px;flex:none}
       <form class="st on" id="s1" novalidate>
         <div class="steps"><i class="on"></i><i></i><i></i></div>
         <h2>Consultar CNPJ</h2>
-        <p class="lead">Cruzamos o CNPJ com a nossa base de contratos e pagamentos da Administração Pública federal.</p>
+        <p class="lead">Cruzamos o CNPJ com a nossa base de contratos e pagamentos da União e dos estados.</p>
         <label class="f" for="cnpj">CNPJ da empresa</label>
         <input class="inp" id="cnpj" inputmode="numeric" autocomplete="off" placeholder="00.000.000/0000-00" maxlength="18">
         <p class="hint" id="h1"></p>
@@ -203,7 +211,7 @@ a.go.zap svg{width:20px;height:20px;flex:none}
         <p class="lead" id="s2name">&nbsp;</p>
         <ul class="run">
           <li><span class="dot"></span>Validando o CNPJ</li>
-          <li><span class="dot"></span>Localizando contratos com órgãos federais</li>
+          <li><span class="dot"></span>Localizando contratos federais e estaduais</li>
           <li><span class="dot"></span>Consolidando registros de 2025 e 2026</li>
           <li><span class="dot"></span>Calculando a estimativa</li>
         </ul>
@@ -264,7 +272,7 @@ a.go.zap svg{width:20px;height:20px;flex:none}
       <details><summary>Quem tem acesso ao resultado?</summary><p>Somente a pessoa que fez a consulta. O resultado é enviado ao e-mail informado e não é compartilhado com terceiros.</p></details>
       <details><summary>Como os meus dados são tratados?</summary><p>Nome, e-mail, função e telefone são usados apenas para enviar o resultado e conteúdos relacionados, com base no seu consentimento (Lei 13.709/2018). Você pode pedir acesso, correção ou exclusão a qualquer momento pelo e-mail contato@praxeconsultoria.com.br (veja a <a href="../privacidade/" style="color:var(--blue)">Política de Privacidade</a>), e cada mensagem traz um link para sair da lista.</p></details>
       <details><summary>A estimativa é definitiva?</summary><p>Não. É um valor preliminar, calculado a partir de dados públicos. O valor final depende da conferência dos documentos de cada contrato.</p></details>
-      <details><summary>E se a minha empresa não aparecer?</summary><p>A base cobre parte dos contratos federais. Quando o CNPJ não está nela, a equipe faz a análise e envia o resultado por e-mail em até dois dias úteis.</p></details>
+      <details><summary>E se a minha empresa não aparecer?</summary><p>A base cobre parte dos contratos federais e estaduais. Quando o CNPJ não está nela, a equipe faz a análise e envia o resultado por e-mail em até dois dias úteis.</p></details>
     </div>
   </div>
 </section>
@@ -385,13 +393,18 @@ a.go.zap svg{width:20px;height:20px;flex:none}
     const fake = ['Superintendência Regional', 'Coordenação de Logística', 'Gerência Executiva'];
     const nF = Math.min(2, oc);
     const tabela = L.length ? `<div class="ctr"><div class="hd">Contratos com valor identificado</div>
-      ${L.map(c => `<div class="ln"><b>${esc(c.unidade)}</b><em>nº ${esc(c.numero)}</em><span>${esc(c.orgao && c.orgao !== c.unidade ? c.orgao : 'Contrato federal')}</span></div>`).join('')}
+      ${L.map(c => `<div class="ln"><b>${esc(c.unidade)}</b>${c.numero ? `<em>nº ${esc(c.numero)}</em>` : ''}<span>${esc(c.orgao && c.orgao !== c.unidade ? c.orgao : 'Contrato federal')}</span></div>`).join('')}
       ${nF ? `<div class="fw">${fake.slice(0, nF).map((f, i) => `<div class="ln fog" aria-hidden="true"><b>${f}</b><em>nº 000${i + 3}/2024</em><span>Ministério</span></div>`).join('')}
       <div class="lk"><span>${lock}+ ${oc} ${oc > 1 ? 'contratos' : 'contrato'} no relatório completo</span></div></div>` : ''}</div>` : '';
+    // de onde vem o valor: federal e cada estado
+    const P = Array.isArray(x.partes) ? x.partes : [];
+    const fed = P.some(p => p.esfera === 'federal'), ufs = P.filter(p => p.esfera !== 'federal');
+    const onde = () => !ufs.length ? 'nos contratos federais' : !fed && ufs.length === 1 ? 'nos contratos com o ' + esc(ufs[0].nome) : !fed ? 'nos contratos estaduais' : 'nos contratos federais e estaduais';
+    const partes = P.length > 1 ? `<div class="esf"><div class="hd">De onde vem o valor</div>${P.map(p => `<div class="ln"><span><i class="${p.esfera === 'federal' ? 'f' : 'e'}">${p.esfera === 'federal' ? 'Federal' : esc(p.esfera)}</i>${esc(p.nome)}</span><b>R$ ${mil(p.valor)}</b></div>`).join('')}</div>` : '';
     let html;
     if (x.valor) {
       html = `<div class="big"><small>R$</small><span id="count">0</span> mil</div>
-        <p class="cap">em valores a receber identificados nos contratos federais da empresa.</p>${kpi}${tabela}
+        <p class="cap">em valores a receber identificados ${onde(P)} da empresa.</p>${partes}${kpi}${tabela}
         <a class="go zap" href="${zapLink(quem + ' Fiz a consulta gratuita no site da Praxe e quero resgatar os créditos.')}" target="_blank" rel="noopener" data-umami-event="consulta_whatsapp">${zapIco}Quero resgatar meus créditos</a>
         <p class="zapnote">Fale direto com a equipe da Praxe pelo WhatsApp. A mensagem já vai pronta.</p>${sent}
         <p class="small">Estimativa preliminar, feita com dados públicos. O valor final depende da conferência dos documentos de cada contrato.</p>`;

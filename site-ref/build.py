@@ -218,7 +218,7 @@ def build_article(a, arts):
 <div class="band"><div class="alay">
   <aside class="toc"><b>Neste artigo</b><ol>{sumario}</ol>{f'<b>Base normativa</b><ul class="normas">{normas}</ul>' if normas else ''}</aside>
   <div class="body">{body}{faq}
-    <aside class="talk"><div><b>Seu contrato tem uma situação parecida?</b><span>Consulte gratuitamente, pelo CNPJ, se a sua empresa tem valores a receber em contratos federais.</span></div><a class="btn" href="../consulta/">Fazer a consulta gratuita</a></aside>
+    <aside class="talk"><div><b>Seu contrato tem uma situação parecida?</b><span>Consulte gratuitamente, pelo CNPJ, se a sua empresa tem valores a receber em contratos federais e estaduais.</span></div><a class="btn" href="../consulta/">Fazer a consulta gratuita</a></aside>
     <p class="note">Texto de caráter informativo e geral, elaborado com base na legislação vigente na data de publicação. Não constitui parecer nem substitui a análise do contrato e do caso concreto.</p>
   </div>
 </div></div>
@@ -273,7 +273,7 @@ def build_home(arts):
       <h1>Rigor técnico em contratos com o <span>setor público</span>.</h1>
       <p class="sub">Consultoria especializada em contratos administrativos.</p>
       <form class="cq" action="consulta/" method="get">
-        <label for="hcnpj">Consulta gratuita: sua empresa tem valores a receber em contratos federais?</label>
+        <label for="hcnpj">Consulta gratuita: sua empresa tem valores a receber em contratos federais ou estaduais?</label>
         <div class="row"><input id="hcnpj" name="cnpj" inputmode="numeric" autocomplete="off" placeholder="CNPJ da empresa" maxlength="18" required><button class="btn" type="submit">Consultar</button></div>
       </form>
       <a class="alt" href="#contato">ou fale com a Praxe →</a>
@@ -309,7 +309,7 @@ def build_home(arts):
   <div class="in about">
     <div><span class="tag">Sobre</span><h2 class="h2">A Praxe</h2></div>
     <div>
-      <p class="stmt">Uma consultoria de Brasília dedicada às empresas que contratam com a Administração Pública federal e distrital.</p>
+      <p class="stmt">Uma consultoria de Brasília dedicada às empresas que contratam com a Administração Pública federal, estadual e distrital.</p>
       <ul class="facts">
         <li><b>Especialização</b>Um único tema: o contrato administrativo, da assinatura ao encerramento.</li>
         <li><b>Fundamentação</b>Lei 14.133/2021, normas da SEGES e jurisprudência do TCU.</li>
@@ -369,7 +369,7 @@ def texto(body):
 def build_consulta():
     """Consulta gratuita por CNPJ (/consulta/) e política de privacidade (/privacidade/)."""
     tpl = (REF / "consulta.html").read_text().replace("{root}", "../")
-    desc = "Consulta gratuita e confidencial: verifique se a sua empresa tem valores a receber em contratos com a Administração Pública federal."
+    desc = "Consulta gratuita e confidencial: verifique se a sua empresa tem valores a receber em contratos com a União e com os governos estaduais."
     (SITE / "consulta").mkdir(exist_ok=True)
     (SITE / "consulta" / "index.html").write_text(head("Consulta gratuita de valores a receber | Praxe Consultoria", desc, "consulta/", "../") + header("../", "consulta") + tpl + "\n" + footer("../") + "</body>\n</html>\n")
     pv = (REF / "privacidade.html").read_text()
@@ -397,7 +397,7 @@ def build_misc(arts):
     grupos = {}
     for a in arts:
         grupos.setdefault(a["tag"], []).append(a)
-    llms = ("# Praxe Consultoria\n\n> Consultoria de Brasília especializada em contratos administrativos com a Administração Pública federal e distrital. "
+    llms = ("# Praxe Consultoria\n\n> Consultoria de Brasília especializada em contratos administrativos com a Administração Pública federal, estadual e distrital. "
             "O site publica análises técnicas sobre execução contratual, pagamento e equilíbrio econômico-financeiro, à luz da Lei 14.133/2021.\n\n"
             f"Contato: {EMAIL}. Os textos têm caráter informativo e geral e não substituem a análise do contrato e do caso concreto. "
             f"Versão integral das análises em texto simples: {URL}/llms-full.txt\n\n")

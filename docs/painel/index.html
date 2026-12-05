@@ -221,6 +221,24 @@ select.cp{cursor:pointer}
 .vazio-livro b{display:block;font:600 24px/1.2 var(--head);color:var(--ink);margin-bottom:8px;letter-spacing:-.02em}
 .rod{font-size:13px;color:var(--ink2);padding-top:16px}
 .aviso{background:#fbf1dc;border-radius:8px;padding:13px 18px;margin-top:16px;font-size:14.5px;color:#6d4a0c}
+.esferas{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:16px}
+.esferas .tit{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:600 13px/1.2 var(--sans);color:var(--blue);margin:6px 0 2px}
+.esferas .tit small{font-weight:400;color:var(--ink2)}
+.esferas button{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:11px 13px 10px;text-align:left;cursor:pointer;transition:border-color .2s,box-shadow .2s;min-width:0}
+.esferas button:hover{border-color:var(--blue)}
+.esferas button.on{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);background:#f4f7fd}
+.esferas button.fed{background:var(--blue);border-color:var(--blue);color:#fff}
+.esferas button.fed span,.esferas button.fed small{color:#d6e2f8}
+.esferas button.fed.on{box-shadow:0 0 0 3px rgba(62,104,198,.3)}
+.esferas button span{display:block;font:600 12px/1.2 var(--sans);color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.esferas button b{display:block;font:600 19px/1.15 var(--head);letter-spacing:-.02em;margin-top:5px}
+.esferas button small{display:block;font-size:12px;color:var(--ink2);margin-top:2px}
+.pts{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 6px;margin-top:6px}
+.pts i{font:600 11.5px/1 var(--sans);font-style:normal;border-radius:3px;padding:4px 6px;white-space:nowrap;font-variant-numeric:tabular-nums;background:var(--mist);color:var(--blue2)}
+.pts i.f{background:var(--blue);color:#fff}
+.pts i em{font-style:normal;font-weight:500;margin-left:5px;opacity:.85}
+.val .viu{display:block;font:400 12px/1.3 var(--sans);color:var(--ink2);margin-top:4px;letter-spacing:0}
+@media(max-width:1020px){.pts{justify-content:flex-start}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:5px;padding:12px 18px;font-size:14.5px;z-index:30;max-width:90vw}
 
 @media(max-width:1020px){
@@ -279,11 +297,13 @@ select.cp{cursor:pointer}
   <div id="vconsulta">
   <section class="nums" id="nums"></section>
   <section class="maq" id="maq"></section>
+  <section class="esferas" id="esferas"></section>
   <div id="alerta"></div>
 
   <div class="barra">
     <div class="abas" id="abas"></div>
     <input class="busca" id="busca" type="search" placeholder="Buscar empresa, pessoa, e-mail ou CNPJ">
+    <select class="cp" id="esfera" aria-label="Federal ou estado"></select>
   </div>
 
   <section class="livro">
@@ -295,10 +315,12 @@ select.cp{cursor:pointer}
 
   <div id="vprosp" hidden>
     <section class="nums" id="pnums"></section>
+    <section class="esferas" id="pesferas"></section>
     <div class="barra">
       <div class="abas" id="pabas"></div>
       <input class="busca" id="pbusca" type="search" placeholder="Buscar empresa, cidade, e-mail ou CNPJ">
       <select class="cp" id="ppiso" aria-label="Estimativa mínima"><option value="-1">Qualquer estimativa</option><option value="2000">A partir de R$ 2 mil</option><option value="20000">A partir de R$ 20 mil</option><option value="50000">A partir de R$ 50 mil</option><option value="100000">A partir de R$ 100 mil</option></select>
+      <select class="cp" id="pesfera" aria-label="Federal ou estado"></select>
       <select class="cp" id="psetor" aria-label="Setor"></select>
       <button class="lnk" id="bnova">Adicionar empresa</button>
       <button class="lnk" id="bcola">Colar lista</button>
@@ -322,13 +344,28 @@ select.cp{cursor:pointer}
   const SIT = { novo: 'Novo', analise_pendente: 'Na fila do robô', analise_manual: 'Análise à mão', agendado: 'Conversa agendada', cliente: 'Virou cliente', descartado: 'Descartado' };
   const ETAPAS = 5;
   let codigo = localStorage.getItem('praxe_painel_cod') || '';
-  let D = null, aba = 'todos', termo = '', verTestes = false, abertos = new Set(), timer = null, ultimaOk = 0;
+  let D = null, aba = 'todos', termo = '', esf = '', verTestes = false, abertos = new Set(), timer = null, ultimaOk = 0;
   let vistoAte = localStorage.getItem('praxe_painel_visto') || '';   // leads depois disso aparecem como "novo"
   let conhecidos = null;                                              // ids já vistos nesta sessão (para o aviso do navegador)
 
   const cnpj = d => d.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, '$1.$2.$3/$4-$5');
   const reais = v => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
   const curto = v => v >= 1e6 ? 'R$ ' + (v / 1e6).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' mi' : v >= 1000 ? 'R$ ' + Math.round(v / 1000).toLocaleString('pt-BR') + ' mil' : reais(v);
+  // federal x estados: cada lead e cada empresa do universo traz "partes" [{esfera:'federal'|UF, valor}]
+  const UF = { AC: 'Acre', AL: 'Alagoas', AM: 'Amazonas', AP: 'Amapá', BA: 'Bahia', CE: 'Ceará', DF: 'Distrito Federal', ES: 'Espírito Santo', GO: 'Goiás', MA: 'Maranhão', MG: 'Minas Gerais', MS: 'Mato Grosso do Sul', MT: 'Mato Grosso', PA: 'Pará', PB: 'Paraíba', PE: 'Pernambuco', PI: 'Piauí', PR: 'Paraná', RJ: 'Rio de Janeiro', RN: 'Rio Grande do Norte', RO: 'Rondônia', RR: 'Roraima', RS: 'Rio Grande do Sul', SC: 'Santa Catarina', SE: 'Sergipe', SP: 'São Paulo', TO: 'Tocantins' };
+  const nomeEsf = e => e === 'federal' ? 'Federal' : e === 'estadual' ? 'Estaduais' : UF[e] || e;
+  const ptsHtml = ps => ps && ps.length ? `<div class="pts">${ps.map(x => `<i class="${x.esfera === 'federal' ? 'f' : ''}" title="${esc(nomeEsf(x.esfera))}">${x.esfera === 'federal' ? 'Federal' : x.esfera}<em>${curto(x.valor).replace('R$ ', '')}</em></i>`).join('')}</div>` : '';
+  const naEsf = (ps, f) => !f || (ps || []).some(x => f === 'estadual' ? x.esfera !== 'federal' : x.esfera === f);
+  const opEsf = (sel, atual, extras) => '<option value="">Federal e estados</option><option value="federal"' + (atual === 'federal' ? ' selected' : '') + '>Só federal</option><option value="estadual"' + (atual === 'estadual' ? ' selected' : '') + '>Só estaduais</option>'
+    + extras.map(u => `<option value="${u}"${u === atual ? ' selected' : ''}>${esc(UF[u] || u)}</option>`).join('');
+  // cartões da base por esfera (federal primeiro, depois estados pelo valor); clique filtra a lista
+  function cartoesEsf(alvo, atual) {
+    const E = (D && D.base.esferas) || [];
+    if (!E.length) { $(alvo).innerHTML = ''; return; }
+    const est = E.filter(e => e.esfera !== 'federal'), soma = est.reduce((t, e) => t + +e.soma, 0), n2 = est.reduce((t, e) => t + e.com_valor, 0);
+    $(alvo).innerHTML = `<div class="tit"><span>Base da consulta por esfera</span><small>${est.length} ${est.length === 1 ? 'estado' : 'estados'} · ${curto(soma)} e ${n2.toLocaleString('pt-BR')} empresas com R$ 2 mil ou mais nos estados · clique para filtrar</small></div>`
+      + E.map(e => `<button data-esf="${e.esfera}" class="${e.esfera === 'federal' ? 'fed' : ''}${atual === e.esfera ? ' on' : ''}" title="${esc(nomeEsf(e.esfera))}"><span>${e.esfera === 'federal' ? 'Federal (União)' : esc(e.esfera + ' · ' + (UF[e.esfera] || ''))}</span><b>${curto(+e.soma)}</b><small>${e.com_valor.toLocaleString('pt-BR')} com R$ 2 mil ou mais</small></button>`).join('');
+  }
   const dia = iso => new Date(iso).toLocaleDateString('pt-BR', { timeZone: TZ, day: '2-digit', month: '2-digit' });
   const hora = iso => new Date(iso).toLocaleTimeString('pt-BR', { timeZone: TZ, hour: '2-digit', minute: '2-digit' });
   const diaHora = iso => dia(iso) + ' às ' + hora(iso);
@@ -428,7 +465,7 @@ select.cp{cursor:pointer}
     $('#maq').innerHTML =
       robo(D.robos && D.robos.sob_demanda, 'Robô da fila', 'dias úteis às 10h, calcula quem ficou fora da base') +
       robo(D.robos && D.robos.garimpeiro, 'Garimpeiro', 'aumenta a base de empresas') +
-      `<div><h3>Base da consulta</h3><p><span class="dot ok"></span>${D.base.empresas.toLocaleString('pt-BR')} empresas<small>${D.base.atualizada ? 'última carga em ' + D.base.atualizada.split('-').reverse().slice(0, 2).join('/') : ''}</small></p></div>` +
+      `<div><h3>Base da consulta</h3><p><span class="dot ok"></span>${D.base.empresas.toLocaleString('pt-BR')} no federal${(D.base.esferas || []).length > 1 ? ' + ' + (D.base.esferas.length - 1) + ' estados' : ''}<small>${D.base.atualizada ? 'última carga em ' + D.base.atualizada.split('-').reverse().slice(0, 2).join('/') : ''}</small></p></div>` +
       `<div><h3>E-mails ao lead</h3><p><span class="dot ${D.email_ligado ? 'ok' : 'warn'}"></span>${D.email_ligado ? 'Ligados' : 'Desligados (falta o Resend)'}<small>${D.email_ligado ? 'sequência de 5 mensagens' : (naFilaEmail === 1 ? '1 lead esperando' : naFilaEmail + ' leads esperando') + ' o primeiro e-mail'}</small></p></div>`;
 
     // atraso prometido: 2 dias úteis
@@ -440,15 +477,21 @@ select.cp{cursor:pointer}
 
     // registros
     const t = termo.toLowerCase(), td = termo.replace(/\D/g, '');
-    const lista = todos.filter(grupos[aba][1]).filter(l => !t || [l.empresa, l.nome, l.email, l.cargo].some(x => (x || '').toLowerCase().includes(t)) || (td.length > 2 && l.cnpj.includes(td)));
+    const ufsL = [...new Set(todos.flatMap(l => (l.partes || []).map(x => x.esfera)).filter(x => x !== 'federal'))].sort();
+    $('#esfera').innerHTML = opEsf('#esfera', esf, [...new Set([...ufsL, ...(esf && UF[esf] ? [esf] : [])])]);
+    cartoesEsf('#esferas', esf);
+    const lista = todos.filter(grupos[aba][1]).filter(l => naEsf(l.partes, esf)).filter(l => !t || [l.empresa, l.nome, l.email, l.cargo].some(x => (x || '').toLowerCase().includes(t)) || (td.length > 2 && l.cnpj.includes(td)));
     $('#regs').innerHTML = lista.length ? lista.map(linha).join('') : `<div class="vazio-livro"><b>${reaisL.length || termo || aba !== 'todos' ? 'Nada por aqui.' : 'Nenhum lead ainda.'}</b>${!reaisL.length && nTeste && !verTestes ? `Por enquanto só ${nTeste === 1 ? 'existe 1 registro' : 'existem ' + nTeste + ' registros'} de teste. Quando alguém consultar um CNPJ no site, aparece nesta página.` : termo ? 'Nenhum registro bate com a busca.' : 'Quando alguém consultar um CNPJ no site, aparece nesta página.'}</div>`;
     $('#rod').textContent = `${lista.length} de ${todos.length} registros${nTeste && !verTestes ? ' · ' + nTeste + (nTeste === 1 ? ' teste escondido' : ' testes escondidos') : ''} · horários de Brasília`;
   }
 
   function linha(l) {
     const temValor = l.encontrado && (l.valor || 0) >= 2000;
-    const val = temValor ? `<div class="val">${reais(l.valor)}<small>5 anos: ${curto(l.potencial || l.valor)}</small></div>`
-      : l.encontrado ? `<div class="val vazio">menos de R$ 2 mil</div>` : `<div class="val vazio">${l.status === 'analise_pendente' ? 'a calcular' : 'sem valor'}</div>`;
+    // valor de hoje somando federal e estados; se o lead viu outro valor no site, mostra também
+    const hoje = (l.partes || []).reduce((t, x) => t + x.valor, 0), viu = temValor ? l.valor : 0;
+    const val = hoje >= 2000 ? `<div class="val">${reais(hoje)}${ptsHtml(l.partes)}${viu && Math.abs(viu - hoje) >= 1000 ? `<span class="viu">viu no site: ${curto(viu)}</span>` : ''}</div>`
+      : temValor ? `<div class="val">${reais(l.valor)}${ptsHtml(l.partes)}</div>`
+      : l.encontrado ? `<div class="val vazio">menos de R$ 2 mil${ptsHtml(l.partes)}</div>` : `<div class="val vazio">${l.status === 'analise_pendente' ? 'a calcular' : 'sem valor'}</div>`;
     const base = l.encontrado
       ? (l.analise_obs === 'calculado pelo robô' ? `Entrou pela fila<small>robô calculou ${l.analisado_em ? quandoRel(l.analisado_em) : ''}</small>` : `Estava na base<small>viu o valor na hora</small>`)
       : l.status === 'analise_manual' ? `Fora da base<small>${esc(l.analise_obs || 'robô não achou valor')}</small>`
@@ -569,7 +612,7 @@ select.cp{cursor:pointer}
     $('#vconsulta').hidden = visao !== 'consulta'; $('#vprosp').hidden = visao === 'consulta';
     $('#bcsv').hidden = visao !== 'consulta';
     paba = 'todas'; pmax = 100; pform = null;
-    for (const id of ['ppiso', 'psetor', 'bnova', 'bcola']) $('#' + id).hidden = visao === 'leads';
+    for (const id of ['ppiso', 'pesfera', 'pesferas', 'psetor', 'bnova', 'bcola']) $('#' + id).hidden = visao === 'leads';
     if (visao !== 'consulta') { if (P) desenhaP(); carregaP().catch(e => toast(e.message)); }
   });
 
@@ -588,7 +631,7 @@ select.cp{cursor:pointer}
     const r = await chama({ acao: 'prospecto', dados: { empresa: p.empresa, cnpj: p.cnpj, setor: p.setor, email: p.email, telefone: p.telefone } });
     abertos.delete(p.k); p.id = p.k = r.id; abertos.add(p.k); return p.id;
   }
-  let ppiso = -1, psetor = '', pmax = 100;
+  let ppiso = -1, psetor = '', pesf = '', pmax = 100;
 
   function desenhaP() {
     const T = P.prospectos, LD = T.filter(eLead);
@@ -606,7 +649,13 @@ select.cp{cursor:pointer}
       <div><b>${resp.length}</b><span>Responderam</span><small>${reun.length} ${reun.length === 1 ? 'reunião' : 'reuniões'} · ${cli} ${cli === 1 ? 'cliente' : 'clientes'}${site ? ' · ' + site + ' fez a consulta no site' : ''}</small></div>`;
     const setores = [...new Set(L.map(p => p.setor).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt'));
     $('#psetor').innerHTML = '<option value="">Todos os setores</option>' + setores.map(x => `<option${x === psetor ? ' selected' : ''}>${esc(x)}</option>`).join('');
-    const F = L.filter(p => (ppiso < 0 || (p.valor || 0) >= ppiso) && (!psetor || p.setor === psetor));
+    const ufsP = [...new Set(L.flatMap(p => (p.partes || []).map(x => x.esfera)).filter(x => x !== 'federal'))].sort();
+    $('#pesfera').innerHTML = opEsf('#pesfera', pesf, ufsP);
+    cartoesEsf('#pesferas', pesf);
+    // com filtro de esfera, a estimativa mostrada e a de corte passam a ser só a daquela esfera
+    const vEsf = p => !pesf ? p.valor || 0 : (p.partes || []).filter(x => pesf === 'estadual' ? x.esfera !== 'federal' : x.esfera === pesf).reduce((t, x) => t + x.valor, 0);
+    const F = L.filter(p => naEsf(p.partes, pesf) && (ppiso < 0 || vEsf(p) >= ppiso) && (!psetor || p.setor === psetor));
+    if (pesf) F.sort((a, b) => vEsf(b) - vEsf(a));
     $('#pabas').innerHTML = Object.entries(pgrupos).map(([k, [n, f]]) => `<button data-aba="${k}" class="${k === paba ? 'on' : ''}">${n}<em>${F.filter(f).length}</em></button>`).join('');
     const t = ptermo.toLowerCase(), td = ptermo.replace(/\D/g, '');
     const lista = F.filter(pgrupos[paba][1]).filter(p => !t || [p.empresa, p.fantasia, p.contato, p.email, p.orgao, p.setor, p.local].some(x => (x || '').toLowerCase().includes(t)) || (td.length > 2 && (p.cnpj || '').includes(td)));
@@ -640,7 +689,7 @@ select.cp{cursor:pointer}
     const h = hojeK(), cls = p.proximo_em ? (p.proximo_em < h ? ' venc' : p.proximo_em === h ? ' hoje' : '') : '';
     const prox = p.proximo_em || p.proximo_passo ? `<b>${p.proximo_em ? (p.proximo_em === h ? 'hoje' : p.proximo_em < h ? 'atrasado, ' + diaCurto(p.proximo_em) : diaCurto(p.proximo_em)) : 'sem data'}</b><small>${esc(p.proximo_passo || '')}${p.responsavel ? (p.proximo_passo ? ' · ' : '') + esc(p.responsavel) : ''}</small>` : `<small style="margin:0">nada marcado</small>`;
     const tel = (p.telefone || '').replace(/\D/g, ''), ab = abertos.has(p.k);
-    const val = (p.valor || 0) >= 2000 ? `<div class="pval">${reais(p.valor)}<small>5 anos: ${curto(p.potencial || p.valor)}</small></div>` : p.valor != null ? `<div class="pval z">menos de R$ 2 mil</div>` : `<div class="pval z">não calculada</div>`;
+    const val = (p.valor || 0) >= 2000 ? `<div class="pval">${reais(p.valor)}${(p.partes || []).length > 1 || (p.partes || []).some(x => x.esfera !== 'federal') ? ptsHtml(p.partes) : `<small>federal · 5 anos: ${curto(p.potencial || p.valor)}</small>`}</div>` : p.valor != null ? `<div class="pval z">menos de R$ 2 mil</div>` : `<div class="pval z">não calculada</div>`;
     return `<article class="reg preg${ab ? ' ab' : ''}" data-id="${p.k}">
       <div class="lin">
         <div class="emp"><b>${esc(p.empresa)}</b><span>${p.cnpj ? cnpj(p.cnpj) : 'sem CNPJ'}${p.local ? ' · ' + esc(p.local) : ''}${p.setor ? ' · ' + esc(p.setor) : ''}</span><span style="display:block">${p.orgao ? esc(p.orgao) : p.orgaos ? p.orgaos + (p.orgaos === 1 ? ' órgão' : ' órgãos') + ' · ' + p.contratos + (p.contratos === 1 ? ' contrato' : ' contratos') : ''}</span>${p.consultou_em ? `<br><span class="selo">fez a consulta no site em ${dia(p.consultou_em)}</span>` : ''}</div>
@@ -726,6 +775,13 @@ select.cp{cursor:pointer}
   $('#pbusca').addEventListener('input', ev => { ptermo = ev.target.value.trim(); pmax = 100; desenhaP(); });
   $('#ppiso').addEventListener('change', ev => { ppiso = +ev.target.value; pmax = 100; desenhaP(); });
   $('#psetor').addEventListener('change', ev => { psetor = ev.target.value; pmax = 100; desenhaP(); });
+  $('#pesfera').addEventListener('change', ev => { pesf = ev.target.value; pmax = 100; desenhaP(); });
+  $('#esfera').addEventListener('change', ev => { esf = ev.target.value; desenha(); });
+  document.addEventListener('click', ev => {
+    const b = ev.target.closest('[data-esf]'); if (!b) return;
+    if (b.closest('#pesferas')) { pesf = pesf === b.dataset.esf ? '' : b.dataset.esf; pmax = 100; desenhaP(); }
+    else { esf = esf === b.dataset.esf ? '' : b.dataset.esf; desenha(); }
+  });
 
   // adicionar empresa / colar lista
   $('#bnova').onclick = () => { pform = pform === 'nova' ? null : 'nova'; desenhaForm(true); };
