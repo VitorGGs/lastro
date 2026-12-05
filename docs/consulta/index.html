@@ -176,6 +176,10 @@ a.go.zap svg{width:20px;height:20px;flex:none}
 .esf .ln i.f{background:var(--blue);color:#fff}
 .esf .ln i.e{background:var(--mist);color:var(--blue2)}
 .esf .ln b{font:600 15.5px/1 var(--head);white-space:nowrap}
+.espera{display:flex;gap:14px;align-items:flex-start;background:#eef7f2;border:1px solid #cfe6d9;border-radius:6px;padding:15px 16px;margin:0 0 18px;font-size:14.5px;line-height:1.45;color:var(--ink)}
+.espera svg{width:22px;height:22px;flex:none;color:#2f7a5b;margin-top:1px}
+.espera b{display:block;font-weight:600;margin-bottom:2px}
+.espera span b{display:inline;margin:0;overflow-wrap:anywhere}
 .zapnote{font-size:13.5px;color:var(--ink2);margin:10px 0 0;text-align:center}
 </style>
 <main>
@@ -275,7 +279,7 @@ a.go.zap svg{width:20px;height:20px;flex:none}
       <details><summary>Quem tem acesso ao resultado?</summary><p>Somente a pessoa que fez a consulta. O resultado é enviado ao e-mail informado e não é compartilhado com terceiros.</p></details>
       <details><summary>Como os meus dados são tratados?</summary><p>Nome, e-mail, função e telefone são usados apenas para enviar o resultado e conteúdos relacionados, com base no seu consentimento (Lei 13.709/2018). Você pode pedir acesso, correção ou exclusão a qualquer momento pelo e-mail contato@praxeconsultoria.com.br (veja a <a href="../privacidade/" style="color:var(--blue)">Política de Privacidade</a>), e cada mensagem traz um link para sair da lista.</p></details>
       <details><summary>A estimativa é definitiva?</summary><p>Não. É um valor preliminar, calculado a partir de dados públicos. O valor final depende da conferência dos documentos de cada contrato.</p></details>
-      <details><summary>E se a minha empresa não aparecer?</summary><p>A base cobre parte dos contratos federais e estaduais. Quando o CNPJ não está nela, a equipe faz a análise e envia o resultado por e-mail em até dois dias úteis.</p></details>
+      <details><summary>E se a minha empresa não aparecer?</summary><p>A base cobre parte dos contratos federais e estaduais e cresce toda semana. Quando ainda não há valor para o CNPJ, a consulta fica guardada e avisamos por e-mail assim que aparecer.</p></details>
     </div>
   </div>
 </section>
@@ -408,6 +412,8 @@ a.go.zap svg{width:20px;height:20px;flex:none}
     const fed = P.some(p => p.esfera === 'federal'), ufs = P.filter(p => p.esfera !== 'federal');
     const onde = () => !ufs.length ? 'nos contratos federais' : !fed && ufs.length === 1 ? 'nos contratos com o ' + esc(ufs[0].nome) : !fed ? 'nos contratos estaduais' : 'nos contratos federais e estaduais';
     const partes = P.length > 1 ? `<div class="esf"><div class="hd">De onde vem o valor</div>${P.map(p => `<div class="ln"><span><i class="${p.esfera === 'federal' ? 'f' : 'e'}">${p.esfera === 'federal' ? 'Federal' : esc(p.esfera)}</i>${esc(p.nome)}</span><b>R$ ${mil(p.valor)}</b></div>`).join('')}</div>` : '';
+    // lista de espera: quem não tem valor agora é avisado por e-mail quando a base crescer
+    const aviso = `<div class="espera"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5a5 5 0 0 0-5 5v3.2L3.6 13.5h12.8L15 10.7V7.5a5 5 0 0 0-5-5Z M8 15.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><div><b>Sua consulta ficou guardada.</b><span>A nossa base cresce toda semana, com novos órgãos e estados. Se aparecer valor para esta empresa, avisamos em <b>${esc(email)}</b>.</span></div></div>`;
     let html;
     if (x.valor) {
       html = `<div class="big"><small>R$</small><span id="count">0</span> mil</div>
@@ -416,12 +422,12 @@ a.go.zap svg{width:20px;height:20px;flex:none}
         <p class="zapnote">Fale direto com a equipe da Praxe pelo WhatsApp. A mensagem já vai pronta.</p>${sent}
         <p class="small">Estimativa preliminar, feita com dados públicos. O valor final depende da conferência dos documentos de cada contrato.</p>`;
     } else if (x.encontrado) {
-      html = `<div class="big" style="font-size:34px">Valor baixo no período recente</div>
-        <p class="cap">Nos registros analisados, a estimativa ficou abaixo de R$ 2 mil. Uma análise mais ampla dos contratos pode mudar esse quadro.</p>${kpi}
+      html = `<div class="big" style="font-size:34px">Valor baixo por enquanto</div>
+        <p class="cap">Nos registros analisados, a estimativa ficou abaixo de R$ 2 mil. Uma análise mais ampla dos contratos pode mudar esse quadro.</p>${kpi}${aviso}
         <a class="go zap" href="${zapLink(quem + ' Fiz a consulta gratuita no site da Praxe e quero a análise completa dos contratos.')}" target="_blank" rel="noopener" data-umami-event="consulta_whatsapp">${zapIco}Pedir a análise completa</a>${sent}`;
     } else {
-      html = `<div class="big" style="font-size:34px">Análise encaminhada</div>
-        <p class="cap">A equipe da Praxe vai conferir os contratos desta empresa. O resultado chega em <b>${esc(email)}</b> em até dois dias úteis.</p>
+      html = `<div class="big" style="font-size:34px">Ainda não encontramos valores</div>
+        <p class="cap">Por enquanto, a nossa base não tem valores a receber para esta empresa nos contratos federais e estaduais já analisados.</p>${aviso}
         <div class="pot"><span>Enquanto isso, conheça as análises técnicas da Praxe sobre execução de contratos.</span></div>
         <a class="go" href="../blog/index.html">Ler as análises</a>`;
     }

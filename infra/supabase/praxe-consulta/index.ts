@@ -6,6 +6,8 @@
 // POST {acao:"carga_uf_fim", token, uf, lote}   fecha a carga do estado: apaga o que não veio neste lote e libera leads da fila
 // GET  ?sair=<token>             descadastra
 // CNPJs de teste (raiz 99.999.001, ver TESTE): resposta fictícia, sem gravar lead, sem e-mail e sem aviso
+// Lista de espera (praxe_leads.espera): quem consultou sem crédito fica guardado; a cada carga (federal ou estado) a função
+// confere de novo e, se o valor passar de R$ 2 mil, o lead volta a "novo" e recebe o e-mail "encontramos valores".
 // A estimativa é a soma do federal (praxe_base) com cada estado (praxe_base_uf); o lead guarda as partes (valor_federal, valores_uf).
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 
@@ -119,7 +121,7 @@ async function razaoSocial(d: string): Promise<string | null> {
 }
 
 // ---------- e-mails ----------
-type Lead = { id: string; nome: string; email: string; empresa: string | null; cnpj: string; encontrado: boolean; valor: number | null; potencial: number | null; etapa_email: number; token_sair: string; criado_em: string; valor_federal: number | null; valores_uf: Record<string, number> | null };
+type Lead = { id: string; nome: string; email: string; empresa: string | null; cnpj: string; encontrado: boolean; valor: number | null; potencial: number | null; etapa_email: number; token_sair: string; criado_em: string; achado_depois_em: string | null; valor_federal: number | null; valores_uf: Record<string, number> | null };
 const DIAS = [0, 0, 2, 5, 9, 14]; // dia de cada etapa (1..5) contado da consulta
 
 // "nos contratos federais", "nos contratos com o Governo de Minas Gerais", "nos contratos federais e estaduais"
@@ -139,17 +141,21 @@ function email(l: Lead, etapa: number) {
   let assunto = "", corpo = "";
   const temValor = l.encontrado && (l.valor ?? 0) >= MIN;
   if (etapa === 1 && temValor) {
-    assunto = `Estimativa preliminar da ${l.empresa ?? "empresa"}`;
-    corpo = `<p>Olá, ${nome}.</p><p>Segue o resultado da consulta feita no site da Praxe para a <b>${emp}</b>:</p>
+    const depois = !!l.achado_depois_em; // estava na lista de espera e agora apareceu valor
+    assunto = depois ? `Encontramos valores para a ${l.empresa ?? "empresa"}` : `Estimativa preliminar da ${l.empresa ?? "empresa"}`;
+    corpo = depois
+      ? `<p>Olá, ${nome}.</p><p>Quando você consultou a <b>${emp}</b> no site da Praxe, ainda não tínhamos valores identificados. A nossa base cresceu e agora encontramos:</p>`
+      : `<p>Olá, ${nome}.</p><p>Segue o resultado da consulta feita no site da Praxe para a <b>${emp}</b>:</p>`;
+    corpo += `
 <p style="font-size:30px;font-weight:600;color:#3e68c6;margin:8px 0 4px">R$ ${mil(l.valor!)}</p>
 <p style="color:#5a6a80;font-size:14px;margin-top:0">em valores a receber identificados ${ondeTexto(l)} da empresa.</p>
 <p>É uma estimativa feita com dados públicos. O valor final depende da conferência de cada contrato, e isso não tem custo para a empresa.</p>${btn("Agendar 15 minutos")}<p>Se preferir, basta responder este e-mail.</p>`;
   } else if (etapa === 1 && l.encontrado) {
     assunto = `Resultado da consulta da ${l.empresa ?? "empresa"}`;
-    corpo = `<p>Olá, ${nome}.</p><p>Nos registros analisados, a estimativa para a <b>${emp}</b> ficou abaixo de R$ 2 mil.</p><p>Uma análise mais ampla dos contratos pode mudar esse quadro. Se quiser, respondemos com ela sem custo: basta responder este e-mail.</p>`;
+    corpo = `<p>Olá, ${nome}.</p><p>Nos registros analisados, a estimativa para a <b>${emp}</b> ficou abaixo de R$ 2 mil.</p><p>A consulta ficou guardada: a nossa base cresce toda semana e, se o valor subir, avisamos neste e-mail. Se quiser uma análise mais ampla dos contratos agora, sem custo, basta responder.</p>`;
   } else if (etapa === 1) {
     assunto = `Recebemos a consulta da ${l.empresa ?? "empresa"}`;
-    corpo = `<p>Olá, ${nome}.</p><p>Recebemos a consulta da <b>${emp}</b> (CNPJ ${fmtCnpj(l.cnpj)}). Os contratos desta empresa pedem uma conferência da nossa equipe, e o resultado chega neste e-mail em até dois dias úteis.</p><p>Se quiser adiantar, responda com o melhor horário para uma conversa de 15 minutos.</p>`;
+    corpo = `<p>Olá, ${nome}.</p><p>Recebemos a consulta da <b>${emp}</b> (CNPJ ${fmtCnpj(l.cnpj)}). Por enquanto não encontramos valores a receber nos registros federais e estaduais que já analisamos.</p><p>A consulta ficou guardada. A nossa base cresce toda semana e, assim que aparecer algum valor para esta empresa, avisamos neste e-mail. Se quiser adiantar uma análise dos contratos, basta responder.</p>`;
   } else if (etapa === 2) {
     assunto = "Por que esse valor não aparece no extrato";
     corpo = `<p>${nome}, uma dúvida comum depois da consulta: se o valor é devido, por que nunca entrou na conta da ${emp}?</p><p>Porque, na execução de contratos públicos, uma parte do que é devido só é paga quando a empresa pede formalmente, no processo do contrato, com a fundamentação e os documentos certos. Sem o pedido, o valor fica para trás.</p><p>É esse pedido que a Praxe prepara e acompanha, por via administrativa, sem ação judicial.</p>${btn("Conversar 15 minutos")}`;
@@ -201,15 +207,26 @@ async function enviar(l: Lead, etapa: number): Promise<boolean> {
 }
 
 // leads que consultaram um CNPJ fora da base e agora têm resultado: recebem o e-mail com o valor no próximo ciclo
-async function liberar(cnpjs: string[], obs: string) {
-  if (!cnpjs.length) return 0;
-  const { data: pend } = await db.from("praxe_leads").select("id,cnpj").in("cnpj", cnpjs).in("status", ["analise_pendente", "analise_manual"]).is("descadastrado_em", null);
+// e quem está na lista de espera (fora da base ou abaixo de R$ 2 mil) e passou a ter valor recebe o aviso
+async function liberar(cnpjs: string[] | null, obs: string) {
+  if (cnpjs && !cnpjs.length) return 0;
+  let q = db.from("praxe_leads").select("id,cnpj,status,encontrado,valor,espera").is("descadastrado_em", null)
+    .or("status.in.(analise_pendente,analise_manual),espera.is.true").not("status", "in", "(cliente,descartado)");
+  if (cnpjs) q = q.in("cnpj", cnpjs);
+  const { data: pend } = await q.limit(2000);
+  const cache = new Map<string, Awaited<ReturnType<typeof estimativa>>>();
   let n = 0;
   for (const l of pend ?? []) {
-    const e = await estimativa(l.cnpj);
+    if (!cache.has(l.cnpj)) cache.set(l.cnpj, await estimativa(l.cnpj));
+    const e = cache.get(l.cnpj)!;
     if (!e.encontrado) continue;
+    const agora = new Date().toISOString();
+    const pendente = ["analise_pendente", "analise_manual"].includes(l.status);
+    const subiu = (e.valor ?? 0) >= MIN && (!l.encontrado || (l.valor ?? 0) < MIN);
+    if (!pendente && !subiu) continue; // segue na espera
     await db.from("praxe_leads").update({ encontrado: true, valor: e.valor, potencial: e.potencial, valor_federal: e.valor_federal, valores_uf: e.valores_uf,
-      status: "novo", etapa_email: 0, proximo_email_em: new Date().toISOString(), analisado_em: new Date().toISOString(), analise_obs: obs }).eq("id", l.id);
+      status: "novo", etapa_email: 0, proximo_email_em: agora, analisado_em: agora, analise_obs: obs,
+      espera: (e.valor ?? 0) < MIN, ...(l.espera && subiu ? { achado_depois_em: agora } : {}) }).eq("id", l.id);
     n++;
   }
   return n;
@@ -218,7 +235,7 @@ async function liberar(cnpjs: string[], obs: string) {
 // o que a página recebe (igual na consulta real e na de teste)
 function resposta(e: Awaited<ReturnType<typeof estimativa>>, empresa: string | null, enviado: boolean) {
   const { encontrado, valor } = e;
-  const resp: Record<string, unknown> = { empresa, encontrado, enviado };
+  const resp: Record<string, unknown> = { empresa, encontrado, enviado, espera: !encontrado };
   if (encontrado) {
     resp.orgaos = e.orgaos; resp.contratos = e.contratos;
     if (valor! >= MIN) {
@@ -228,7 +245,7 @@ function resposta(e: Awaited<ReturnType<typeof estimativa>>, empresa: string | n
       if ((e.fed?.valor ?? 0) > 0) partes.push({ esfera: "federal", nome: "Contratos federais", valor: e.fed.valor });
       for (const u of e.est) if (u.valor > 0) partes.push({ esfera: u.uf, nome: UFS[u.uf] ?? u.uf, valor: u.valor });
       resp.partes = partes.sort((a, z) => z.valor - a.valor);
-    } else resp.baixo = true;
+    } else { resp.baixo = true; resp.espera = true; }
     // até 2 contratos abertos; o resto só a contagem (a página borra linhas de enfeite, sem dado real)
     const fedL = (Array.isArray(e.fed?.contratos_lista) ? e.fed.contratos_lista : []).map((c: any) => ({ numero: c.numero, unidade: titulo(c.unidade || c.orgao || ""), orgao: titulo(c.orgao || "") }));
     const ufL = e.est.flatMap((u) => (Array.isArray(u.contratos_lista) ? u.contratos_lista : []).map((c: any) => ({ numero: c.numero, unidade: titulo(c.unidade || ""), orgao: UFS[u.uf] ?? "" })));
@@ -305,8 +322,7 @@ Deno.serve(async (req) => {
     if (!count) return json(o, { erro: "nenhuma linha deste lote; nada apagado" }, 400);
     const { error } = await db.from("praxe_base_uf").delete().eq("uf", uf).neq("lote", lote);
     if (error) return json(o, { erro: error.message }, 500);
-    const { data: pend } = await db.from("praxe_leads").select("cnpj").in("status", ["analise_pendente", "analise_manual"]).is("descadastrado_em", null);
-    const liberados = await liberar([...new Set((pend ?? []).map((p) => p.cnpj))], "achado na base de " + uf);
+    const liberados = await liberar(null, "achado na base de " + uf);
     return json(o, { uf, linhas: count, leads_liberados: liberados });
   }
 
@@ -359,7 +375,7 @@ Deno.serve(async (req) => {
   const origem = typeof b.origem === "object" && b.origem ? b.origem : null;
   const { data: lead, error } = await db.from("praxe_leads").insert({
     cnpj, empresa, nome, email, cargo: String(b.cargo ?? "").slice(0, 60) || null, telefone: dig(b.telefone).slice(0, 13) || null,
-    encontrado, valor, potencial, valor_federal: e.valor_federal, valores_uf: e.valores_uf,
+    encontrado, valor, potencial, valor_federal: e.valor_federal, valores_uf: e.valores_uf, espera: !encontrado || (valor ?? 0) < MIN,
     consentimento_texto: CONSENT, declara_representar: true, ip_hash: ipHash,
     user_agent: (req.headers.get("user-agent") ?? "").slice(0, 300), origem,
     status: encontrado ? "novo" : "analise_pendente", proximo_email_em: new Date().toISOString(),
