@@ -1,0 +1,44 @@
+# Praxe Consultoria
+
+> Consultoria de Brasília especializada em contratos administrativos com a Administração Pública federal e distrital. O site publica análises técnicas sobre execução contratual, pagamento e equilíbrio econômico-financeiro, à luz da Lei 14.133/2021.
+
+Contato: contato@praxeconsultoria.com.br. Os textos têm caráter informativo e geral e não substituem a análise do contrato e do caso concreto. Versão integral das análises em texto simples: https://praxeconsultoria.com.br/llms-full.txt
+
+## Equilíbrio econômico-financeiro
+
+- [Reajuste precisa ser pedido? A preclusão no reajuste por índice e na repactuação](https://praxeconsultoria.com.br/blog/preclusao-no-reajuste-e-na-repactuacao.html): Quando o silêncio do contratado extingue o direito à recomposição de preços: o regime do reajuste por índice, o da repactuação e o papel da cláusula contratual.
+- [Data-base do reajuste na Lei 14.133/2021: de quando se contam os doze meses](https://praxeconsultoria.com.br/blog/data-base-do-reajuste-na-lei-14133.html): O marco inicial da anualidade no reajuste por índice e na repactuação: orçamento estimado, proposta e instrumento coletivo, com exemplos de linha do tempo.
+- [Como calcular o reajuste contratual pelo IPCA: número-índice, Calculadora do Cidadão e Contratos.gov.br](https://praxeconsultoria.com.br/blog/como-calcular-o-reajuste-contratual-pelo-ipca.html): Por que três ferramentas produzem três percentuais para o mesmo contrato: o período de doze meses, o número-índice e o arredondamento no cálculo do reajuste.
+- [IPCA, IST, ICTI, INCC: qual índice de reajuste se aplica a cada contrato](https://praxeconsultoria.com.br/blog/indices-de-reajuste-ipca-ist-icti-incc.html): Índices gerais e setoriais no reajuste de contratos administrativos: critérios de escolha, o caso obrigatório do ICTI em tecnologia da informação e a adoção de mais de um índice.
+- [Reequilíbrio econômico-financeiro por alta de combustíveis, reforma tributária e reoneração da folha](https://praxeconsultoria.com.br/blog/reequilibrio-por-combustiveis-tributos-e-reoneracao-da-folha.html): Os pressupostos da revisão contratual aplicados aos três fundamentos mais invocados em 2026: variação de insumos, alteração de tributos e encargos sobre a folha.
+- [Reajuste, repactuação e revisão: os três regimes de recomposição de preços na Lei 14.133/2021](https://praxeconsultoria.com.br/blog/reajuste-repactuacao-e-revisao.html): Distinção entre reajustamento em sentido estrito, repactuação e reequilíbrio econômico-financeiro: fato gerador, marco anual, formalização e preclusão.
+
+## Mão de obra
+
+- [Qual convenção coletiva vale na proposta e na repactuação](https://praxeconsultoria.com.br/blog/convencao-coletiva-na-proposta-e-na-repactuacao.html): Enquadramento sindical, convenção paradigma e repactuação em contratos com dedicação exclusiva de mão de obra, após o Acórdão 1.207/2024 do TCU e a IN SEGES/MGI 176/2024.
+- [Liberação da conta vinculada no encerramento do contrato](https://praxeconsultoria.com.br/blog/liberacao-da-conta-vinculada-no-fim-do-contrato.html): O destino do saldo da conta-depósito vinculada ao fim do contrato, as condições para a liberação e o caso da contratada que permanece com os mesmos empregados.
+- [Conta-depósito vinculada e pagamento pelo fato gerador nos contratos com dedicação exclusiva de mão de obra](https://praxeconsultoria.com.br/blog/conta-vinculada-e-fato-gerador.html): Fundamento no art. 121, § 3º, da Lei 14.133/2021, rubricas e percentuais provisionados, hipóteses de liberação e destino do saldo ao fim do contrato.
+
+## Pagamento
+
+- [Glosa em contratos de terceirização: o que pode ser descontado da fatura](https://praxeconsultoria.com.br/blog/glosa-em-contratos-de-terceirizacao.html): Glosa, ajuste por medição de resultado e sanção são figuras distintas, com fundamentos e ritos próprios. Como identificar cada desconto feito na fatura.
+- [Atraso de pagamento pela Administração: quando o contratado pode suspender a execução](https://praxeconsultoria.com.br/blog/atraso-de-pagamento-e-suspensao-do-contrato.html): O marco de dois meses da Lei 14.133/2021, a diferença entre suspender e extinguir o contrato e os limites dessa prerrogativa nos serviços com mão de obra.
+- [Parcela incontroversa: o art. 143 da Lei 14.133/2021 e os limites da retenção de pagamento](https://praxeconsultoria.com.br/blog/parcela-incontroversa-art-143.html): A lei determina o pagamento, no prazo, da parte da fatura que não está em discussão. Alcance da regra e sua convivência com as retenções legítimas.
+- [Ordem cronológica de pagamentos: como funciona a fila do art. 141 da Lei 14.133/2021](https://praxeconsultoria.com.br/blog/ordem-cronologica-de-pagamentos.html): Marco de ingresso, categorias, fontes de recursos, prazos da IN SEGES/ME 77/2022 e hipóteses de alteração da ordem cronológica de exigibilidade.
+- [Regularidade fiscal na fase de pagamento: retenção, glosa e os limites do art. 8º da IN 77/2022](https://praxeconsultoria.com.br/blog/regularidade-fiscal-e-retencao-de-pagamento.html): A perda das condições de habilitação autoriza reter o pagamento por serviço já prestado? O que dizem a IN SEGES/ME 77/2022, o TCU e o STJ.
+
+## Regularidade
+
+- [CADIN e contratos administrativos: o que mudou com a Lei 14.973/2024](https://praxeconsultoria.com.br/blog/cadin-e-contratos-administrativos.html): O registro no CADIN passou a impedir a celebração de contratos e aditamentos com a administração federal. Alcance da regra, prorrogações e contratos em curso.
+
+## Execução orçamentária
+
+- [Fatura pendente após o encerramento do contrato: restos a pagar, exercícios anteriores e reconhecimento de dívida](https://praxeconsultoria.com.br/blog/fatura-pendente-apos-o-encerramento-do-contrato.html): O fim da vigência não extingue a obrigação de pagar o que foi executado. Os três caminhos orçamentários para a quitação e o que distingue cada um.
+- [Nota de empenho substitui o contrato? Hipóteses do art. 95 da Lei 14.133/2021](https://praxeconsultoria.com.br/blog/nota-de-empenho-substitui-o-contrato.html): Em que casos a nota de empenho faz as vezes do termo de contrato, o que ela precisa conter e os pontos de conferência que evitam problemas na liquidação.
+- [Empenho, liquidação e pagamento: os estágios da despesa pública sob a ótica do contratado](https://praxeconsultoria.com.br/blog/empenho-liquidacao-e-pagamento.html): O que cada estágio da despesa significa juridicamente, quais documentos o comprovam e como restos a pagar e despesas de exercícios anteriores afetam o crédito.
+
+## Institucional
+
+- [Página inicial](https://praxeconsultoria.com.br/): áreas de atuação e contato
+- [Todas as análises](https://praxeconsultoria.com.br/blog/)
+- [Consulta gratuita por CNPJ](https://praxeconsultoria.com.br/consulta/): verificação gratuita e confidencial de valores a receber em contratos com a Administração Pública federal

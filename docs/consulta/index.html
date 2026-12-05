@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Consulta gratuita de valores a receber | Praxe Consultoria</title>
+<meta name="description" content="Consulta gratuita e confidencial: verifique se a sua empresa tem valores a receber em contratos com a Administração Pública federal.">
+<link rel="canonical" href="https://praxeconsultoria.com.br/consulta/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:site_name" content="Praxe Consultoria">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Consulta gratuita de valores a receber | Praxe Consultoria">
+<meta property="og:description" content="Consulta gratuita e confidencial: verifique se a sua empresa tem valores a receber em contratos com a Administração Pública federal.">
+<meta property="og:url" content="https://praxeconsultoria.com.br/consulta/">
+<meta property="og:image" content="https://praxeconsultoria.com.br/assets/og.png">
+<meta property="og:image:secure_url" content="https://praxeconsultoria.com.br/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Consulta gratuita de valores a receber | Praxe Consultoria">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Consulta gratuita de valores a receber | Praxe Consultoria">
+<meta name="twitter:description" content="Consulta gratuita e confidencial: verifique se a sua empresa tem valores a receber em contratos com a Administração Pública federal.">
+<meta name="twitter:image" content="https://praxeconsultoria.com.br/assets/og.png">
+<meta name="theme-color" content="#eef3f9">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Análises | Praxe Consultoria" href="https://praxeconsultoria.com.br/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/praxe.css">
+</head>
+<body>
+<header class="hd band">
+  <div class="in">
+    <a class="logo" href="../index.html" aria-label="Praxe Consultoria, início"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="3" fill="#3e68c6"/><path d="M9 23V8h7.2a4.6 4.6 0 0 1 0 9.2H9" fill="none" stroke="#fff" stroke-width="2.4"/></svg><b>Praxe</b><span>Consultoria</span></a>
+    <nav aria-label="Principal">
+      <a href="../index.html#atuacao">Atuação</a>
+      <a href="../blog/index.html">Análises</a>
+      <a href="../consulta/" aria-current="page">Consulta gratuita</a>
+      <a href="../index.html#sobre">Sobre</a>
+      <a class="cta" href="../index.html#contato">Fale conosco</a>
+    </nav>
+  </div>
+</header>
+<!-- Consulta gratuita por CNPJ. build.py troca ../ e envolve com cabeçalho e rodapé. O valor vem da função praxe-consulta (Supabase); a base nunca fica no navegador. -->
+<style>
+
+/* abertura com a consulta */
+.cq{position:relative;background:var(--ice);overflow:hidden}
+.cq .wall{position:absolute;top:0;bottom:0;right:0;width:46%}
+.cq .wall .tiles{height:100%}
+.cq .in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:48px;align-items:center;padding-block:clamp(44px,7vw,96px)}
+.cq h1{font:600 clamp(34px,4.4vw,56px)/1.05 var(--head);letter-spacing:-.03em;margin:10px 0 18px;max-width:14ch}
+.cq h1 span{color:var(--blue)}
+.cq .sub{font-size:19px;color:var(--ink2);margin:0 0 28px;max-width:26em}
+.pts{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 26px;font-size:15px;color:var(--ink)}
+.pts li{display:flex;align-items:center;gap:9px}
+.pts svg{width:18px;height:18px;flex:none}
+@media(max-width:980px){.cq .in{grid-template-columns:minmax(0,1fr)}.cq .wall{width:100%;opacity:.35}}
+
+/* cartão da consulta */
+.box{background:#fff;border:1px solid var(--rule);border-radius:8px;box-shadow:0 30px 60px -36px rgba(30,47,72,.35);padding:clamp(22px,3vw,34px);min-height:430px;display:flex;flex-direction:column}
+.box .st{display:none;flex-direction:column;flex:1}
+.box .st.on{display:flex;animation:in .45s ease both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.steps{display:flex;gap:6px;margin-bottom:22px}
+.steps i{flex:1;height:3px;border-radius:2px;background:var(--mist)}
+.steps i.on{background:var(--blue)}
+.box h2{font:600 24px/1.2 var(--head);margin:0 0 6px;letter-spacing:-.015em}
+.box .lead{color:var(--ink2);font-size:15.5px;margin:0 0 22px}
+label.f{display:block;font:600 13.5px/1.2 var(--sans);margin:0 0 7px;color:var(--ink)}
+.inp{width:100%;font:500 20px/1 var(--sans);letter-spacing:.02em;padding:16px 16px;border:1.5px solid var(--haze);border-radius:5px;color:var(--ink);background:#fff;outline:none;transition:border-color .2s,box-shadow .2s}
+.inp.sm{font-size:16px;letter-spacing:0;padding:13px 14px}
+.inp:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(62,104,198,.13)}
+.inp.bad{border-color:#c2563d}
+.hint{min-height:22px;font-size:13.5px;color:var(--ink2);margin:8px 0 0}
+.hint.bad{color:#b4472e}
+.hint.ok{color:#2f6b4f}
+.go{width:100%;margin-top:18px;border:0;cursor:pointer;background:var(--blue);color:#fff;font:600 16px/1 var(--sans);padding:17px 20px;border-radius:4px;transition:background .2s,transform .2s}
+.go:hover{background:var(--blue2)}
+.go:disabled{background:var(--haze);cursor:not-allowed}
+.small{font-size:13px;color:var(--ink2);margin:16px 0 0;line-height:1.5}
+.small a{color:var(--blue)}
+.foot{margin-top:auto;padding-top:18px;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink2)}
+.foot svg{width:16px;height:16px;flex:none}
+
+/* processando */
+.run{list-style:none;margin:8px 0 0;padding:0}
+.run li{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--rule);color:var(--ink2);font-size:15.5px;transition:color .3s}
+.run li .dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--haze);flex:none;position:relative;transition:all .3s}
+.run li.on{color:var(--ink)}
+.run li.on .dot{border-color:var(--blue);border-top-color:transparent;animation:spin .8s linear infinite}
+.run li.ok{color:var(--ink)}
+.run li.ok .dot{background:var(--blue);border-color:var(--blue)}
+.run li.ok .dot::after{content:"";position:absolute;left:5px;top:2px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.mini{height:96px;margin-top:auto;border-radius:5px;overflow:hidden;background:var(--ice)}
+.mini .tiles{height:100%}
+
+/* cadeado: resultado borrado */
+.co{font:600 12.5px/1.2 var(--sans);color:var(--ink2);text-transform:uppercase;letter-spacing:.06em}
+.firm{font:600 17px/1.3 var(--head);margin:4px 0 16px}
+.veil{position:relative;background:var(--ice);border-radius:6px;padding:16px 18px;margin-bottom:20px;overflow:hidden}
+.veil .num{font:600 34px/1 var(--head);filter:blur(9px);user-select:none;color:var(--blue)}
+.veil .lbl{font-size:13.5px;color:var(--ink2);margin-top:8px}
+.veil .lock{position:absolute;right:16px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:8px;font:600 13px/1 var(--sans);color:var(--ink);background:#fff;padding:9px 12px;border-radius:30px;border:1px solid var(--rule)}
+.veil .lock svg{width:14px;height:14px}
+@media(max-width:520px){.veil .lock{position:static;transform:none;display:inline-flex;margin-top:12px}}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:520px){.row2{grid-template-columns:minmax(0,1fr)}}
+.fld{margin-bottom:12px}
+select.inp{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235a6a80' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--ink2);line-height:1.45;margin:10px 0 0;cursor:pointer}
+.chk input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--blue);flex:none}
+.chk a{color:var(--blue)}
+
+/* resultado */
+.big{font:600 clamp(44px,5vw,58px)/1 var(--head);letter-spacing:-.03em;color:var(--blue);margin:6px 0 6px;font-variant-numeric:tabular-nums}
+.big small{font-size:.42em;letter-spacing:0;color:var(--ink2);font-weight:500;margin-right:6px}
+.res .cap{font-size:15px;color:var(--ink2);margin:0 0 20px}
+.kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-bottom:18px}
+.kpi div{padding:14px 12px 14px 0}
+.kpi div+div{padding-left:14px;border-left:1px solid var(--rule)}
+.kpi b{display:block;font:600 22px/1.1 var(--head);font-variant-numeric:tabular-nums}
+.kpi span{font-size:12.5px;color:var(--ink2);line-height:1.3;display:block;margin-top:4px}
+.pot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;align-items:center;background:var(--ice);border-radius:6px;padding:14px 16px;font-size:14.5px;margin-bottom:6px}
+.pot b{font:600 19px/1 var(--head);color:var(--ink);white-space:nowrap}
+.ctr{margin:-4px 0 18px;border:1px solid var(--rule);border-radius:6px;overflow:hidden;position:relative}
+.ctr .hd{font:600 11.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);padding:12px 14px;background:var(--ice)}
+.ctr .ln{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:baseline;padding:12px 14px;border-top:1px solid var(--rule)}
+.ctr .ln b{font:600 14.5px/1.3 var(--head);color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ctr .ln span{font-size:12.5px;color:var(--ink2);grid-column:1}
+.ctr .ln em{font:500 12.5px/1 var(--sans);font-style:normal;color:var(--blue);grid-row:1;grid-column:2;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ctr .fog{filter:blur(5px);user-select:none;pointer-events:none;opacity:.75}
+.ctr .fw{position:relative}
+.ctr .lk{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(rgba(255,255,255,.15),rgba(255,255,255,.7))}
+.ctr .lk span{display:inline-flex;align-items:center;gap:8px;font:600 13px/1 var(--sans);color:var(--ink);background:#fff;padding:9px 13px;border-radius:30px;border:1px solid var(--rule);box-shadow:0 2px 10px rgba(30,47,72,.08)}
+.ctr .lk svg{width:13px;height:13px}
+.ctr .lk span{text-decoration:none}
+@media(max-width:520px){.ctr .ln{grid-template-columns:minmax(0,1fr)}.ctr .ln b{white-space:normal}.ctr .ln em{grid-row:auto;grid-column:1;order:3}}
+.res .go{margin-top:14px}
+.sent{display:flex;gap:10px;align-items:center;font-size:13.5px;color:var(--ink2);margin-top:14px}
+.sent svg{width:16px;height:16px;flex:none}
+
+/* como funciona / perguntas */
+.sec{padding-block:clamp(56px,7vw,96px)}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;counter-reset:n}
+.how div{border-top:2px solid var(--haze);padding-top:18px}
+.how div::before{counter-increment:n;content:"0" counter(n);font:600 14px/1 var(--head);color:var(--blue);display:block;margin-bottom:14px}
+.how h3{font:600 21px/1.25 var(--head);margin:0 0 8px}
+.how p{margin:0;color:var(--ink2);font-size:15.5px}
+@media(max-width:820px){.how{grid-template-columns:minmax(0,1fr)}}
+.faq{max-width:820px}
+.faq details{border-bottom:1px solid var(--rule)}
+.faq summary{cursor:pointer;padding:20px 32px 20px 0;font:600 18px/1.35 var(--head);list-style:none;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:18px;font:400 24px/1 var(--sans);color:var(--blue)}
+.faq details[open] summary::after{content:"−"}
+.faq p{margin:0 0 20px;color:var(--ink2);max-width:42em}
+.two{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px 64px}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+a.go{display:block;text-align:center;text-decoration:none;color:#fff}
+a.go.zap{display:flex;align-items:center;justify-content:center;gap:10px}
+a.go.zap svg{width:20px;height:20px;flex:none}
+.zapnote{font-size:13.5px;color:var(--ink2);margin:10px 0 0;text-align:center}
+</style>
+<main>
+<section class="cq" id="consulta">
+  <div class="wall"><div class="tiles" data-live data-palette="soft" data-fade="left" data-size="76" data-seed="7"></div></div>
+  <div class="band"><div class="in">
+    <div>
+      <span class="tag">Consulta gratuita</span>
+      <h1>Sua empresa tem valores a <span>receber</span> da Administração?</h1>
+      <p class="sub">Informe o CNPJ. Em menos de um minuto, a Praxe estima o que pode estar pendente nos seus contratos federais.</p>
+      <ul class="pts">
+        <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8.2" fill="#3e68c6"/><path d="M5.2 9.3l2.5 2.4 5-5.2" fill="none" stroke="#fff" stroke-width="1.8"/></svg>Sem custo</li>
+        <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8.2" fill="#3e68c6"/><path d="M5.2 9.3l2.5 2.4 5-5.2" fill="none" stroke="#fff" stroke-width="1.8"/></svg>Sem envio de documentos</li>
+        <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8.2" fill="#3e68c6"/><path d="M5.2 9.3l2.5 2.4 5-5.2" fill="none" stroke="#fff" stroke-width="1.8"/></svg>Sigilo garantido</li>
+      </ul>
+    </div>
+
+    <div class="box" aria-live="polite">
+      <!-- 1. CNPJ -->
+      <form class="st on" id="s1" novalidate>
+        <div class="steps"><i class="on"></i><i></i><i></i></div>
+        <h2>Consultar CNPJ</h2>
+        <p class="lead">Cruzamos o CNPJ com a nossa base de contratos e pagamentos da Administração Pública federal.</p>
+        <label class="f" for="cnpj">CNPJ da empresa</label>
+        <input class="inp" id="cnpj" inputmode="numeric" autocomplete="off" placeholder="00.000.000/0000-00" maxlength="18">
+        <p class="hint" id="h1"></p>
+        <button class="go" id="b1" type="submit" disabled>Consultar</button>
+        <div class="foot"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7.5" rx="1.5" fill="none" stroke="#5a6a80" stroke-width="1.4"/><path d="M5.3 7V5a2.7 2.7 0 0 1 5.4 0v2" fill="none" stroke="#5a6a80" stroke-width="1.4"/></svg>Consulta confidencial. Usamos apenas dados públicos.</div>
+      </form>
+
+      <!-- 2. processando -->
+      <div class="st" id="s2">
+        <div class="steps"><i class="on"></i><i class="on"></i><i></i></div>
+        <h2>Analisando</h2>
+        <p class="lead" id="s2name">&nbsp;</p>
+        <ul class="run">
+          <li><span class="dot"></span>Validando o CNPJ</li>
+          <li><span class="dot"></span>Localizando contratos com órgãos federais</li>
+          <li><span class="dot"></span>Consolidando registros de 2025 e 2026</li>
+          <li><span class="dot"></span>Calculando a estimativa</li>
+        </ul>
+        <div class="mini"><div class="tiles" data-live data-palette="soft" data-size="34" data-seed="3"></div></div>
+      </div>
+
+      <!-- 3. contato antes do resultado -->
+      <form class="st" id="s3" novalidate>
+        <div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+        <span class="co" id="s3co">Consulta registrada</span>
+        <div class="firm" id="s3name"></div>
+        <div class="veil" id="veil">
+          <div class="num" aria-hidden="true">R$ 000 mil</div>
+          <div class="lbl">Relatório preliminar</div>
+          <span class="lock"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7.5" rx="1.5" fill="#1e2f48"/><path d="M5.3 7V5a2.7 2.7 0 0 1 5.4 0v2" fill="none" stroke="#1e2f48" stroke-width="1.6"/></svg>Pronto para envio</span>
+        </div>
+        <p class="lead" id="s3lead" style="margin-bottom:14px">Para ver o resultado e receber o relatório por e-mail, informe seus dados.</p>
+        <div class="fld"><label class="f" for="nome">Nome</label><input class="inp sm" id="nome" autocomplete="name" required></div>
+        <div class="fld"><label class="f" for="email">E-mail corporativo</label><input class="inp sm" id="email" type="email" autocomplete="email" required></div>
+        <div class="row2">
+          <div class="fld"><label class="f" for="cargo">Função</label>
+            <select class="inp sm" id="cargo"><option value="">Selecione</option><option>Sócio ou diretor</option><option>Financeiro</option><option>Gestão de contratos</option><option>Jurídico</option><option>Outra</option></select></div>
+          <div class="fld"><label class="f" for="tel">WhatsApp <span style="font-weight:400;color:var(--ink2)">(opcional)</span></label><input class="inp sm" id="tel" inputmode="tel" autocomplete="tel" placeholder="(61) 90000-0000"></div>
+        </div>
+        <label class="chk"><input type="checkbox" id="rep"><span>Declaro que represento ou trabalho na empresa consultada.</span></label>
+        <label class="chk"><input type="checkbox" id="lgpd"><span>Autorizo a Praxe a usar estes dados para enviar o resultado e conteúdos sobre contratos públicos, conforme a <a href="../privacidade/">Política de Privacidade</a>. Posso cancelar quando quiser.</span></label>
+        <p class="hint" id="h3"></p>
+        <button class="go" id="b3" type="submit">Ver resultado</button>
+      </form>
+
+      <!-- 4. resultado -->
+      <div class="st res" id="s4">
+        <div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+        <span class="co">Estimativa preliminar</span>
+        <div class="firm" id="s4name"></div>
+        <div id="s4body"></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<section class="sec band">
+  <div class="in">
+    <div class="sechd"><div><span class="tag">Como funciona</span><h2 class="h2">Três passos, nenhum custo</h2></div></div>
+    <div class="how">
+      <div><h3>Consulta</h3><p>Você informa o CNPJ. Nada de senha, certificado ou documento.</p></div>
+      <div><h3>Estimativa</h3><p>Em instantes, um valor preliminar com base em registros oficiais. O relatório segue por e-mail.</p></div>
+      <div><h3>Resgate</h3><p>Se quiser seguir, é só chamar a equipe pelo WhatsApp, direto da tela do resultado.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec band ice" id="perguntas">
+  <div class="in two">
+    <div><span class="tag">Perguntas</span><h2 class="h2">Antes de consultar</h2></div>
+    <div class="faq">
+      <details open><summary>A consulta é realmente gratuita?</summary><p>Sim. A consulta e a estimativa não têm custo nem compromisso.</p></details>
+      <details><summary>Quem tem acesso ao resultado?</summary><p>Somente a pessoa que fez a consulta. O resultado é enviado ao e-mail informado e não é compartilhado com terceiros.</p></details>
+      <details><summary>Como os meus dados são tratados?</summary><p>Nome, e-mail, função e telefone são usados apenas para enviar o resultado e conteúdos relacionados, com base no seu consentimento (Lei 13.709/2018). Você pode pedir acesso, correção ou exclusão a qualquer momento pelo e-mail contato@praxeconsultoria.com.br (veja a <a href="../privacidade/" style="color:var(--blue)">Política de Privacidade</a>), e cada mensagem traz um link para sair da lista.</p></details>
+      <details><summary>A estimativa é definitiva?</summary><p>Não. É um valor preliminar, calculado a partir de dados públicos. O valor final depende da conferência dos documentos de cada contrato.</p></details>
+      <details><summary>E se a minha empresa não aparecer?</summary><p>A base cobre parte dos contratos federais. Quando o CNPJ não está nela, a equipe faz a análise e envia o resultado por e-mail em até dois dias úteis.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+<script>
+{
+  const API = 'https://tfvukhqkebdulwizhanv.supabase.co/functions/v1/praxe-consulta';
+  // WhatsApp da Praxe: só dígitos, com 55 e DDD (ex.: 5561900000000). Vazio = o botão cai no e-mail de contato.
+  const ZAP = '5561900000000'; // PROVISÓRIO: número fictício até a Praxe ter WhatsApp. Trocar aqui e rodar build.py.
+  const zapLink = txt => ZAP ? 'https://wa.me/' + ZAP + '?text=' + encodeURIComponent(txt)
+    : 'mailto:contato@praxeconsultoria.com.br?subject=' + encodeURIComponent('Consulta gratuita') + '&body=' + encodeURIComponent(txt);
+  const zapIco = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.5 3.9 1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>';
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const dig = s => (s || '').replace(/\D/g, '');
+  const fmtCnpj = d => d.replace(/^(\d{0,2})(\d{0,3})(\d{0,3})(\d{0,4})(\d{0,2}).*/, (m, a, b, c, e, f) => [a, b && '.' + b, c && '.' + c, e && '/' + e, f && '-' + f].filter(Boolean).join(''));
+  const okCnpj = d => {
+    if (d.length !== 14 || /^(\d)\1+$/.test(d)) return false;
+    const calc = n => { let s = 0, p = n - 7; for (let i = 0; i < n; i++) { s += +d[i] * p--; if (p < 2) p = 9; } const r = s % 11; return r < 2 ? 0 : 11 - r; };
+    return calc(12) === +d[12] && calc(13) === +d[13];
+  };
+  const title = s => s.toLowerCase().replace(/(^|\s|-)(\S)/g, (m, a, b) => a + b.toUpperCase()).replace(/\b(Ltda|S\/a|Eireli|Epp)\b\.?/gi, m => m.toUpperCase()).replace(/\b(De|Da|Do|Das|Dos|E)\b/g, m => m.toLowerCase()).replace(/\b\w*\d\w*\b/g, m => m.toUpperCase());
+  const mil = v => v >= 1000 ? Math.round(v / 1000).toLocaleString('pt-BR') + ' mil' : Math.round(v).toLocaleString('pt-BR');
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const show = id => document.querySelectorAll('.box .st').forEach(s => s.classList.toggle('on', s.id === id));
+
+  // origem da visita (anúncio, busca, indicação) para saber o que traz lead
+  const q = new URLSearchParams(location.search), origem = {};
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid'].forEach(k => q.get(k) && (origem[k] = q.get(k).slice(0, 120)));
+  if (document.referrer) origem.referrer = document.referrer.slice(0, 200);
+
+  const inp = $('#cnpj'), h1 = $('#h1'), b1 = $('#b1');
+  let cur = null;
+
+  inp.addEventListener('input', () => {
+    const d = dig(inp.value).slice(0, 14);
+    inp.value = fmtCnpj(d);
+    const ok = okCnpj(d);
+    b1.disabled = !ok;
+    inp.classList.toggle('bad', d.length === 14 && !ok);
+    h1.className = 'hint' + (d.length === 14 ? (ok ? ' ok' : ' bad') : '');
+    h1.textContent = d.length === 14 ? (ok ? 'CNPJ válido' : 'CNPJ inválido. Confira os números.') : '';
+  });
+
+  // CNPJ digitado na página inicial chega pela URL
+  if (q.get('cnpj')) { inp.value = q.get('cnpj'); inp.dispatchEvent(new Event('input')); }
+
+  const nameOf = async d => {
+    try {
+      const ctl = new AbortController(); setTimeout(() => ctl.abort(), 2500);
+      const r = await fetch('https://brasilapi.com.br/api/cnpj/v1/' + d, { signal: ctl.signal });
+      if (r.ok) { const j = await r.json(); if (j.razao_social) return title(j.razao_social); }
+    } catch (e) {}
+    return 'CNPJ ' + fmtCnpj(d);
+  };
+
+  $('#s1').addEventListener('submit', async e => {
+    e.preventDefault();
+    const d = dig(inp.value); if (!okCnpj(d)) return;
+    window.umami&&umami.track('consulta_cnpj');
+    show('s2');
+    const lis = [...document.querySelectorAll('#s2 .run li')];
+    lis.forEach(l => l.className = '');
+    const nm = nameOf(d);
+    cur = { cnpj: d };
+    for (let i = 0; i < lis.length; i++) {
+      lis[i].className = 'on';
+      if (i === 0) { cur.name = await nm; $('#s2name').textContent = cur.name; }
+      await wait(650 + i * 120);
+      lis[i].className = 'ok';
+    }
+    await wait(250);
+    $('#s3name').textContent = cur.name;
+    show('s3');
+    window.umami&&umami.track('consulta_formulario');
+    $('#nome').focus({ preventScroll: true });
+  });
+
+  const free = /@(gmail|hotmail|outlook|yahoo|live|icloud|bol|uol|terra)\./i;
+  $('#email').addEventListener('blur', e => {
+    const h = $('#h3');
+    if (free.test(e.target.value)) { h.className = 'hint'; h.textContent = 'Dica: com o e-mail da empresa o relatório chega mais rápido a quem decide.'; }
+  });
+
+  $('#s3').addEventListener('submit', async e => {
+    e.preventDefault();
+    const h = $('#h3'), b3 = $('#b3'), nome = $('#nome').value.trim(), email = $('#email').value.trim();
+    let msg = '';
+    if (!nome) msg = 'Informe seu nome.';
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) msg = 'Informe um e-mail válido.';
+    else if (!$('#rep').checked) msg = 'Confirme que você representa a empresa consultada.';
+    else if (!$('#lgpd').checked) msg = 'Precisamos da sua autorização para enviar o resultado.';
+    if (msg) { h.className = 'hint bad'; h.textContent = msg; return; }
+    b3.disabled = true; b3.textContent = 'Gerando o resultado…'; h.textContent = '';
+    try {
+      const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+        acao: 'resultado', cnpj: cur.cnpj, nome, email, cargo: $('#cargo').value, telefone: $('#tel').value,
+        declara: true, consentimento: true, origem }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.erro || 'Não foi possível concluir agora. Tente de novo em instantes.');
+      window.umami&&umami.track('consulta_resultado');
+      result(j, nome.split(' ')[0], email, nome);
+    } catch (err) {
+      h.className = 'hint bad'; h.textContent = err.message && !/fetch|network/i.test(err.message) ? err.message : 'Sem conexão com o servidor. Tente de novo em instantes.';
+    } finally { b3.disabled = false; b3.textContent = 'Ver resultado'; }
+  });
+
+  const mailIco = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3.5h13v9h-13z M1.5 3.5l6.5 5 6.5-5" fill="none" stroke="#5a6a80" stroke-width="1.3"/></svg>';
+  const result = (x, first, email, nome) => {
+    const name = x.empresa || cur.name;
+    $('#s4name').textContent = name;
+    const kpi = x.encontrado ? `<div class="kpi"><div><b>${+x.orgaos}</b><span>${x.orgaos > 1 ? 'órgãos contratantes' : 'órgão contratante'}</span></div><div><b>${+x.contratos}</b><span>contratos analisados</span></div></div>` : '';
+    const quem = `Olá! Sou ${nome || first}, da ${name} (CNPJ ${fmtCnpj(cur.cnpj)}).`;
+    const sent = `<div class="sent">${mailIco}<span>${esc(first)}, ${x.enviado ? 'o relatório foi enviado para' : 'o relatório segue para'} ${esc(email)}.</span></div>`;
+    // contratos: até 2 abertos (vêm da função); as linhas borradas são enfeite, sem dado real
+    const lock = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
+    const L = Array.isArray(x.lista) ? x.lista : [], oc = Math.max(0, +x.lista_ocultos || 0);
+    const fake = ['Superintendência Regional', 'Coordenação de Logística', 'Gerência Executiva'];
+    const nF = Math.min(2, oc);
+    const tabela = L.length ? `<div class="ctr"><div class="hd">Contratos com valor identificado</div>
+      ${L.map(c => `<div class="ln"><b>${esc(c.unidade)}</b><em>nº ${esc(c.numero)}</em><span>${esc(c.orgao && c.orgao !== c.unidade ? c.orgao : 'Contrato federal')}</span></div>`).join('')}
+      ${nF ? `<div class="fw">${fake.slice(0, nF).map((f, i) => `<div class="ln fog" aria-hidden="true"><b>${f}</b><em>nº 000${i + 3}/2024</em><span>Ministério</span></div>`).join('')}
+      <div class="lk"><span>${lock}+ ${oc} ${oc > 1 ? 'contratos' : 'contrato'} no relatório completo</span></div></div>` : ''}</div>` : '';
+    let html;
+    if (x.valor) {
+      html = `<div class="big"><small>R$</small><span id="count">0</span> mil</div>
+        <p class="cap">em valores a receber identificados nos contratos federais da empresa.</p>${kpi}${tabela}
+        <a class="go zap" href="${zapLink(quem + ' Fiz a consulta gratuita no site da Praxe e quero resgatar os créditos.')}" target="_blank" rel="noopener" data-umami-event="consulta_whatsapp">${zapIco}Quero resgatar meus créditos</a>
+        <p class="zapnote">Fale direto com a equipe da Praxe pelo WhatsApp. A mensagem já vai pronta.</p>${sent}
+        <p class="small">Estimativa preliminar, feita com dados públicos. O valor final depende da conferência dos documentos de cada contrato.</p>`;
+    } else if (x.encontrado) {
+      html = `<div class="big" style="font-size:34px">Valor baixo no período recente</div>
+        <p class="cap">Nos registros analisados, a estimativa ficou abaixo de R$ 2 mil. Uma análise mais ampla dos contratos pode mudar esse quadro.</p>${kpi}
+        <a class="go zap" href="${zapLink(quem + ' Fiz a consulta gratuita no site da Praxe e quero a análise completa dos contratos.')}" target="_blank" rel="noopener" data-umami-event="consulta_whatsapp">${zapIco}Pedir a análise completa</a>${sent}`;
+    } else {
+      html = `<div class="big" style="font-size:34px">Análise encaminhada</div>
+        <p class="cap">A equipe da Praxe vai conferir os contratos desta empresa. O resultado chega em <b>${esc(email)}</b> em até dois dias úteis.</p>
+        <div class="pot"><span>Enquanto isso, conheça as análises técnicas da Praxe sobre execução de contratos.</span></div>
+        <a class="go" href="../blog/index.html">Ler as análises</a>`;
+    }
+    $('#s4body').innerHTML = html;
+    show('s4');
+    if (window.gtag) gtag('event', 'generate_lead', { value: x.valor || 0, currency: 'BRL' });
+    const c = $('#count');
+    if (c) {
+      const end = Math.round(x.valor / 1000), t0 = performance.now();
+      const tick = t => { const k = Math.min(1, (t - t0) / 1200), ez = 1 - Math.pow(1 - k, 3); c.textContent = Math.round(end * ez).toLocaleString('pt-BR'); if (k < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    }
+  };
+}
+</script>
+
+<footer class="ft band">
+  <div class="in">
+    <div class="grid">
+      <div><b>Praxe Consultoria</b>Consultoria em contratos administrativos.<br>Brasília, DF</div>
+      <div><b>Navegação</b><a href="../index.html#atuacao">Atuação</a><a href="../blog/index.html">Análises</a><a href="../index.html#sobre">Sobre</a><a href="../consulta/">Consulta gratuita</a><a href="../privacidade/">Privacidade</a></div>
+      <div><b>Contato</b><a href="mailto:contato@praxeconsultoria.com.br">contato@praxeconsultoria.com.br</a></div>
+    </div>
+    <div class="low"><span>© 2026 Praxe Consultoria</span><span>praxeconsultoria.com.br</span></div>
+  </div>
+</footer>
+<script src="../assets/art.js"></script>
+</body>
+</html>

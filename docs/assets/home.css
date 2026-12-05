@@ -1,0 +1,72 @@
+/* VOICE work: consultoria séria, clara e serena
+   IDEA um painel de azulejos de Brasília: módulos geométricos azuis e brancos, calmos, que giram devagar
+   PICTURE o painel de azulejos ocupando o lado direito da abertura; abaixo, o mosaico de blocos que levam aos artigos
+   COLOUR branco, gelo #eef3f9, azul acinzentado #7d9bc2, azul de ação #3e68c6, texto ardósia #1e2f48
+   TYPE Schibsted Grotesk nos títulos + Inter no texto
+   LAYOUT abertura clara: texto à esquerda, azulejos à direita até a borda; depois o mosaico; no celular, azulejos viram uma faixa */
+.hero{position:relative;background:var(--ice);overflow:hidden}
+.hero .in{position:relative;z-index:1;min-height:clamp(420px,62vh,600px);display:flex;align-items:center}
+.hero .txt{width:min(100%,600px);padding-block:56px}
+.hero h1{font:600 clamp(38px,5vw,64px)/1.04 var(--head);margin:0 0 20px;letter-spacing:-.03em}
+.hero h1 span{color:var(--blue)}
+.hero .sub{margin:0 0 30px;font-size:19px;color:var(--ink2);max-width:27em}
+.hero .wall{position:absolute;top:0;bottom:0;right:0;width:54%}
+.hero .wall .tiles{height:100%}
+@media(max-width:900px){.hero .in{min-height:0}.hero .txt{padding-block:44px 36px}.hero .wall{position:static;width:auto;height:168px}}
+
+.sec{padding-block:clamp(56px,8vw,104px)}
+.mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(210px,auto));gap:20px}
+.tile{position:relative;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);overflow:hidden;background:#fff;border:1px solid var(--rule);border-radius:6px;transition:transform .4s ease,box-shadow .4s ease,border-color .4s}
+.tile .art{flex:1;min-height:110px}
+.tile .tx{padding:18px 48px 20px 20px;position:relative}
+.tile h3{font:600 19px/1.25 var(--head);margin:6px 0 0;letter-spacing:-.01em}
+.tile .go{position:absolute;right:18px;bottom:20px;font:600 18px/1 var(--sans);color:var(--blue);transition:transform .35s}
+.tile:hover,.tile.on{transform:translateY(-5px);box-shadow:0 14px 30px -18px rgba(46,84,160,.45);border-color:var(--haze)}
+.tile:hover .go,.tile.on .go{transform:translateX(5px)}
+.t1{grid-column:span 2;grid-row:span 2}
+.t1 h3{font-size:clamp(22px,2.2vw,29px);max-width:19ch}
+.t4{grid-column:span 2;background:var(--blue);border-color:var(--blue);color:#fff}
+.t4 .tag{color:#dbe6fb}
+.t4 .go{color:#fff}
+@media(max-width:900px){.mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}.t1{grid-row:auto;min-height:330px}.tile{min-height:240px}}
+@media(max-width:560px){.mosaic{grid-template-columns:minmax(0,1fr)}.t1,.t4{grid-column:auto}}
+
+.sol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media(max-width:900px){.sol{grid-template-columns:minmax(0,1fr)}}
+.sol div.it{background:#fff;border-radius:6px;overflow:hidden;padding-bottom:26px}
+.sol .art{height:150px;margin-bottom:22px}
+.sol h3{font:600 22px/1.2 var(--head);margin:0 24px 8px}
+.sol p{margin:0 24px;color:var(--ink2);font-size:15.5px}
+.ice{background:var(--ice)}
+
+
+.close{position:relative;background:var(--blue);color:#fff;overflow:hidden}
+.close .in{position:relative;z-index:1;padding-block:clamp(52px,7vw,88px)}
+.close .tx{max-width:560px}
+.close h2{font:600 clamp(28px,3.4vw,44px)/1.08 var(--head);margin:0}
+.close p{margin:12px 0 26px;color:#e3ebfb;font-size:18px}
+.close .btn{background:#fff;color:var(--blue2)}
+.close .btn:hover{background:var(--ice)}
+.close .mail{display:inline-block;margin-left:18px;color:#fff;font-weight:500;overflow-wrap:anywhere}
+.close .wall{position:absolute;top:0;bottom:0;right:0;width:50%}
+.close .wall .tiles{height:100%}
+@media(max-width:900px){.close .wall{display:none}.close .mail{display:block;margin:16px 0 0}}
+
+.about{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px 64px}
+@media(max-width:900px){.about{grid-template-columns:minmax(0,1fr)}}
+.stmt{font:500 clamp(22px,2.5vw,31px)/1.3 var(--head);letter-spacing:-.015em;margin:0 0 36px;max-width:26em}
+.facts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media(max-width:700px){.facts{grid-template-columns:minmax(0,1fr)}}
+.facts li{border-top:2px solid var(--haze);padding-top:16px;font-size:15.5px;color:var(--ink2)}
+.facts b{display:block;font:600 17px/1.3 var(--head);color:var(--ink);margin-bottom:6px}
+
+/* consulta gratuita no topo */
+.hero .cq{max-width:520px;margin:0}
+.hero .cq label{display:block;font:600 15px/1.4 var(--sans);color:var(--ink);margin-bottom:10px}
+.hero .cq .row{display:flex;gap:8px}
+.hero .cq input{flex:1;min-width:0;font:500 18px/1 var(--sans);letter-spacing:.02em;padding:14px 16px;border:1.5px solid var(--haze);border-radius:3px;color:var(--ink);background:#fff;outline:none;transition:border-color .2s,box-shadow .2s}
+.hero .cq input:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(62,104,198,.13)}
+.hero .cq .btn{border:0;cursor:pointer;flex:none}
+.hero .alt{display:inline-block;margin-top:18px;font:600 15px/1 var(--sans);color:var(--blue);text-decoration:none}
+.hero .alt:hover{text-decoration:underline}
+@media(max-width:480px){.hero .cq .row{flex-direction:column}.hero .cq .btn{text-align:center}}
