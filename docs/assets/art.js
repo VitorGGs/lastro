@@ -115,5 +115,5 @@
     el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${t[0]}"/><stop offset="1" stop-color="${t[1]}"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#${id})"/>${k(W, H, t[2], t[3])}</svg>`;
   };
   const artObserver = new ResizeObserver(es => es.forEach(e => (e.target.classList.contains('tiles') ? drawTiles : paint)(e.target)));
-  document.querySelectorAll('.art,.tiles').forEach(el => artObserver.observe(el));
+  document.querySelectorAll('.art:not(.ph),.tiles').forEach(el => artObserver.observe(el));
 }
