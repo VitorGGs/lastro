@@ -127,8 +127,43 @@ def load():
     return arts
 
 
+FOTOS = json.loads((REF / "fotos.json").read_text()) if (REF / "fotos.json").exists() else {}
+
+
+def pos(f):
+    return f' style="object-position:{f["pos"]}"' if f.get("pos") else ""
+
+
+def foto(slug, root, tone="mist", art="lines", grande=False):
+    """Foto do artigo (assets/fotos/, licença livre, créditos em fotos.json); sem foto, cai no desenho antigo."""
+    f = FOTOS.get(slug)
+    if not f:
+        return f'<div class="art" data-art="{art}" data-tone="{tone}"></div>'
+    src = f'{root}assets/fotos/{slug}{"" if grande else "-p"}.jpg'
+    return f'<div class="art ph"><img src="{src}" alt="{html.escape(f["alt"])}" loading="lazy" decoding="async" width="560" height="315"{pos(f)}></div>'
+
+
+def credito(slug):
+    f = FOTOS.get(slug)
+    if not f:
+        return ""
+    fonte = {"stocksnap": "StockSnap", "rawpixel": "rawpixel", "wikimedia": "Wikimedia Commons"}.get(f["fonte"], f["fonte"])
+    quem = f'{html.escape(f["autor"])} / ' if f.get("autor") else ""
+    return f'Foto: <a href="{html.escape(f["pagina"])}" rel="noopener nofollow" target="_blank">{quem}{fonte}</a>, {html.escape(f["licenca"])}'
+
+
+def capa(a):
+    """Foto de abertura do artigo; sem foto, mantém o painel de azulejos."""
+    if a["slug"] not in FOTOS:
+        return f'<div class="wall"><div class="tiles" data-live data-fade="left" data-size="80" data-seed="{len(a["slug"])}"></div></div>'
+    f = FOTOS[a["slug"]]
+    return (f'<figure class="capa"><img src="../assets/fotos/{a["slug"]}.jpg" alt="{html.escape(f["alt"])}" width="1024" height="576" fetchpriority="high"{pos(f)}>'
+            f'<figcaption>{credito(a["slug"])}</figcaption></figure>')
+
+
 def card(a, rel=""):
-    return (f'<a class="card" data-tag="{html.escape(a["tag"])}" href="{rel}{a["slug"]}.html"><div class="art" data-art="{a["art"]}" data-tone="mist"></div>'
+    root = "../" if rel == "" else ""
+    return (f'<a class="card" data-tag="{html.escape(a["tag"])}" href="{rel}{a["slug"]}.html">{foto(a["slug"], root, art=a["art"])}'
             f'<span class="tag">{a["tag"]}</span><h3>{a["title"]}</h3><p>{a["desc"]}</p>'
             f'<span class="meta">{data_br(a["date"])} · {a["min"]} min de leitura</span></a>')
 
@@ -175,11 +210,11 @@ def build_article(a, arts):
     page = head(f'{a["title"]} | Praxe Consultoria', a["desc"], path, "../", ld=ld, og_type="article", image=f'assets/og/{a["slug"]}.jpg', og_title=a["title"], art_meta=am) + header("../", "blog") + f"""
 <main>
 <article>
-<div class="ahd band"><div class="in">
+<div class="ahd band{' comfoto' if a["slug"] in FOTOS else ''}"><div class="in"><div class="tx">
   <nav class="crumb" aria-label="Você está em"><a href="../index.html">Início</a> / <a href="index.html">Análises</a></nav>
   <span class="tag">{a["tag"]}</span><h1>{a["title"]}</h1><p>{a["desc"]}</p>
   <div class="meta">Equipe Praxe · <time datetime="{a["date"]}">{data_br(a["date"])}</time> · {a["min"]} min de leitura</div>
-</div><div class="wall"><div class="tiles" data-live data-fade="left" data-size="80" data-seed="{len(a["slug"])}"></div></div></div>
+</div>{capa(a) if a["slug"] in FOTOS else ''}</div>{'' if a["slug"] in FOTOS else capa(a)}</div>
 <div class="band"><div class="alay">
   <aside class="toc"><b>Neste artigo</b><ol>{sumario}</ol>{f'<b>Base normativa</b><ul class="normas">{normas}</ul>' if normas else ''}</aside>
   <div class="body">{body}{faq}
@@ -198,7 +233,7 @@ def build_blog_index(arts):
     ld = [{"@context": "https://schema.org", "@type": "Blog", "name": "Análises | Praxe Consultoria", "url": URL + "/blog/",
            "publisher": {"@id": URL + "/#org"}, "inLanguage": "pt-BR",
            "blogPost": [{"@type": "BlogPosting", "headline": a["title"], "url": f'{URL}/blog/{a["slug"]}.html', "datePublished": a["date"]} for a in arts]}]
-    tags = sorted({a["tag"] for a in arts}, key=lambda t: -sum(1 for a in arts if a["tag"] == t))
+    tags = sorted({a["tag"] for a in arts}, key=lambda t: (-sum(1 for a in arts if a["tag"] == t), t))
     desc = "Análises técnicas sobre execução, pagamento e equilíbrio econômico-financeiro de contratos administrativos, à luz da Lei 14.133/2021."
     page = head("Análises sobre contratos administrativos | Praxe Consultoria", desc, "blog/", "../", ld=ld) + header("../", "blog") + f"""
 <main>
@@ -223,7 +258,7 @@ def build_home(arts):
     for i, a in enumerate(f):
         tone = "mist" if i == 0 else "ice"
         tiles += f"""      <a class="tile t{i + 1}" href="blog/{a["slug"]}.html">
-        <div class="art" data-art="{a["art"]}" data-tone="{tone}"></div>
+        {foto(a["slug"], "", tone=tone, art=a["art"], grande=i == 0)}
         <div class="tx"><span class="tag">{a.get("tagc", a["tag"])}</span><h3>{a.get("curto", a["title"])}</h3><span class="go">→</span></div>
       </a>
 """
@@ -252,7 +287,7 @@ def build_home(arts):
     <div class="sechd"><div><span class="tag">Análises</span><h2 class="h2">Em destaque</h2></div><a class="more" href="blog/index.html">Ver todas as análises →</a></div>
     <div class="mosaic" id="mosaic">
 {tiles}      <a class="tile t4" href="blog/index.html">
-        <div class="art" data-art="lines" data-tone="blue"></div>
+        {foto("_biblioteca", "", tone="blue", art="lines")}
         <div class="tx"><span class="tag">Biblioteca</span><h3>Todas as análises sobre a Lei 14.133/2021</h3><span class="go">→</span></div>
       </a>
     </div>

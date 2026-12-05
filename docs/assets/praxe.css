@@ -151,3 +151,15 @@ h1,h2,h3{font-family:var(--head);letter-spacing:-.02em}
 .filt button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
 .filt button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 [hidden]{display:none!important}
+/* fotos dos artigos (licença livre, tratadas no tom do site) */
+.art.ph{background:#dfe7f1}
+.art.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.6,.2,1)}
+.card:hover .art.ph img,.tile:hover .art.ph img{transform:scale(1.035)}
+.ahd.comfoto .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.82fr);gap:clamp(36px,5vw,72px);align-items:center}
+.ahd.comfoto h1{max-width:none}
+.capa{margin:0}
+.capa img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:4px;background:#dfe7f1;box-shadow:0 24px 48px -32px rgba(30,47,72,.45)}
+.capa figcaption{font-size:11.5px;color:var(--ink2);margin-top:10px;text-align:right;opacity:.85}
+.capa figcaption a{color:inherit;text-decoration:none}
+.capa figcaption a:hover{text-decoration:underline}
+@media(max-width:960px){.ahd.comfoto .in{grid-template-columns:minmax(0,1fr)}.capa img{aspect-ratio:16/9}}
