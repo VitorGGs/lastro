@@ -13,6 +13,7 @@ URL = "https://praxeconsultoria.com.br"
 EMAIL = "contato@praxeconsultoria.com.br"
 MESES = "jan fev mar abr mai jun jul ago set out nov dez".split()
 GOOGLE_VERIFY = ""  # código da meta google-site-verification do Search Console, se a verificação for por meta tag
+UMAMI_ID = ""  # ID do site no Umami Cloud (cloud.umami.is). Vazio = medidor desligado e nada é carregado.
 BING_VERIFY = ""    # código msvalidate.01 do Bing Webmaster Tools
 AI_BOTS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "CCBot", "Bingbot"]
 LOGO = '<svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="3" fill="#3e68c6"/><path d="M9 23V8h7.2a4.6 4.6 0 0 1 0 9.2H9" fill="none" stroke="#fff" stroke-width="2.4"/></svg>'
@@ -28,6 +29,15 @@ ORG = {"@type": "ProfessionalService", "@id": URL + "/#org", "name": "Praxe Cons
 def data_br(iso):
     a, m, d = iso.split("-")
     return f"{int(d):02d} {MESES[int(m) - 1]} {a}"
+
+
+def medidor():
+    """Medidor de visitas sem cookies (Umami Cloud). Fora do /painel/. Conta cliques para a /consulta/."""
+    if not UMAMI_ID:
+        return ""
+    return (f'<script defer src="https://cloud.umami.is/script.js" data-website-id="{UMAMI_ID}"></script>\n'
+            "<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*=\"consulta\"]');"
+            "if(a&&window.umami)umami.track('clique_consulta',{de:location.pathname})});</script>\n")
 
 
 def head(title, desc, path, root, extra="", ld=None, og_type="website", image="assets/og.png", og_title=None, art_meta=""):
@@ -68,7 +78,7 @@ def head(title, desc, path, root, extra="", ld=None, og_type="website", image="a
 <link rel="alternate" type="application/rss+xml" title="Análises | Praxe Consultoria" href="{URL}/feed.xml">
 {FONTS}
 <link rel="stylesheet" href="{root}assets/praxe.css">
-{extra}{lds}</head>
+{extra}{lds}{medidor()}</head>
 <body>
 """
 
@@ -335,6 +345,7 @@ def build_consulta():
 def build_painel():
     """Painel interno de leads (/painel/): página sem dados, fora do menu, do sitemap e dos buscadores. Os dados só vêm da função praxe-painel com código pessoal."""
     hd = head("Leads da consulta · Praxe", "Uso interno.", "painel/", "../").replace('content="index,follow,max-image-preview:large"', 'content="noindex,nofollow,noarchive"')
+    hd = hd.replace(medidor(), "") if medidor() else hd
     hd = hd.replace("</head>", '<meta name="referrer" content="no-referrer">\n</head>')
     (SITE / "painel").mkdir(exist_ok=True)
     (SITE / "painel" / "index.html").write_text(hd + header("../") + (REF / "painel.html").read_text() + "\n" + footer("../") + "</body>\n</html>\n")
