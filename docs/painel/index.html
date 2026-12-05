@@ -621,8 +621,8 @@ select.cp{cursor:pointer}
   async function carregaP() {
     const r = await chama({ acao: 'prospeccao' });
     const porCnpj = new Map(r.universo.map(u => [u.cnpj, u]));
-    const lista = r.prospectos.map(p => { const u = p.cnpj && porCnpj.get(p.cnpj); if (u) u.tem = true; return { ...p, k: p.id, email: p.email || (u && u.email) || null, telefone: p.telefone || (u && u.telefone) || null, local: u && u.municipio ? u.municipio + '/' + u.uf : null, socios: u ? u.socios : null, fantasia: u ? u.fantasia : null, valor: u ? u.valor : null, potencial: u ? u.potencial : null, orgaos: u ? u.orgaos : null, contratos: u ? u.contratos : null, setor: p.setor || (u && u.setor) || null, porte: u ? u.porte : null }; });
-    for (const u of r.universo) if (!u.tem) lista.push({ id: null, k: 'b' + u.cnpj, cnpj: u.cnpj, empresa: u.empresa, email: u.email, telefone: u.telefone, local: u.municipio ? u.municipio + '/' + u.uf : null, socios: u.socios, fantasia: u.fantasia, setor: u.setor, porte: u.porte, valor: u.valor, potencial: u.potencial, orgaos: u.orgaos, contratos: u.contratos, status: 'a_abordar', toques: [], consultou_em: null });
+    const lista = r.prospectos.map(p => { const u = p.cnpj && porCnpj.get(p.cnpj); if (u) u.tem = true; return { ...p, k: p.id, email: p.email || (u && u.email) || null, telefone: p.telefone || (u && u.telefone) || null, local: u && u.municipio ? u.municipio + '/' + u.uf : null, socios: u ? u.socios : null, fantasia: u ? u.fantasia : null, valor: u ? u.valor : null, potencial: u ? u.potencial : null, orgaos: u ? u.orgaos : null, contratos: u ? u.contratos : null, partes: u ? u.partes : [], setor: p.setor || (u && u.setor) || null, porte: u ? u.porte : null }; });
+    for (const u of r.universo) if (!u.tem) lista.push({ id: null, k: 'b' + u.cnpj, cnpj: u.cnpj, empresa: u.empresa, email: u.email, telefone: u.telefone, local: u.municipio ? u.municipio + '/' + u.uf : null, socios: u.socios, fantasia: u.fantasia, setor: u.setor, porte: u.porte, valor: u.valor, potencial: u.potencial, orgaos: u.orgaos, contratos: u.contratos, partes: u.partes || [], status: 'a_abordar', toques: [], consultou_em: null });
     lista.sort((a, b) => (b.valor ?? -1) - (a.valor ?? -1));
     P = { ...r, prospectos: lista }; desenhaP();
   }
@@ -637,14 +637,16 @@ select.cp{cursor:pointer}
     const T = P.prospectos, LD = T.filter(eLead);
     $('#nvp').textContent = T.length; $('#nvl').textContent = LD.length;
     if (visao === 'leads') return desenhaL(LD, T);
-    const L = T, cont = c => L.reduce((s, p) => s + p.toques.filter(t => t.canal === c).length, 0);
+    // com esfera escolhida, os números de cima e a lista passam a ser só daquela esfera
+    const vEsf = p => !pesf ? p.valor || 0 : (p.partes || []).filter(x => pesf === 'estadual' ? x.esfera !== 'federal' : x.esfera === pesf).reduce((t, x) => t + x.valor, 0);
+    const L = pesf ? T.filter(p => naEsf(p.partes, pesf)) : T, cont = c => L.reduce((s, p) => s + p.toques.filter(t => t.canal === c).length, 0);
     const abord = L.filter(p => p.toques.length), resp = L.filter(p => ['respondeu', 'reuniao_marcada', 'reuniao_feita', 'cliente'].includes(p.status));
     const reun = L.filter(p => ['reuniao_marcada', 'reuniao_feita', 'cliente'].includes(p.status)), cli = L.filter(p => p.status === 'cliente').length;
     const site = L.filter(p => p.consultou_em).length;
-    const comV = L.filter(p => (p.valor || 0) >= 2000), soma = L.reduce((t, p) => t + (p.valor || 0), 0), pot = L.reduce((t, p) => t + (p.potencial || p.valor || 0), 0);
+    const comV = L.filter(p => vEsf(p) >= 2000), soma = L.reduce((t, p) => t + vEsf(p), 0), pot = pesf ? soma : L.reduce((t, p) => t + (p.potencial || p.valor || 0), 0);
     $('#pnums').innerHTML = `
-      <div><b>${L.length.toLocaleString('pt-BR')}</b><span>Empresas no universo</span><small>${comV.length} com estimativa a partir de R$ 2 mil · ${L.filter(p => p.email || p.telefone).length} com e-mail ou telefone</small></div>
-      <div><b>${curto(soma).replace('R$ ', '')}</b><span>Estimativa somada (R$)</span><small>até ${curto(pot)} olhando 5 anos</small></div>
+      <div><b>${L.length.toLocaleString('pt-BR')}</b><span>Empresas no universo${pesf ? ' · ' + esc(nomeEsf(pesf)) : ''}</span><small>${comV.length} com estimativa a partir de R$ 2 mil · ${L.filter(p => p.email || p.telefone).length} com e-mail ou telefone</small></div>
+      <div><b>${curto(soma).replace('R$ ', '')}</b><span>Estimativa somada (R$)</span><small>${pesf ? 'só ' + esc(nomeEsf(pesf).toLowerCase() === 'federal' ? 'o federal' : nomeEsf(pesf)) : 'até ' + curto(pot) + ' olhando 5 anos'}</small></div>
       <div><b>${abord.length}</b><span>Já abordadas</span><small>${cont('email')} e-mails · ${cont('ligacao')} ligações · ${cont('whatsapp')} WhatsApp</small></div>
       <div><b>${resp.length}</b><span>Responderam</span><small>${reun.length} ${reun.length === 1 ? 'reunião' : 'reuniões'} · ${cli} ${cli === 1 ? 'cliente' : 'clientes'}${site ? ' · ' + site + ' fez a consulta no site' : ''}</small></div>`;
     const setores = [...new Set(L.map(p => p.setor).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt'));
@@ -653,7 +655,6 @@ select.cp{cursor:pointer}
     $('#pesfera').innerHTML = opEsf('#pesfera', pesf, ufsP);
     cartoesEsf('#pesferas', pesf);
     // com filtro de esfera, a estimativa mostrada e a de corte passam a ser só a daquela esfera
-    const vEsf = p => !pesf ? p.valor || 0 : (p.partes || []).filter(x => pesf === 'estadual' ? x.esfera !== 'federal' : x.esfera === pesf).reduce((t, x) => t + x.valor, 0);
     const F = L.filter(p => naEsf(p.partes, pesf) && (ppiso < 0 || vEsf(p) >= ppiso) && (!psetor || p.setor === psetor));
     if (pesf) F.sort((a, b) => vEsf(b) - vEsf(a));
     $('#pabas').innerHTML = Object.entries(pgrupos).map(([k, [n, f]]) => `<button data-aba="${k}" class="${k === paba ? 'on' : ''}">${n}<em>${F.filter(f).length}</em></button>`).join('');
