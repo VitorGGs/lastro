@@ -269,6 +269,7 @@ a.go{display:block;text-align:center;text-decoration:none;color:#fff}
   $('#s1').addEventListener('submit', async e => {
     e.preventDefault();
     const d = dig(inp.value); if (!okCnpj(d)) return;
+    window.umami&&umami.track('consulta_cnpj');
     show('s2');
     const lis = [...document.querySelectorAll('#s2 .run li')];
     lis.forEach(l => l.className = '');
@@ -283,6 +284,7 @@ a.go{display:block;text-align:center;text-decoration:none;color:#fff}
     await wait(250);
     $('#s3name').textContent = cur.name;
     show('s3');
+    window.umami&&umami.track('consulta_formulario');
     $('#nome').focus({ preventScroll: true });
   });
 
@@ -308,6 +310,7 @@ a.go{display:block;text-align:center;text-decoration:none;color:#fff}
         declara: true, consentimento: true, origem }) });
       const j = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(j.erro || 'Não foi possível concluir agora. Tente de novo em instantes.');
+      window.umami&&umami.track('consulta_resultado');
       result(j, nome.split(' ')[0], email);
     } catch (err) {
       h.className = 'hint bad'; h.textContent = err.message && !/fetch|network/i.test(err.message) ? err.message : 'Sem conexão com o servidor. Tente de novo em instantes.';
