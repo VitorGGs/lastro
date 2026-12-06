@@ -9,6 +9,7 @@
 // Lista de espera (praxe_leads.espera): quem consultou sem crédito fica guardado; a cada carga (federal ou estado) a função
 // confere de novo e, se o valor passar de R$ 2 mil, o lead volta a "novo" e recebe o e-mail "encontramos valores".
 // A estimativa é a soma do federal (praxe_base) com cada estado (praxe_base_uf); o lead guarda as partes (valor_federal, valores_uf).
+// Reajuste (praxe_reajuste, por raiz do CNPJ): base separada; a partir de CORTE_REAJUSTE vai para a consultoria, abaixo para o kit.
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
@@ -42,6 +43,7 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 const mil = (v: number) => v >= 1000 ? Math.round(v / 1000).toLocaleString("pt-BR") + " mil" : Math.round(v).toLocaleString("pt-BR");
 const sha = async (s: string) => Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)))).map((b) => b.toString(16).padStart(2, "0")).join("");
 const MIN = 2000; // abaixo disso não mostramos valor
+const CORTE_REAJUSTE = 20000; // reajuste estimado a partir disso vai para a consultoria; abaixo, kit (decisão do vitor, 05/12/2026)
 const CONSENT = "Autorizo a Praxe a usar estes dados para enviar o resultado e conteúdos sobre contratos públicos, conforme a Política de Privacidade. Posso cancelar quando quiser.";
 
 // nome do governo de cada estado, como aparece no resultado
@@ -59,15 +61,19 @@ type Uf = { uf: string; nome: string | null; valor: number; orgaos: number; cont
 // chave praxe_config.consulta_estados = "sim" liga os estados no resultado público (o painel interno vê sempre)
 async function estimativa(cnpj: string) {
   const t = TESTE[cnpj];
-  if (t) return calcular(t.fed, t.ufs, true); // CNPJ de teste: dados fictícios, nada lido do banco
-  const [{ data: fed }, { data: ufs }, { data: liga }] = await Promise.all([
+  if (t) return calcular(t.fed, t.ufs, true, t.rj ?? null); // CNPJ de teste: dados fictícios, nada lido do banco
+  const [{ data: fed }, { data: ufs }, { data: liga }, { data: rj }] = await Promise.all([
     db.from("praxe_base").select("*").eq("cnpj", cnpj).maybeSingle(),
     db.from("praxe_base_uf").select("uf,nome,valor,orgaos,contratos,contratos_lista").eq("cnpj", cnpj).order("valor", { ascending: false }),
     db.from("praxe_config").select("valor").eq("chave", "consulta_estados").maybeSingle(),
+    // reajuste de preço não aplicado (base separada, por raiz do CNPJ; ver praxe-garimpeiro scripts/reajuste.py)
+    db.from("praxe_reajuste").select("valor,contratos,encerrados,orgaos").eq("raiz", cnpj.slice(0, 8)).maybeSingle(),
   ]);
-  return calcular(fed, (ufs ?? []) as Uf[], liga?.valor === "sim");
+  return calcular(fed, (ufs ?? []) as Uf[], liga?.valor === "sim", rj as Rj | null);
 }
-function calcular(fed: any, ufs: Uf[], ligaEstados: boolean) {
+type Rj = { valor: number; contratos: number; encerrados: number; orgaos: number };
+function calcular(fed: any, ufs: Uf[], ligaEstados: boolean, rj: Rj | null) {
+  const reajuste = rj && rj.valor >= MIN ? { valor: rj.valor, contratos: rj.contratos, encerrados: rj.encerrados, faixa: rj.valor >= CORTE_REAJUSTE ? "consultoria" : "kit" } : null;
   const est = ligaEstados ? ufs : [];
   const somaUf = est.reduce((s, u) => s + u.valor, 0);
   const valores_uf = est.length ? Object.fromEntries(est.map((u) => [u.uf, u.valor])) : null;
@@ -80,6 +86,7 @@ function calcular(fed: any, ufs: Uf[], ligaEstados: boolean) {
     nome: fed?.nome ?? est[0]?.nome ?? null,
     orgaos: (fed?.orgaos ?? 0) + est.reduce((s, u) => s + u.orgaos, 0),
     contratos: (fed?.contratos ?? 0) + est.reduce((s, u) => s + u.contratos, 0),
+    reajuste,
   };
 }
 
@@ -88,10 +95,11 @@ function calcular(fed: any, ufs: Uf[], ligaEstados: boolean) {
 // Com eles a consulta responde com dados fictícios e não grava lead: sem e-mail, sem aviso de lead novo (ntfy),
 // fora do painel. A página mostra a faixa "Modo de teste".
 const ct = (numero: string, unidade: string, orgao: string) => ({ numero, unidade, orgao, objeto: "" });
-const TESTE: Record<string, { fed: any; ufs: Uf[] }> = {
+const TESTE: Record<string, { fed: any; ufs: Uf[]; rj?: Rj }> = {
   // 1. só federal, acima de R$ 2 mil
   "99999001000159": { fed: { nome: "EMPRESA TESTE 1 SO FEDERAL LTDA", valor: 48300, valor12: 26000, orgaos: 4, contratos: 9,
-    contratos_lista: [ct("12/2024", "Superintendência Regional de Teste", "Ministério de Teste"), ct("3/2025", "Coordenação de Logística de Teste", "Ministério de Teste")] }, ufs: [] },
+    contratos_lista: [ct("12/2024", "Superintendência Regional de Teste", "Ministério de Teste"), ct("3/2025", "Coordenação de Logística de Teste", "Ministério de Teste")] }, ufs: [],
+    rj: { valor: 34800, contratos: 2, encerrados: 1, orgaos: 2 } }, // + reajuste acima do corte (consultoria)
   // 2. só um estado (Minas Gerais), acima de R$ 2 mil
   "99999001000230": { fed: null, ufs: [{ uf: "MG", nome: "EMPRESA TESTE 2 SO ESTADO LTDA", valor: 27600, orgaos: 2, contratos: 5,
     contratos_lista: [ct("9001/2024", "Secretaria de Estado de Teste", "")] }] },
@@ -102,7 +110,8 @@ const TESTE: Record<string, { fed: any; ufs: Uf[] }> = {
       { uf: "MG", nome: null, valor: 9100, orgaos: 1, contratos: 2, contratos_lista: null }] },
   // 4. federal abaixo de R$ 2 mil (tela de valor baixo)
   "99999001000400": { fed: { nome: "EMPRESA TESTE 4 PEQUENA FEDERAL LTDA", valor: 1350, valor12: 700, orgaos: 1, contratos: 2,
-    contratos_lista: [ct("7/2025", "Gerência Executiva de Teste", "Instituto de Teste")] }, ufs: [] },
+    contratos_lista: [ct("7/2025", "Gerência Executiva de Teste", "Instituto de Teste")] }, ufs: [],
+    rj: { valor: 8600, contratos: 1, encerrados: 1, orgaos: 1 } }, // + reajuste abaixo do corte (kit)
   // 5. federal + estado que somados ficam abaixo de R$ 2 mil
   "99999001000582": { fed: { nome: "EMPRESA TESTE 5 PEQUENA FEDERAL E ESTADO LTDA", valor: 600, valor12: 300, orgaos: 1, contratos: 1, contratos_lista: null },
     ufs: [{ uf: "ES", nome: null, valor: 900, orgaos: 1, contratos: 1, contratos_lista: null }] },
@@ -110,6 +119,10 @@ const TESTE: Record<string, { fed: any; ufs: Uf[] }> = {
   "99999001000663": { fed: null, ufs: [] },
   // 7. só estado abaixo de R$ 2 mil: como no real, conta como fora da base (o robô ainda procuraria o federal)
   "99999001000744": { fed: null, ufs: [{ uf: "RS", nome: "EMPRESA TESTE 7 PEQUENA ESTADUAL LTDA", valor: 800, orgaos: 1, contratos: 1, contratos_lista: null }] },
+  // 8. só reajuste, acima do corte (consultoria); sem valor de atraso
+  "99999001000825": { fed: null, ufs: [], rj: { valor: 152000, contratos: 3, encerrados: 2, orgaos: 2 } },
+  // 9. só reajuste, abaixo do corte (kit)
+  "99999001000906": { fed: null, ufs: [], rj: { valor: 6400, contratos: 1, encerrados: 0, orgaos: 1 } },
 };
 
 async function razaoSocial(d: string): Promise<string | null> {
@@ -236,6 +249,8 @@ async function liberar(cnpjs: string[] | null, obs: string) {
 function resposta(e: Awaited<ReturnType<typeof estimativa>>, empresa: string | null, enviado: boolean) {
   const { encontrado, valor } = e;
   const resp: Record<string, unknown> = { empresa, encontrado, enviado, espera: !encontrado };
+  // reajuste: só valor arredondado, contagem de contratos e o caminho (consultoria ou kit); nada de método
+  if (e.reajuste) resp.reajuste = { valor: e.reajuste.valor, contratos: e.reajuste.contratos, encerrados: e.reajuste.encerrados, faixa: e.reajuste.faixa };
   if (encontrado) {
     resp.orgaos = e.orgaos; resp.contratos = e.contratos;
     if (valor! >= MIN) {
@@ -376,6 +391,7 @@ Deno.serve(async (req) => {
   const { data: lead, error } = await db.from("praxe_leads").insert({
     cnpj, empresa, nome, email, cargo: String(b.cargo ?? "").slice(0, 60) || null, telefone: dig(b.telefone).slice(0, 13) || null,
     encontrado, valor, potencial, valor_federal: e.valor_federal, valores_uf: e.valores_uf, espera: !encontrado || (valor ?? 0) < MIN,
+    valor_reajuste: e.reajuste?.valor ?? null, reajuste_faixa: e.reajuste?.faixa ?? null,
     consentimento_texto: CONSENT, declara_representar: true, ip_hash: ipHash,
     user_agent: (req.headers.get("user-agent") ?? "").slice(0, 300), origem,
     status: encontrado ? "novo" : "analise_pendente", proximo_email_em: new Date().toISOString(),
@@ -383,6 +399,6 @@ Deno.serve(async (req) => {
   if (error) return json(o, { erro: "Não foi possível registrar agora. Tente de novo em instantes." }, 500);
 
   const enviado = await enviar(lead as Lead, 1);
-  if (!encontrado) await avisarEquipe(`Consulta fora da base: ${empresa ?? fmtCnpj(cnpj)}`, [`${nome} <${email}>${lead.telefone ? " · " + lead.telefone : ""} consultou ${empresa ?? ""} (${fmtCnpj(cnpj)}).`, "O robô tenta calcular no próximo dia útil (10h). Se não der, chega outro aviso para análise manual. Prazo prometido: 2 dias úteis."]);
+  if (!encontrado) await avisarEquipe(`Consulta fora da base: ${empresa ?? fmtCnpj(cnpj)}`, [`${nome} <${email}>${lead.telefone ? " · " + lead.telefone : ""} consultou ${empresa ?? ""} (${fmtCnpj(cnpj)}).`, ...(e.reajuste ? [`Tem reajuste estimado de R$ ${mil(e.reajuste.valor)} (${e.reajuste.faixa}).`] : []), "O robô tenta calcular no próximo dia útil (10h). Se não der, chega outro aviso para análise manual. Prazo prometido: 2 dias úteis."]);
   return json(o, resposta(e, empresa, enviado));
 });
