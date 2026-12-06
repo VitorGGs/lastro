@@ -145,6 +145,14 @@ select.inp{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns=
 .ctr .lk span{text-decoration:none}
 @media(max-width:520px){.ctr .ln{grid-template-columns:minmax(0,1fr)}.ctr .ln b{white-space:normal}.ctr .ln em{grid-row:auto;grid-column:1;order:3}}
 .res .go{margin-top:14px}
+.rj{border:1px solid var(--rule);border-radius:6px;padding:16px 16px 4px;margin:18px 0 4px}
+.rj .hd{font:600 11.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin-bottom:10px}
+.rj .v{font:600 30px/1 var(--head);color:var(--blue);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.rj .v small{font-size:.5em;color:var(--ink2);font-weight:500;margin-right:4px;letter-spacing:0}
+.rj p{font-size:14.5px;color:var(--ink2);margin:8px 0 0}
+.rj .go{margin-top:12px}
+.rj .go.zap{background:#fff;color:var(--blue);border:1.5px solid var(--blue);box-shadow:none}
+.rj .go.zap:hover{background:var(--ice)}
 .sent{display:flex;gap:10px;align-items:center;font-size:13.5px;color:var(--ink2);margin-top:14px}
 .sent svg{width:16px;height:16px;flex:none}
 
@@ -414,13 +422,29 @@ a.go.zap svg{width:20px;height:20px;flex:none}
     const partes = P.length > 1 ? `<div class="esf"><div class="hd">De onde vem o valor</div>${P.map(p => `<div class="ln"><span><i class="${p.esfera === 'federal' ? 'f' : 'e'}">${p.esfera === 'federal' ? 'Federal' : esc(p.esfera)}</i>${esc(p.nome)}</span><b>R$ ${mil(p.valor)}</b></div>`).join('')}</div>` : '';
     // lista de espera: quem não tem valor agora é avisado por e-mail quando a base crescer
     const aviso = `<div class="espera"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5a5 5 0 0 0-5 5v3.2L3.6 13.5h12.8L15 10.7V7.5a5 5 0 0 0-5-5Z M8 15.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><div><b>Sua consulta ficou guardada.</b><span>A nossa base cresce toda semana, com novos órgãos e estados. Se aparecer valor para esta empresa, avisamos em <b>${esc(email)}</b>.</span></div></div>`;
-    let html;
+    // reajuste de preço não aplicado (base separada): a partir de R$ 20 mil a equipe cuida (consultoria); abaixo, kit para a empresa pedir sozinha
+    const R = x.reajuste && x.reajuste.valor ? x.reajuste : null;
+    const nR = R ? +R.contratos || 1 : 0;
+    const rjCta = R ? (R.faixa === 'consultoria'
+      ? `<a class="go zap" href="${zapLink(quem + ' Fiz a consulta gratuita no site da Praxe e quero recuperar o reajuste dos contratos.')}" target="_blank" rel="noopener" data-umami-event="consulta_reajuste_consultoria">${zapIco}Quero recuperar o reajuste</a>
+        <p class="zapnote">A equipe da Praxe confere cada contrato e conduz o pedido junto ao órgão.</p>`
+      : `<a class="go zap" href="${zapLink(quem + ' Fiz a consulta gratuita no site da Praxe e quero o kit para pedir o reajuste dos contratos.')}" target="_blank" rel="noopener" data-umami-event="consulta_reajuste_kit">${zapIco}Quero o kit para pedir o reajuste</a>
+        <p class="zapnote">Relatório dos contratos, cálculo e modelo do pedido para a empresa protocolar por conta própria.</p>`) : '';
+    const rjTxt = R ? `em possível reajuste de preço não aplicado em ${nR} ${nR > 1 ? 'contratos' : 'contrato'} de serviço da empresa${+R.encerrados > 0 ? (nR > 1 ? ', inclusive contratos já encerrados' : ', já encerrado') : ''}.` : '';
+    const rjBox = R ? `<div class="rj"><div class="hd">Além disso: reajuste de preço</div><div class="v"><small>R$</small>${mil(R.valor)}</div><p>${rjTxt}</p>${rjCta}</div>` : '';
+    const rjNota = '<p class="small">Estimativa preliminar, feita com dados públicos. O valor final depende das regras de reajuste e dos documentos de cada contrato.</p>';
+    let html, conta = x.valor;
     if (x.valor) {
       html = `<div class="big"><small>R$</small><span id="count">0</span> mil</div>
         <p class="cap">em valores a receber identificados ${onde(P)} da empresa.</p>${partes}${kpi}${tabela}
         <a class="go zap" href="${zapLink(quem + ' Fiz a consulta gratuita no site da Praxe e quero resgatar os créditos.')}" target="_blank" rel="noopener" data-umami-event="consulta_whatsapp">${zapIco}Quero resgatar meus créditos</a>
-        <p class="zapnote">Fale direto com a equipe da Praxe pelo WhatsApp. A mensagem já vai pronta.</p>${sent}
+        <p class="zapnote">Fale direto com a equipe da Praxe pelo WhatsApp. A mensagem já vai pronta.</p>${rjBox}${sent}
         <p class="small">Estimativa preliminar, feita com dados públicos. O valor final depende da conferência dos documentos de cada contrato.</p>`;
+    } else if (R) {
+      // sem crédito de pagamento (ou abaixo de R$ 2 mil), mas com reajuste: o reajuste vira o resultado principal
+      conta = R.valor;
+      html = `<div class="big"><small>R$</small><span id="count">0</span> mil</div>
+        <p class="cap">${rjTxt}</p>${rjCta}${aviso.replace('Sua consulta ficou guardada.', 'Atrasos de pagamento: nada relevante por enquanto.').replace('Se aparecer valor para esta empresa', 'Se aparecer crédito de pagamento para esta empresa')}${sent}${rjNota}`;
     } else if (x.encontrado) {
       html = `<div class="big" style="font-size:34px">Valor baixo por enquanto</div>
         <p class="cap">Nos registros analisados, a estimativa ficou abaixo de R$ 2 mil. Uma análise mais ampla dos contratos pode mudar esse quadro.</p>${kpi}${aviso}
@@ -433,10 +457,10 @@ a.go.zap svg{width:20px;height:20px;flex:none}
     }
     $('#s4body').innerHTML = x.teste ? html.replace(/ data-umami-event="[^"]*"/g, '') : html;
     show('s4');
-    if (window.gtag && !x.teste) gtag('event', 'generate_lead', { value: x.valor || 0, currency: 'BRL' });
+    if (window.gtag && !x.teste) gtag('event', 'generate_lead', { value: conta || 0, currency: 'BRL' });
     const c = $('#count');
     if (c) {
-      const end = Math.round(x.valor / 1000), t0 = performance.now();
+      const end = Math.round(conta / 1000), t0 = performance.now();
       const tick = t => { const k = Math.min(1, (t - t0) / 1200), ez = 1 - Math.pow(1 - k, 3); c.textContent = Math.round(end * ez).toLocaleString('pt-BR'); if (k < 1) requestAnimationFrame(tick); };
       requestAnimationFrame(tick);
     }
