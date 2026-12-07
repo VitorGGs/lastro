@@ -87,13 +87,13 @@ def header(root, here=""):
     cur = lambda k: ' aria-current="page"' if here == k else ""
     return f"""<header class="hd band">
   <div class="in">
-    <a class="logo" href="{root}index.html" aria-label="Praxe Consultoria, início">{LOGO}<b>Praxe</b><span>Consultoria</span></a>
+    <a class="logo" href="/" aria-label="Praxe Consultoria, início">{LOGO}<b>Praxe</b><span>Consultoria</span></a>
     <nav aria-label="Principal">
-      <a href="{root}index.html#atuacao">Atuação</a>
-      <a href="{root}blog/index.html"{cur('blog')}>Análises</a>
+      <a href="/#atuacao">Atuação</a>
+      <a href="/blog/"{cur('blog')}>Análises</a>
       <a href="{root}consulta/"{cur('consulta')}>Consulta gratuita</a>
-      <a href="{root}index.html#sobre">Sobre</a>
-      <a class="cta" href="{root}index.html#contato">Fale conosco</a>
+      <a href="/#sobre">Sobre</a>
+      <a class="cta" href="/#contato">Fale conosco</a>
     </nav>
   </div>
 </header>
@@ -105,7 +105,7 @@ def footer(root):
   <div class="in">
     <div class="grid">
       <div><b>Praxe Consultoria</b>Consultoria em contratos administrativos.<br>Brasília, DF</div>
-      <div><b>Navegação</b><a href="{root}index.html#atuacao">Atuação</a><a href="{root}blog/index.html">Análises</a><a href="{root}index.html#sobre">Sobre</a><a href="{root}consulta/">Consulta gratuita</a><a href="{root}privacidade/">Privacidade</a></div>
+      <div><b>Navegação</b><a href="/#atuacao">Atuação</a><a href="/blog/">Análises</a><a href="/#sobre">Sobre</a><a href="{root}consulta/">Consulta gratuita</a><a href="{root}privacidade/">Privacidade</a></div>
       <div><b>Contato</b><a href="mailto:{EMAIL}">{EMAIL}</a></div>
     </div>
     <div class="low"><span>© 2026 Praxe Consultoria</span><span>praxeconsultoria.com.br</span></div>
@@ -211,7 +211,7 @@ def build_article(a, arts):
 <main>
 <article>
 <div class="ahd band{' comfoto' if a["slug"] in FOTOS else ''}"><div class="in"><div class="tx">
-  <nav class="crumb" aria-label="Você está em"><a href="../index.html">Início</a> / <a href="index.html">Análises</a></nav>
+  <nav class="crumb" aria-label="Você está em"><a href="/">Início</a> / <a href="/blog/">Análises</a></nav>
   <span class="tag">{a["tag"]}</span><h1>{a["title"]}</h1><p>{a["desc"]}</p>
   <div class="meta">Equipe Praxe · <time datetime="{a["date"]}">{data_br(a["date"])}</time> · {a["min"]} min de leitura</div>
 </div>{capa(a) if a["slug"] in FOTOS else ''}</div>{'' if a["slug"] in FOTOS else capa(a)}</div>
@@ -223,7 +223,7 @@ def build_article(a, arts):
   </div>
 </div></div>
 </article>
-<section class="band" style="padding-block:0 clamp(56px,7vw,96px)"><div class="in"><div class="sechd"><h2 class="h2">Leia também</h2><a class="more" href="index.html">Todas as análises →</a></div><div class="cards two">{"".join(card(o) for o in outros)}</div></div></section>
+<section class="band" style="padding-block:0 clamp(56px,7vw,96px)"><div class="in"><div class="sechd"><h2 class="h2">Leia também</h2><a class="more" href="/blog/">Todas as análises →</a></div><div class="cards two">{"".join(card(o) for o in outros)}</div></div></section>
 </main>
 """ + footer("../") + "</body>\n</html>\n"
     (SITE / path).write_text(page)
@@ -284,9 +284,9 @@ def build_home(arts):
 
 <section class="sec band" id="analises">
   <div class="in">
-    <div class="sechd"><div><span class="tag">Análises</span><h2 class="h2">Em destaque</h2></div><a class="more" href="blog/index.html">Ver todas as análises →</a></div>
+    <div class="sechd"><div><span class="tag">Análises</span><h2 class="h2">Em destaque</h2></div><a class="more" href="/blog/">Ver todas as análises →</a></div>
     <div class="mosaic" id="mosaic">
-{tiles}      <a class="tile t4" href="blog/index.html">
+{tiles}      <a class="tile t4" href="/blog/">
         {foto("_biblioteca", "", tone="blue", art="lines")}
         <div class="tx"><span class="tag">Biblioteca</span><h3>Todas as análises sobre a Lei 14.133/2021</h3><span class="go">→</span></div>
       </a>
