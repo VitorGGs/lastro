@@ -371,6 +371,7 @@ def build_consulta():
     tpl = (REF / "consulta.html").read_text().replace("{root}", "../")
     desc = "Consulta gratuita e confidencial: verifique se a sua empresa tem valores a receber em contratos com a União e com os governos estaduais."
     (SITE / "consulta").mkdir(exist_ok=True)
+    (SITE / "consulta" / "kit-teste.js").write_text((REF / "kit-teste.js").read_text())  # kit só no modo de teste (CNPJs 99.999.001)
     (SITE / "consulta" / "index.html").write_text(head("Consulta gratuita de valores a receber | Praxe Consultoria", desc, "consulta/", "../") + header("../", "consulta") + tpl + "\n" + footer("../") + "</body>\n</html>\n")
     pv = (REF / "privacidade.html").read_text()
     (SITE / "privacidade").mkdir(exist_ok=True)

@@ -352,7 +352,18 @@ a.go.zap svg{width:20px;height:20px;flex:none}
   });
 
   const mailIco = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3.5h13v9h-13z M1.5 3.5l6.5 5 6.5-5" fill="none" stroke="#5a6a80" stroke-width="1.3"/></svg>';
+  // kit de teste (pré-venda): só nos CNPJs de teste; carrega kit-teste.js na hora e monta oferta, pagamento simulado e entrega
+  // valor do crédito abaixo de R$ 2 mil dos cenários de teste (a função não devolve valor abaixo do mínimo)
+  const TESTE_BAIXO = { '99999001000400': 1350, '99999001000582': 1500 };
   const result = (x, first, email, nome) => {
+    if (x.teste && !window.KitTeste) {
+      const sc = document.createElement('script'); sc.src = 'kit-teste.js?v=1';
+      sc.onload = () => result(x, first, email, nome); sc.onerror = () => { window.KitTeste = null; result(x, first, email, nome); };
+      document.head.appendChild(sc); return;
+    }
+    const KT = x.teste && window.KitTeste ? window.KitTeste : null;
+    const vBaixo = KT ? TESTE_BAIXO[cur.cnpj] : 0;
+    const kitAtraso = KT && vBaixo ? KT.oferta('atraso', vBaixo) : '';
     const name = x.empresa || cur.name;
     $('#s4name').textContent = name;
     const kpi = x.encontrado ? `<div class="kpi"><div><b>${+x.orgaos}</b><span>${x.orgaos > 1 ? 'órgãos contratantes' : 'órgão contratante'}</span></div><div><b>${+x.contratos}</b><span>contratos analisados</span></div></div>` : '';
@@ -377,7 +388,7 @@ a.go.zap svg{width:20px;height:20px;flex:none}
     // reajuste de preço não aplicado (base separada): a partir de R$ 20 mil a equipe cuida (consultoria); abaixo, kit para a empresa pedir sozinha
     const R = x.reajuste && x.reajuste.valor ? x.reajuste : null;
     const nR = R ? +R.contratos || 1 : 0;
-    const rjCta = R ? (R.faixa === 'consultoria'
+    const rjCta = R ? (R.faixa === 'kit' && KT ? KT.oferta('reajuste', R.valor, R.contratos) : R.faixa === 'consultoria'
       ? `<a class="go zap" href="${zapLink(quem + ' Fiz a consulta gratuita no site da Praxe e quero recuperar o reajuste dos contratos.')}" target="_blank" rel="noopener" data-umami-event="consulta_reajuste_consultoria">${zapIco}Quero recuperar o reajuste</a>
         <p class="zapnote">A equipe da Praxe confere cada contrato e conduz o pedido junto ao órgão.</p>`
       : `<a class="go zap" href="${zapLink(quem + ' Fiz a consulta gratuita no site da Praxe e quero o kit para pedir o reajuste dos contratos.')}" target="_blank" rel="noopener" data-umami-event="consulta_reajuste_kit">${zapIco}Quero o kit para pedir o reajuste</a>
@@ -396,11 +407,11 @@ a.go.zap svg{width:20px;height:20px;flex:none}
       // sem crédito de pagamento (ou abaixo de R$ 2 mil), mas com reajuste: o reajuste vira o resultado principal
       conta = R.valor;
       html = `<div class="big"><small>R$</small><span id="count">0</span> mil</div>
-        <p class="cap">${rjTxt}</p>${rjCta}${aviso.replace('Sua consulta ficou guardada.', 'Atrasos de pagamento: nada relevante por enquanto.').replace('Se aparecer valor para esta empresa', 'Se aparecer crédito de pagamento para esta empresa')}${sent}${rjNota}`;
+        <p class="cap">${rjTxt}</p>${rjCta}${x.baixo && kitAtraso ? '<p class="cap" style="margin:22px 0 10px">E também um crédito pequeno em pagamentos, que a empresa pode pedir sozinha:</p>' + kitAtraso : ''}${aviso.replace('Sua consulta ficou guardada.', 'Atrasos de pagamento: nada relevante por enquanto.').replace('Se aparecer valor para esta empresa', 'Se aparecer crédito de pagamento para esta empresa')}${sent}${rjNota}`;
     } else if (x.encontrado) {
       html = `<div class="big" style="font-size:34px">Valor baixo por enquanto</div>
-        <p class="cap">Nos registros analisados, a estimativa ficou abaixo de R$ 2 mil. Uma análise mais ampla dos contratos pode mudar esse quadro.</p>${kpi}${aviso}
-        <a class="go zap" href="${zapLink(quem + ' Fiz a consulta gratuita no site da Praxe e quero a análise completa dos contratos.')}" target="_blank" rel="noopener" data-umami-event="consulta_whatsapp">${zapIco}Pedir a análise completa</a>${sent}`;
+        <p class="cap">Nos registros analisados, a estimativa ficou abaixo de R$ 2 mil. Uma análise mais ampla dos contratos pode mudar esse quadro.</p>${kpi}${kitAtraso || aviso}
+        ${kitAtraso ? `<p class="zapnote">Prefere uma análise completa? <a href="${zapLink(quem + ' Fiz a consulta gratuita no site da Praxe e quero a análise completa dos contratos.')}" target="_blank" rel="noopener">Falar com a equipe</a></p>` : `<a class="go zap" href="${zapLink(quem + ' Fiz a consulta gratuita no site da Praxe e quero a análise completa dos contratos.')}" target="_blank" rel="noopener" data-umami-event="consulta_whatsapp">${zapIco}Pedir a análise completa</a>`}${sent}`;
     } else {
       html = `<div class="big" style="font-size:34px">Ainda não encontramos valores</div>
         <p class="cap">Por enquanto, a nossa base não tem valores a receber para esta empresa nos contratos federais e estaduais já analisados.</p>${aviso}
@@ -408,6 +419,7 @@ a.go.zap svg{width:20px;height:20px;flex:none}
         <a class="go" href="{root}blog/index.html">Ler as análises</a>`;
     }
     $('#s4body').innerHTML = x.teste ? html.replace(/ data-umami-event="[^"]*"/g, '') : html;
+    if (KT) KT.ligar({ empresa: name, cnpj: fmtCnpj(cur.cnpj), email });
     show('s4');
     if (window.gtag && !x.teste) gtag('event', 'generate_lead', { value: conta || 0, currency: 'BRL' });
     const c = $('#count');
