@@ -1,0 +1,788 @@
+<!-- Painel interno de leads da consulta gratuita. Sem dados: tudo vem da função praxe-painel (Supabase) depois do código pessoal.
+     build.py envolve com o cabeçalho e o rodapé do site e marca noindex. Fica fora do menu e do sitemap. -->
+<style>
+:root{--ok:#2f7a5b;--warn:#b07a1c;--bad:#c2563d}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}
+.pn{background:var(--ice);min-height:70vh}
+.wrap{max-width:1240px;margin:0 auto;padding-bottom:72px}
+
+/* entrada */
+.porta{position:relative;overflow:hidden;background:var(--ice);min-height:calc(100dvh - 72px);display:grid;place-items:center;padding:32px var(--gr) 32px var(--gl)}
+.porta .wall{position:absolute;inset:0 0 0 auto;width:46%}
+.porta .wall .tiles{height:100%}
+.porta form{position:relative;z-index:1;width:min(430px,100%);background:#fff;border:1px solid var(--rule);border-radius:8px;box-shadow:0 30px 60px -36px rgba(30,47,72,.35);padding:34px 32px 28px}
+.porta h1{font:600 28px/1.15 var(--head);margin:8px 0 6px;letter-spacing:-.02em}
+.porta p{margin:0 0 22px;color:var(--ink2);font-size:15.5px}
+.porta label{display:block;font:600 13.5px/1.2 var(--sans);margin-bottom:7px}
+.porta input{width:100%;font:500 17px/1 var(--sans);padding:14px;border:1.5px solid var(--haze);border-radius:5px;background:#fff;outline:none;transition:border-color .2s,box-shadow .2s}
+.porta input:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(62,104,198,.13)}
+.porta button{margin-top:16px;width:100%;border:0;border-radius:3px;background:var(--blue);color:#fff;font:600 16px/1 var(--sans);padding:16px;cursor:pointer;transition:background .2s}
+.porta button:hover{background:var(--blue2)}
+.porta button:disabled{opacity:.6;cursor:wait}
+.porta .err{min-height:20px;margin-top:10px;font-size:13.5px;color:var(--bad)}
+@media(max-width:900px){.porta .wall{width:100%;opacity:.3}}
+
+/* topo */
+.topo{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;padding:clamp(28px,4vw,48px) 0 26px}
+.topo h1{font:600 clamp(30px,3.6vw,44px)/1.06 var(--head);margin:8px 0 0;letter-spacing:-.03em}
+.topo h1 i{font-style:normal;color:var(--blue)}
+.topo .sub{font-size:14px;color:var(--ink2);margin-top:10px}
+.topo .acoes{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--ink2)}
+.topo .acoes #quem{margin-right:6px;text-transform:capitalize}
+.lnk{background:#fff;border:1px solid var(--haze);border-radius:3px;padding:9px 13px;font:600 13.5px/1 var(--sans);cursor:pointer;color:var(--ink);text-decoration:none;transition:border-color .2s,color .2s}
+.lnk:hover{border-color:var(--blue);color:var(--blue)}
+.pulso{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:8px;box-shadow:0 0 0 4px rgba(47,122,91,.15)}
+.pulso.off{background:var(--bad);box-shadow:0 0 0 4px rgba(194,86,61,.15)}
+
+/* números */
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.nums div{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:22px 22px 20px}
+.nums b{display:block;font:600 40px/1 var(--head);letter-spacing:-.03em;color:var(--blue)}
+.nums span{display:block;font:600 15px/1.3 var(--head);margin-top:12px}
+.nums small{display:block;font-size:13.5px;color:var(--ink2);margin-top:3px}
+
+/* máquinas */
+.maq{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px;font-size:14.5px}
+.maq div{background:var(--mist);border-radius:8px;padding:16px 20px}
+.maq h3{font:600 13px/1.2 var(--sans);color:var(--blue);margin:0 0 8px;letter-spacing:.01em}
+.maq p{margin:0;line-height:1.4;font-weight:500}
+.maq p small{display:block;color:var(--ink2);font-size:13px;font-weight:400;margin-top:3px}
+.maq a{color:var(--blue)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;background:var(--steel);vertical-align:1px}
+.dot.ok{background:var(--ok)}.dot.bad{background:var(--bad)}.dot.warn{background:var(--warn)}
+
+/* filtros */
+.barra{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:30px 0 14px}
+.abas{display:flex;flex-wrap:wrap;gap:6px}
+.abas button{background:#fff;border:1px solid var(--haze);border-radius:999px;padding:9px 15px;font:500 14px/1 var(--sans);cursor:pointer;white-space:nowrap;transition:border-color .2s}
+.abas button:hover{border-color:var(--blue)}
+.abas button em{font-style:normal;font-weight:600;color:var(--steel);margin-left:6px;font-variant-numeric:tabular-nums}
+.abas button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.abas button.on em{color:#cfdcf5}
+.busca{flex:1;min-width:200px;border:1.5px solid var(--haze);border-radius:5px;background:#fff;padding:10px 14px;font:400 15px/1 var(--sans);outline:none;transition:border-color .2s,box-shadow .2s}
+.busca:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(62,104,198,.13)}
+.chk{font-size:13.5px;color:var(--ink2);display:flex;gap:6px;align-items:center;cursor:pointer;white-space:nowrap}
+
+/* lista */
+.livro{background:#fff;border:1px solid var(--rule);border-radius:8px;overflow:hidden;box-shadow:0 30px 60px -44px rgba(30,47,72,.3)}
+.cab,.reg>.lin{display:grid;grid-template-columns:78px minmax(0,2.1fr) minmax(0,1.8fr) 150px 150px 172px;gap:0 18px;align-items:start;padding:0 22px}
+.cab{font:600 13px/1 var(--sans);color:var(--ink2);padding-top:16px;padding-bottom:14px;border-bottom:1px solid var(--rule);background:#f8fafd}
+.cab .r{text-align:right}
+.reg{border-bottom:1px solid var(--rule)}
+.reg:last-child{border-bottom:0}
+.reg>.lin{padding-top:17px;padding-bottom:17px;cursor:pointer;transition:background .15s}
+.reg>.lin:hover{background:#f8fafd}
+.reg.novo>.lin{box-shadow:inset 4px 0 0 var(--blue)}
+.reg.teste{opacity:.6}
+.dt{font:600 14.5px/1.35 var(--sans);font-variant-numeric:tabular-nums}
+.dt small{display:block;color:var(--ink2);font-weight:400;font-size:13px}
+.emp b{display:block;font:600 16.5px/1.3 var(--head);letter-spacing:-.01em}
+.emp span{font-size:13.5px;line-height:1.45;color:var(--ink2);font-variant-numeric:tabular-nums}
+.tagn{display:inline-block;font:600 11.5px/1 var(--sans);color:#fff;background:var(--blue);border-radius:999px;padding:4px 8px;margin-left:8px;vertical-align:2px;letter-spacing:0}
+.tagt{background:var(--steel)}
+.ctt{font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+.ctt span{display:block;font-size:13.5px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.val{text-align:right;font:600 18px/1.2 var(--head);letter-spacing:-.02em;color:var(--blue)}
+.val small{display:block;font:400 13px/1.4 var(--sans);color:var(--ink2);letter-spacing:0}
+.val.vazio{color:var(--ink2);font:400 14px/1.4 var(--sans)}
+.org{font-size:14.5px;line-height:1.35}
+.org small{display:block;color:var(--ink2);font-size:13px}
+.sit select{width:100%;appearance:none;-webkit-appearance:none;border:1px solid transparent;border-radius:999px;padding:8px 28px 8px 14px;font:600 13.5px/1.2 var(--sans);cursor:pointer;background:var(--ice) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%231e2f48' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 12px center}
+.sit select:hover{border-color:var(--haze)}
+.sit select[data-s=novo]{background-color:#e4ecfb;color:var(--blue2)}
+.sit select[data-s=analise_pendente]{background-color:#fbf1dc;color:#8a5d10}
+.sit select[data-s=analise_manual]{background-color:#fbe6e0;color:#a8442c}
+.sit select[data-s=agendado],.sit select[data-s=cliente]{background-color:#e0f1e8;color:#256a4c}
+.sit select[data-s=descartado]{color:var(--ink2)}
+.sit small{display:block;font-size:12.5px;color:var(--ink2);margin:6px 0 0 14px}
+
+/* ficha aberta */
+.fic{display:none;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;padding:6px 22px 24px 118px;background:#f8fafd}
+.reg.ab .fic{display:grid}
+.reg.ab>.lin{background:#f8fafd}
+.fic h4{font:600 13px/1 var(--sans);color:var(--blue);margin:0 0 10px}
+.fic dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 16px;font-size:14.5px}
+.fic dt{color:var(--ink2)}.fic dd{margin:0;overflow-wrap:anywhere}
+.fic .bts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.fic textarea{width:100%;min-height:92px;border:1.5px solid var(--haze);border-radius:5px;background:#fff;padding:11px 13px;font:400 15px/1.45 var(--sans);resize:vertical;outline:none}
+.fic textarea:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(62,104,198,.13)}
+.fic .salvo{font-size:12.5px;color:var(--ink2);margin-top:6px;min-height:14px}
+
+/* troca de visão */
+.visao{display:flex;gap:28px;border-bottom:1px solid var(--haze);margin-bottom:24px}
+.visao button{background:none;border:0;border-bottom:3px solid transparent;padding:0 0 12px;margin-bottom:-1px;font:600 17px/1 var(--head);color:var(--ink2);cursor:pointer;letter-spacing:-.01em}
+.visao button em{font:600 13px/1 var(--sans);font-style:normal;color:var(--steel);margin-left:7px}
+.visao button.on{color:var(--ink);border-bottom-color:var(--blue)}
+.visao button:hover{color:var(--ink)}
+@media(max-width:520px){.visao{gap:16px}.visao button{font-size:15px;white-space:nowrap}.visao button em{margin-left:4px}}
+
+/* prospecção */
+.pcab,.preg>.lin{grid-template-columns:minmax(0,2.2fr) 140px minmax(0,1.5fr) minmax(0,1.4fr) minmax(0,1.1fr) 178px}
+.toq{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.toq i{font:600 13px/1 var(--sans);font-style:normal;background:var(--ice);border-radius:999px;padding:6px 10px;white-space:nowrap}
+.toq i.z{color:var(--steel);font-weight:500}
+.toq+small,.prox small{display:block;color:var(--ink2);font-size:13px;margin-top:6px}
+.prox{font-size:14.5px;line-height:1.35}
+.prox b{font-weight:600}
+.prox.venc b{color:var(--bad)}
+.prox.hoje b{color:var(--warn)}
+.sit select[data-s=a_abordar]{color:var(--ink)}
+.sit select[data-s=abordado]{background-color:#e4ecfb;color:var(--blue2)}
+.sit select[data-s=respondeu]{background-color:#fbf1dc;color:#8a5d10}
+.sit select[data-s=reuniao_marcada],.sit select[data-s=reuniao_feita]{background-color:#e0f1e8;color:#256a4c}
+.sit select[data-s=sem_interesse],.sit select[data-s=nao_contatar]{color:var(--ink2)}
+.selo{display:inline-block;font:600 12px/1 var(--sans);color:#256a4c;background:#e0f1e8;border-radius:999px;padding:5px 9px;margin-top:7px}
+.preg .fic{padding-left:22px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.reg-novo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:8px;padding:12px}
+.reg-novo .cn{display:flex;gap:4px;background:var(--ice);border-radius:999px;padding:3px}
+.reg-novo .cn button{border:0;background:none;border-radius:999px;padding:8px 13px;font:600 13.5px/1 var(--sans);cursor:pointer;color:var(--ink2)}
+.reg-novo .cn button.on{background:var(--blue);color:#fff}
+.cp{border:1.5px solid var(--haze);border-radius:5px;background:#fff;padding:9px 11px;font:400 14.5px/1.2 var(--sans);outline:none;min-width:0}
+.cp:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(62,104,198,.13)}
+.reg-novo .cp.obs{flex:1;min-width:160px}
+.bt{border:0;border-radius:3px;background:var(--blue);color:#fff;font:600 14px/1 var(--sans);padding:11px 16px;cursor:pointer;transition:background .2s;white-space:nowrap}
+.bt:hover{background:var(--blue2)}
+.hist{list-style:none;margin:14px 0 0;padding:0}
+.hist li{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-top:1px solid var(--rule);font-size:14.5px;align-items:baseline}
+.hist li time{color:var(--ink2);font-size:13.5px}
+.hist li small{display:block;color:var(--ink2);font-size:13px}
+.hist li button{border:0;background:none;color:var(--steel);font-size:12.5px;cursor:pointer;padding:0}
+.hist li button:hover{color:var(--bad)}
+.hist .nada{display:block;color:var(--ink2);font-size:14px;padding:12px 0 0;border:0}
+.edit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.edit label{display:block;font:600 12.5px/1.2 var(--sans);color:var(--ink2)}
+.edit label .cp{display:block;width:100%;margin-top:5px;color:var(--ink)}
+.edit .larga{grid-column:1/-1}
+.caixa{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:20px 22px;margin-bottom:14px}
+.caixa h3{font:600 18px/1.2 var(--head);margin:0 0 4px;letter-spacing:-.01em}
+.caixa p{margin:0 0 14px;color:var(--ink2);font-size:14.5px}
+.caixa textarea.cp{width:100%;min-height:130px;font-size:13.5px;resize:vertical}
+.caixa .pe{display:flex;gap:8px;margin-top:14px;align-items:center;flex-wrap:wrap}
+.caixa .pe span{font-size:13.5px;color:var(--bad)}
+
+.est{text-align:right}
+.pval{text-align:right;font:600 17px/1.2 var(--head);letter-spacing:-.02em;color:var(--blue)}
+.pval small{display:block;font:400 13px/1.4 var(--sans);color:var(--ink2);letter-spacing:0}
+.pval.z{color:var(--ink2);font:400 14px/1.4 var(--sans)}
+.mais{display:block;width:100%;border:0;border-top:1px solid var(--rule);background:#f8fafd;padding:16px;font:600 14.5px/1 var(--sans);color:var(--blue);cursor:pointer}
+.mais:hover{background:var(--ice)}
+select.cp{cursor:pointer}
+.vazio-livro{padding:64px 24px;text-align:center;color:var(--ink2)}
+.vazio-livro b{display:block;font:600 24px/1.2 var(--head);color:var(--ink);margin-bottom:8px;letter-spacing:-.02em}
+.rod{font-size:13px;color:var(--ink2);padding-top:16px}
+.aviso{background:#fbf1dc;border-radius:8px;padding:13px 18px;margin-top:16px;font-size:14.5px;color:#6d4a0c}
+.esferas{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:16px}
+.esferas .tit{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:600 13px/1.2 var(--sans);color:var(--blue);margin:6px 0 2px}
+.esferas .tit small{font-weight:400;color:var(--ink2)}
+.esferas button{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:11px 13px 10px;text-align:left;cursor:pointer;transition:border-color .2s,box-shadow .2s;min-width:0}
+.esferas button:hover{border-color:var(--blue)}
+.esferas button.on{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);background:#f4f7fd}
+.esferas button.fed{background:var(--blue);border-color:var(--blue);color:#fff}
+.esferas button.fed span,.esferas button.fed small{color:#d6e2f8}
+.esferas button.fed.on{box-shadow:0 0 0 3px rgba(62,104,198,.3)}
+.esferas button span{display:block;font:600 12px/1.2 var(--sans);color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.esferas button b{display:block;font:600 19px/1.15 var(--head);letter-spacing:-.02em;margin-top:5px}
+.esferas button small{display:block;font-size:12px;color:var(--ink2);margin-top:2px}
+.pts{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 6px;margin-top:6px}
+.pts i{font:600 11.5px/1 var(--sans);font-style:normal;border-radius:3px;padding:4px 6px;white-space:nowrap;font-variant-numeric:tabular-nums;background:var(--mist);color:var(--blue2)}
+.pts i.f{background:var(--blue);color:#fff}
+.pts i em{font-style:normal;font-weight:500;margin-left:5px;opacity:.85}
+.val .viu{display:block;font:400 12px/1.3 var(--sans);color:var(--ink2);margin-top:4px;letter-spacing:0}
+@media(max-width:1020px){.pts{justify-content:flex-start}}
+.selo.esp{background:#fbf1dc;color:#8a5d10}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:5px;padding:12px 18px;font-size:14.5px;z-index:30;max-width:90vw}
+
+@media(max-width:1020px){
+  .nums,.maq{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cab{display:none}
+  .reg>.lin{grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;padding:16px 18px}
+  .reg>.lin .dt{grid-column:1/-1;display:flex;gap:8px;align-items:baseline}
+  .reg>.lin .dt small{display:inline}
+  .reg>.lin .ctt{grid-column:1/-1}.reg>.lin .org{grid-column:1/-1}.reg>.lin .sit{grid-column:1/-1}
+  .reg>.lin .val{grid-row:2;grid-column:2}
+  .fic,.preg .fic{grid-template-columns:minmax(0,1fr);padding:6px 18px 22px}
+  .preg>.lin{grid-template-columns:minmax(0,1fr)}
+  .preg>.lin>*{grid-column:1/-1!important;grid-row:auto!important}
+  .pval{text-align:left}
+  .edit{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:560px){
+  .nums,.maq{gap:10px}.nums div{padding:16px}.nums b{font-size:30px}.maq div{padding:14px 16px}
+  .abas{width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}.abas button{flex:none}
+}
+</style>
+<div class="porta" id="porta" hidden>
+  <div class="wall"><div class="tiles" data-live data-palette="soft" data-fade="left" data-size="76" data-seed="11"></div></div>
+  <form id="fporta" autocomplete="off">
+    <span class="tag">Uso interno</span>
+    <h1>Leads e prospecção</h1>
+    <p>Uso interno da Praxe. Digite o seu código pessoal de acesso.</p>
+    <label for="cod">Código</label>
+    <input id="cod" type="password" inputmode="text" autocapitalize="off" spellcheck="false" placeholder="praxe-…" required>
+    <button id="bporta">Abrir</button>
+    <div class="err" id="eporta" role="alert"></div>
+  </form>
+</div>
+
+<div class="pn band" id="app" hidden><div class="wrap">
+  <header class="topo">
+    <div>
+      <span class="tag">Uso interno</span>
+      <h1>Leads e <i>prospecção</i></h1>
+      <div class="sub"><span class="pulso" id="pulso"></span><span id="quando">carregando…</span></div>
+    </div>
+    <div class="acoes">
+      <span id="quem"></span>
+      <button class="lnk" id="bavisos" hidden>Avisar neste navegador</button>
+      <button class="lnk" id="bcsv">Baixar planilha</button>
+      <button class="lnk" id="bsair">Sair</button>
+    </div>
+  </header>
+
+  <nav class="visao" id="visao">
+    <button data-v="consulta" class="on">Consulta gratuita<em id="nvc"></em></button>
+    <button data-v="prosp">Prospecção<em id="nvp"></em></button>
+    <button data-v="leads">Leads<em id="nvl"></em></button>
+  </nav>
+
+  <div id="vconsulta">
+  <section class="nums" id="nums"></section>
+  <section class="maq" id="maq"></section>
+  <section class="esferas" id="esferas"></section>
+  <div id="alerta"></div>
+
+  <div class="barra">
+    <div class="abas" id="abas"></div>
+    <input class="busca" id="busca" type="search" placeholder="Buscar empresa, pessoa, e-mail ou CNPJ">
+    <select class="cp" id="esfera" aria-label="Federal ou estado"></select>
+  </div>
+
+  <section class="livro">
+    <div class="cab"><span>Entrada</span><span>Empresa</span><span>Contato</span><span class="r">Estimativa</span><span>Base</span><span>Situação</span></div>
+    <div id="regs"></div>
+  </section>
+  <div class="rod" id="rod"></div>
+  </div>
+
+  <div id="vprosp" hidden>
+    <section class="nums" id="pnums"></section>
+    <section class="esferas" id="pesferas"></section>
+    <div class="barra">
+      <div class="abas" id="pabas"></div>
+      <input class="busca" id="pbusca" type="search" placeholder="Buscar empresa, cidade, e-mail ou CNPJ">
+      <select class="cp" id="ppiso" aria-label="Estimativa mínima"><option value="-1">Qualquer estimativa</option><option value="2000">A partir de R$ 2 mil</option><option value="20000">A partir de R$ 20 mil</option><option value="50000">A partir de R$ 50 mil</option><option value="100000">A partir de R$ 100 mil</option></select>
+      <select class="cp" id="pesfera" aria-label="Federal ou estado"></select>
+      <select class="cp" id="psetor" aria-label="Setor"></select>
+      <button class="lnk" id="bnova">Adicionar empresa</button>
+      <button class="lnk" id="bcola">Colar lista</button>
+    </div>
+    <div id="pform"></div>
+    <section class="livro">
+      <div class="cab pcab"><span>Empresa</span><span class="r">Estimativa</span><span>Contato</span><span>Contatos feitos</span><span>Próximo passo</span><span>Situação</span></div>
+      <div id="pregs"></div>
+    </section>
+    <div class="rod" id="prod"></div>
+  </div>
+</div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(() => {
+  const API = 'https://tfvukhqkebdulwizhanv.supabase.co/functions/v1/praxe-painel';
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const TZ = 'America/Sao_Paulo';
+  const SIT = { novo: 'Novo', analise_pendente: 'Na fila do robô', analise_manual: 'Análise à mão', agendado: 'Conversa agendada', cliente: 'Virou cliente', descartado: 'Descartado' };
+  const ETAPAS = 5;
+  let codigo = localStorage.getItem('praxe_painel_cod') || '';
+  let D = null, aba = 'todos', termo = '', esf = '', verTestes = false, abertos = new Set(), timer = null, ultimaOk = 0;
+  let vistoAte = localStorage.getItem('praxe_painel_visto') || '';   // leads depois disso aparecem como "novo"
+  let conhecidos = null;                                              // ids já vistos nesta sessão (para o aviso do navegador)
+
+  const cnpj = d => d.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, '$1.$2.$3/$4-$5');
+  const reais = v => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
+  const curto = v => v >= 1e6 ? 'R$ ' + (v / 1e6).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' mi' : v >= 1000 ? 'R$ ' + Math.round(v / 1000).toLocaleString('pt-BR') + ' mil' : reais(v);
+  // federal x estados: cada lead e cada empresa do universo traz "partes" [{esfera:'federal'|UF, valor}]
+  const UF = { AC: 'Acre', AL: 'Alagoas', AM: 'Amazonas', AP: 'Amapá', BA: 'Bahia', CE: 'Ceará', DF: 'Distrito Federal', ES: 'Espírito Santo', GO: 'Goiás', MA: 'Maranhão', MG: 'Minas Gerais', MS: 'Mato Grosso do Sul', MT: 'Mato Grosso', PA: 'Pará', PB: 'Paraíba', PE: 'Pernambuco', PI: 'Piauí', PR: 'Paraná', RJ: 'Rio de Janeiro', RN: 'Rio Grande do Norte', RO: 'Rondônia', RR: 'Roraima', RS: 'Rio Grande do Sul', SC: 'Santa Catarina', SE: 'Sergipe', SP: 'São Paulo', TO: 'Tocantins' };
+  const nomeEsf = e => e === 'federal' ? 'Federal' : e === 'estadual' ? 'Estaduais' : UF[e] || e;
+  const ptsHtml = ps => ps && ps.length ? `<div class="pts">${ps.map(x => `<i class="${x.esfera === 'federal' ? 'f' : ''}" title="${esc(nomeEsf(x.esfera))}">${x.esfera === 'federal' ? 'Federal' : x.esfera}<em>${curto(x.valor).replace('R$ ', '')}</em></i>`).join('')}</div>` : '';
+  const naEsf = (ps, f) => !f || (ps || []).some(x => f === 'estadual' ? x.esfera !== 'federal' : x.esfera === f);
+  const opEsf = (sel, atual, extras) => '<option value="">Federal e estados</option><option value="federal"' + (atual === 'federal' ? ' selected' : '') + '>Só federal</option><option value="estadual"' + (atual === 'estadual' ? ' selected' : '') + '>Só estaduais</option>'
+    + extras.map(u => `<option value="${u}"${u === atual ? ' selected' : ''}>${esc(UF[u] || u)}</option>`).join('');
+  // cartões da base por esfera (federal primeiro, depois estados pelo valor); clique filtra a lista
+  function cartoesEsf(alvo, atual) {
+    const E = (D && D.base.esferas) || [];
+    if (!E.length) { $(alvo).innerHTML = ''; return; }
+    const est = E.filter(e => e.esfera !== 'federal'), soma = est.reduce((t, e) => t + +e.soma, 0), n2 = est.reduce((t, e) => t + e.com_valor, 0);
+    $(alvo).innerHTML = `<div class="tit"><span>Base da consulta por esfera</span><small>${est.length} ${est.length === 1 ? 'estado' : 'estados'} · ${curto(soma)} e ${n2.toLocaleString('pt-BR')} empresas com R$ 2 mil ou mais nos estados · clique para filtrar</small></div>`
+      + E.map(e => `<button data-esf="${e.esfera}" class="${e.esfera === 'federal' ? 'fed' : ''}${atual === e.esfera ? ' on' : ''}" title="${esc(nomeEsf(e.esfera))}"><span>${e.esfera === 'federal' ? 'Federal (União)' : esc(e.esfera + ' · ' + (UF[e.esfera] || ''))}</span><b>${curto(+e.soma)}</b><small>${e.com_valor.toLocaleString('pt-BR')} com R$ 2 mil ou mais</small></button>`).join('');
+  }
+  const dia = iso => new Date(iso).toLocaleDateString('pt-BR', { timeZone: TZ, day: '2-digit', month: '2-digit' });
+  const hora = iso => new Date(iso).toLocaleTimeString('pt-BR', { timeZone: TZ, hour: '2-digit', minute: '2-digit' });
+  const diaHora = iso => dia(iso) + ' às ' + hora(iso);
+  const chaveDia = d => new Date(d).toLocaleDateString('en-CA', { timeZone: TZ });
+  function quandoRel(iso) {
+    const h = chaveDia(Date.now()), k = chaveDia(iso), ontem = chaveDia(Date.now() - 864e5);
+    return k === h ? 'hoje' : k === ontem ? 'ontem' : dia(iso);
+  }
+  function fone(t) { const d = t.replace(/\D/g, ''); return d.length >= 10 ? `(${d.slice(-11, -9) || d.slice(0, 2)}) ${d.slice(-9, -4)}-${d.slice(-4)}` : t; }
+  function toast(m) { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 3200); }
+
+  async function chama(corpo) {
+    const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ codigo, ...corpo }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { const e = new Error(j.erro || 'Falha na consulta.'); e.status = r.status; throw e; }
+    return j;
+  }
+
+  // ---------- entrada ----------
+  function porta(msg) {
+    clearInterval(timer); $('#app').hidden = true; $('#porta').hidden = false; $('#eporta').textContent = msg || ''; $('#cod').value = ''; $('#cod').focus();
+  }
+  $('#fporta').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    codigo = $('#cod').value.trim(); $('#bporta').disabled = true; $('#eporta').textContent = '';
+    try { await carrega(true); localStorage.setItem('praxe_painel_cod', codigo); }
+    catch (e) { $('#eporta').textContent = e.status === 401 ? 'Código não reconhecido.' : 'Não consegui falar com o servidor. Tente de novo.'; }
+    $('#bporta').disabled = false;
+  });
+  $('#bsair').onclick = () => { localStorage.removeItem('praxe_painel_cod'); codigo = ''; D = null; porta(); };
+
+  // ---------- dados ----------
+  async function carrega(primeira) {
+    const j = await chama({ acao: 'listar' });
+    j.leads = j.leads.filter(l => !l.teste);   // registros de teste nunca aparecem no painel
+    const reaisIds = j.leads.filter(l => !l.teste).map(l => l.id);
+    if (conhecidos) {
+      const novos = j.leads.filter(l => !l.teste && !conhecidos.has(l.id));
+      if (novos.length) avisa(novos);
+    }
+    conhecidos = new Set(reaisIds);
+    D = j; ultimaOk = Date.now();
+    $('#porta').hidden = true; $('#app').hidden = false;
+    desenha();
+    if (primeira) { clearInterval(timer); timer = setInterval(() => { if (document.hidden) return; carrega().catch(falhou); if (visao !== 'consulta' && !document.activeElement.closest('#vprosp input,#vprosp textarea,#vprosp select')) carregaP().catch(() => {}); }, 60000); carregaP().catch(() => {}); }
+  }
+  function falhou(e) { if (e.status === 401) return porta('Seu código deixou de valer. Peça um novo.'); $('#pulso').classList.add('off'); $('#quando').textContent = 'sem conexão desde ' + hora(ultimaOk) + ' · tentando de novo'; }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && D && Date.now() - ultimaOk > 30000) carrega().catch(falhou); });
+
+  function avisa(novos) {
+    const l = novos[0], txt = novos.length > 1 ? novos.length + ' leads novos na consulta' : 'Lead novo: ' + (l.empresa || cnpj(l.cnpj));
+    toast(txt); document.title = '(' + novos.length + ') Leads da consulta · Praxe';
+    if ('Notification' in window && Notification.permission === 'granted') new Notification('Praxe · consulta gratuita', { body: txt });
+  }
+  window.addEventListener('focus', () => document.title = 'Leads da consulta · Praxe');
+  if ('Notification' in window && Notification.permission === 'default') {
+    $('#bavisos').hidden = false;
+    $('#bavisos').onclick = async () => { const p = await Notification.requestPermission(); $('#bavisos').hidden = true; toast(p === 'granted' ? 'Pronto. Com esta página aberta, lead novo vira aviso.' : 'Aviso do navegador ficou desligado.'); };
+  }
+
+  // ---------- desenho ----------
+  const ehNovo = l => !l.teste && l.criado_em > vistoAte;
+  const grupos = {
+    todos: ['Todos', () => true],
+    base: ['Com valor', l => l.encontrado && (l.valor || 0) >= 2000],
+    fila: ['Fila do robô', l => l.status === 'analise_pendente'],
+    mao: ['Análise à mão', l => l.status === 'analise_manual'],
+    espera: ['Lista de espera', l => l.espera && !l.descadastrado_em],
+    conversa: ['Em conversa', l => l.status === 'agendado' || l.status === 'cliente'],
+  };
+
+  function desenha() {
+    const todos = D.leads.filter(l => verTestes || !l.teste), reaisL = D.leads.filter(l => !l.teste), nTeste = D.leads.length - reaisL.length;
+    $('#quem').textContent = D.quem; $('#nvc').textContent = reaisL.length;
+    $('#pulso').classList.remove('off');
+    $('#quando').textContent = 'atualizado às ' + hora(D.agora) + ' · renova sozinho a cada minuto';
+
+    // números
+    const comValor = reaisL.filter(grupos.base[1]), soma = comValor.reduce((s, l) => s + l.valor, 0), pot = comValor.reduce((s, l) => s + (l.potencial || l.valor), 0);
+    const fila = reaisL.filter(grupos.fila[1]), mao = reaisL.filter(grupos.mao[1]);
+    const h = chaveDia(Date.now()), sem = Date.now() - 7 * 864e5;
+    const hoje = reaisL.filter(l => chaveDia(l.criado_em) === h).length, semana = reaisL.filter(l => new Date(l.criado_em) > sem).length;
+    const espera = fila.concat(mao).map(l => l.criado_em).sort()[0];
+    $('#nums').innerHTML = `
+      <div><b>${reaisL.length}</b><span>Leads</span><small>${hoje} hoje · ${semana} em 7 dias</small></div>
+      <div><b>${comValor.length}</b><span>Com valor na base</span><small>${comValor.length ? curto(soma) + ' estimados' : 'nenhum por enquanto'}</small></div>
+      <div><b>${fila.length + mao.length}</b><span>Aguardando análise</span><small>${fila.length} no robô · ${mao.length} à mão${espera ? ' · mais antigo de ' + quandoRel(espera) : ''}${reaisL.filter(grupos.espera[1]).length ? ' · ' + reaisL.filter(grupos.espera[1]).length + ' na lista de espera' : ''}</small></div>
+      <div><b>${comValor.length ? curto(pot).replace('R$ ', '') : '0'}</b><span>Potencial em 5 anos (R$)</span><small>soma dos leads com valor</small></div>`;
+
+    // máquinas
+    const robo = (r, nome, rotina) => {
+      if (!r) return `<div><h3>${nome}</h3><p><span class="dot"></span>Sem sinal ainda<small>${rotina}</small></p></div>`;
+      const ok = r.resultado === 'success', cls = ok ? 'ok' : r.resultado === 'cancelled' ? 'warn' : 'bad';
+      const txt = ok ? 'Rodou bem' : r.resultado === 'cancelled' ? 'Rodada cancelada' : 'Falhou';
+      return `<div><h3>${nome}</h3><p><span class="dot ${cls}"></span>${txt} ${quandoRel(r.em)} às ${hora(r.em)}<small>${rotina}${r.url ? ` · <a href="${esc(r.url)}" target="_blank" rel="noopener">ver rodada</a>` : ''}</small></p></div>`;
+    };
+    const naFilaEmail = reaisL.filter(l => l.proximo_email_em && !l.descadastrado_em && !l.email_enviado).length;
+    $('#maq').innerHTML =
+      robo(D.robos && D.robos.sob_demanda, 'Robô da fila', 'dias úteis às 10h, calcula quem ficou fora da base') +
+      robo(D.robos && D.robos.garimpeiro, 'Garimpeiro', 'aumenta a base de empresas') +
+      `<div><h3>Base da consulta</h3><p><span class="dot ok"></span>${D.base.empresas.toLocaleString('pt-BR')} no federal${(D.base.esferas || []).length > 1 ? ' + ' + (D.base.esferas.length - 1) + ' estados' : ''}<small>${D.base.atualizada ? 'última carga em ' + D.base.atualizada.split('-').reverse().slice(0, 2).join('/') : ''}</small></p></div>` +
+      `<div><h3>E-mails ao lead</h3><p><span class="dot ${D.email_ligado ? 'ok' : 'warn'}"></span>${D.email_ligado ? 'Ligados' : 'Desligados (falta o Resend)'}<small>${D.email_ligado ? 'sequência de 5 mensagens' : (naFilaEmail === 1 ? '1 lead esperando' : naFilaEmail + ' leads esperando') + ' o primeiro e-mail'}</small></p></div>`;
+
+    // atraso prometido: 2 dias úteis
+    const velho = fila.concat(mao).filter(l => Date.now() - new Date(l.criado_em) > 2 * 864e5).length;
+    $('#alerta').innerHTML = velho ? `<div class="aviso"><span><b>${velho === 1 ? '1 consulta esperando' : velho + ' consultas esperando'} há mais de dois dias.</b> Vale conferir à mão.</span></div>` : '';
+
+    // abas
+    $('#abas').innerHTML = Object.entries(grupos).map(([k, [n, f]]) => `<button data-aba="${k}" class="${k === aba ? 'on' : ''}">${n}<em>${todos.filter(f).length}</em></button>`).join('');
+
+    // registros
+    const t = termo.toLowerCase(), td = termo.replace(/\D/g, '');
+    const ufsL = [...new Set(todos.flatMap(l => (l.partes || []).map(x => x.esfera)).filter(x => x !== 'federal'))].sort();
+    $('#esfera').innerHTML = opEsf('#esfera', esf, [...new Set([...ufsL, ...(esf && UF[esf] ? [esf] : [])])]);
+    cartoesEsf('#esferas', esf);
+    const lista = todos.filter(grupos[aba][1]).filter(l => naEsf(l.partes, esf)).filter(l => !t || [l.empresa, l.nome, l.email, l.cargo].some(x => (x || '').toLowerCase().includes(t)) || (td.length > 2 && l.cnpj.includes(td)));
+    $('#regs').innerHTML = lista.length ? lista.map(linha).join('') : `<div class="vazio-livro"><b>${reaisL.length || termo || aba !== 'todos' ? 'Nada por aqui.' : 'Nenhum lead ainda.'}</b>${!reaisL.length && nTeste && !verTestes ? `Por enquanto só ${nTeste === 1 ? 'existe 1 registro' : 'existem ' + nTeste + ' registros'} de teste. Quando alguém consultar um CNPJ no site, aparece nesta página.` : termo ? 'Nenhum registro bate com a busca.' : 'Quando alguém consultar um CNPJ no site, aparece nesta página.'}</div>`;
+    $('#rod').textContent = `${lista.length} de ${todos.length} registros${nTeste && !verTestes ? ' · ' + nTeste + (nTeste === 1 ? ' teste escondido' : ' testes escondidos') : ''} · horários de Brasília`;
+  }
+
+  function linha(l) {
+    const temValor = l.encontrado && (l.valor || 0) >= 2000;
+    // valor de hoje somando federal e estados; se o lead viu outro valor no site, mostra também
+    const hoje = (l.partes || []).reduce((t, x) => t + x.valor, 0), viu = temValor ? l.valor : 0;
+    const val = hoje >= 2000 ? `<div class="val">${reais(hoje)}${ptsHtml(l.partes)}${viu && Math.abs(viu - hoje) >= 1000 ? `<span class="viu">viu no site: ${curto(viu)}</span>` : ''}</div>`
+      : temValor ? `<div class="val">${reais(l.valor)}${ptsHtml(l.partes)}</div>`
+      : l.encontrado ? `<div class="val vazio">menos de R$ 2 mil${ptsHtml(l.partes)}</div>` : `<div class="val vazio">${l.status === 'analise_pendente' ? 'a calcular' : 'sem valor'}</div>`;
+    const esp = l.espera && !l.descadastrado_em ? '<span class="selo esp">na lista de espera</span>' : l.achado_depois_em ? `<span class="selo">achado depois, ${dia(l.achado_depois_em)}</span>` : '';
+    const base = (l.encontrado
+      ? (l.achado_depois_em ? `Achado depois<small>${esc(l.analise_obs || '')}</small>` : l.analise_obs === 'calculado pelo robô' ? `Entrou pela fila<small>robô calculou ${l.analisado_em ? quandoRel(l.analisado_em) : ''}</small>` : `Estava na base<small>viu o valor na hora</small>`)
+      : l.status === 'analise_manual' ? `Fora da base<small>${esc(l.analise_obs || 'robô não achou valor')}</small>`
+      : l.status === 'analise_pendente' ? `Fora da base<small>na fila do robô</small>` : `Fora da base<small>${esc(l.analise_obs || '')}</small>`) + esp;
+    const em = l.descadastrado_em ? 'saiu da lista de e-mails' : l.email_enviado ? `e-mail ${l.email_enviado.etapa} de ${ETAPAS} enviado` : 'nenhum e-mail enviado';
+    const o = l.origem || {}, veio = o.utm_source ? [o.utm_source, o.utm_medium, o.utm_campaign].filter(Boolean).join(' / ') : o.gclid ? 'anúncio Google' : o.referrer ? o.referrer.replace(/^https?:\/\/(www\.)?/, '').split('/')[0] : 'direto';
+    const tel = (l.telefone || '').replace(/\D/g, ''), zap = tel ? 'https://wa.me/' + (tel.length <= 11 ? '55' : '') + tel : '';
+    return `<article class="reg${ehNovo(l) ? ' novo' : ''}${l.teste ? ' teste' : ''}${abertos.has(l.id) ? ' ab' : ''}" data-id="${l.id}">
+      <div class="lin">
+        <div class="dt">${dia(l.criado_em)}<small>${hora(l.criado_em)}</small></div>
+        <div class="emp"><b>${esc(l.empresa || 'Empresa sem nome')}${ehNovo(l) ? '<span class="tagn">novo</span>' : ''}${l.teste ? '<span class="tagn tagt">teste</span>' : ''}</b><span>${cnpj(l.cnpj)}</span></div>
+        <div class="ctt">${esc(l.nome)}${l.cargo ? ' · ' + esc(l.cargo) : ''}<span>${esc(l.email)}${tel ? ' · ' + esc(fone(tel)) : ''}</span></div>
+        ${val}
+        <div class="org">${base}</div>
+        <div class="sit"><select data-s="${l.status}" aria-label="Situação">${Object.entries(SIT).map(([k, n]) => `<option value="${k}"${k === l.status ? ' selected' : ''}>${n}</option>`).join('')}</select><small>${em}</small></div>
+      </div>
+      <div class="fic">
+        <div>
+          <h4>Ficha</h4>
+          <dl>
+            <dt>Entrou</dt><dd>${diaHora(l.criado_em)}</dd>
+            <dt>Veio de</dt><dd>${esc(veio)}</dd>
+            <dt>E-mail</dt><dd>${esc(l.email)}</dd>
+            ${tel ? `<dt>Telefone</dt><dd>${esc(fone(tel))}</dd>` : ''}
+            ${l.analise_obs ? `<dt>Robô</dt><dd>${esc(l.analise_obs)}${l.analisado_em ? ' (' + diaHora(l.analisado_em) + ')' : ''}</dd>` : ''}
+            <dt>Sequência</dt><dd>${em}${l.proximo_email_em && !l.descadastrado_em ? ' · próximo previsto para ' + diaHora(l.proximo_email_em) : ''}</dd>
+          </dl>
+          <div class="bts">
+            <a class="lnk" href="mailto:${esc(l.email)}">Escrever e-mail</a>
+            ${zap ? `<a class="lnk" href="${zap}" target="_blank" rel="noopener">WhatsApp</a>` : ''}
+            <button class="lnk" data-copia="${l.cnpj}">Copiar CNPJ</button>
+          </div>
+        </div>
+        <div>
+          <h4>Anotação</h4>
+          <textarea placeholder="O que foi combinado, quem atendeu, próximo passo…">${esc(l.nota || '')}</textarea>
+          <div class="salvo">${l.nota_por ? 'por ' + esc(l.nota_por) + ', ' + diaHora(l.nota_em) : 'grava sozinho ao sair do campo'}</div>
+        </div>
+      </div>
+    </article>`;
+  }
+
+  // ---------- interação ----------
+  document.addEventListener('click', ev => {
+    const a = ev.target.closest('[data-aba]');
+    if (a && a.closest('#pabas')) { paba = a.dataset.aba; desenhaP(); return; }
+    if (a) { aba = a.dataset.aba; desenha(); return; }
+    const c = ev.target.closest('[data-copia]');
+    if (c) { navigator.clipboard?.writeText(c.dataset.copia); toast('CNPJ copiado.'); return; }
+    const lin = ev.target.closest('.reg>.lin');
+    if (lin && !lin.closest('.preg') && !ev.target.closest('select,a,button,input')) {
+      const r = lin.parentElement, id = r.dataset.id;
+      abertos.has(id) ? abertos.delete(id) : abertos.add(id);
+      r.classList.toggle('ab');
+    }
+  });
+  $('#regs').addEventListener('change', async ev => {
+    if (ev.target.closest('.preg')) return;
+    const reg = ev.target.closest('.reg'); if (!reg) return;
+    const l = D.leads.find(x => x.id === reg.dataset.id);
+    if (ev.target.matches('select')) {
+      const antes = l.status, novo = ev.target.value;
+      try { await chama({ acao: 'atualizar', id: l.id, status: novo }); l.status = novo; toast('Situação gravada: ' + SIT[novo] + '.'); }
+      catch (e) { ev.target.value = antes; toast(e.message); }
+      desenha();
+    } else if (ev.target.matches('textarea')) {
+      const s = reg.querySelector('.salvo');
+      try { await chama({ acao: 'atualizar', id: l.id, nota: ev.target.value }); l.nota = ev.target.value.trim(); l.nota_por = D.quem; l.nota_em = new Date().toISOString(); s.textContent = 'gravado agora'; }
+      catch (e) { s.textContent = 'não gravou: ' + e.message; }
+    }
+  });
+  $('#busca').addEventListener('input', ev => { termo = ev.target.value.trim(); desenha(); });
+  $('#bcsv').onclick = () => {
+    const cols = ['criado_em', 'empresa', 'cnpj', 'nome', 'cargo', 'email', 'telefone', 'encontrado', 'valor', 'potencial', 'status', 'nota'];
+    const q = v => '"' + String(v ?? '').replace(/"/g, '""').replace(/^([=+\-@])/, "'$1") + '"';
+    const csv = '﻿' + cols.join(';') + '\n' + D.leads.filter(l => !l.teste).map(l => cols.map(c => q(c === 'criado_em' ? diaHora(l[c]) : c === 'status' ? SIT[l[c]] : c === 'encontrado' ? (l[c] ? 'na base' : 'fora da base') : l[c])).join(';')).join('\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'leads-praxe-' + chaveDia(Date.now()) + '.csv'; a.click();
+  };
+  // ao sair, o que está na tela passa a contar como visto
+  window.addEventListener('pagehide', () => { if (D && D.leads[0]) localStorage.setItem('praxe_painel_visto', D.leads[0].criado_em); });
+  if (!vistoAte) vistoAte = '9';   // primeira visita: nada é marcado como novo
+
+
+  // =====================================================================
+  // PROSPECÇÃO: empresas da lista e cada contato feito (cold email, cold call, WhatsApp)
+  // =====================================================================
+  let visao = 'consulta', P = null, paba = 'todas', ptermo = '', pform = null;
+  const PSIT = { a_abordar: 'A abordar', abordado: 'Abordada, sem resposta', respondeu: 'Respondeu', reuniao_marcada: 'Reunião marcada', reuniao_feita: 'Reunião feita', cliente: 'Virou cliente', sem_interesse: 'Sem interesse', nao_contatar: 'Não contatar' };
+  const CANAL = { email: ['E-mail', { enviado: 'enviado', respondeu: 'respondeu', voltou: 'voltou (endereço errado)' }], ligacao: ['Ligação', { nao_atendeu: 'não atendeu', atendeu: 'atendeu', caixa_postal: 'caixa postal', pediu_retorno: 'pediu retorno', numero_errado: 'número errado' }], whatsapp: ['WhatsApp', { enviado: 'enviado', respondeu: 'respondeu' }] };
+  const hojeK = () => chaveDia(Date.now());
+  const diaCurto = k => k.split('-').reverse().slice(0, 2).join('/');
+  const pgrupos = {
+    todas: ['Universo', () => true],
+    abordar: ['A abordar', p => p.status === 'a_abordar'],
+    semresp: ['Sem resposta', p => p.status === 'abordado'],
+    resp: ['Responderam', p => p.status === 'respondeu'],
+    reun: ['Reuniões', p => ['reuniao_marcada', 'reuniao_feita', 'cliente'].includes(p.status)],
+    retorno: ['Retorno para hoje', p => p.proximo_em && p.proximo_em <= hojeK() && !['cliente', 'sem_interesse', 'nao_contatar'].includes(p.status)],
+  };
+
+  // Lead = empresa prospectada que deu sinal positivo: respondeu, marcou reunião, virou cliente ou fez a consulta no site.
+  const POSIT = ['respondeu', 'reuniao_marcada', 'reuniao_feita', 'cliente'];
+  const eLead = p => POSIT.includes(p.status) || (p.consultou_em && !['sem_interesse', 'nao_contatar'].includes(p.status));
+  const lgrupos = {
+    todas: ['Todos', () => true],
+    resp: ['Responderam', p => p.status === 'respondeu'],
+    site: ['Fizeram a consulta', p => !!p.consultou_em],
+    marc: ['Reunião marcada', p => p.status === 'reuniao_marcada'],
+    feita: ['Reunião feita', p => p.status === 'reuniao_feita'],
+    cli: ['Clientes', p => p.status === 'cliente'],
+    retorno: ['Retorno para hoje', p => p.proximo_em && p.proximo_em <= hojeK() && p.status !== 'cliente'],
+  };
+
+  $('#visao').addEventListener('click', ev => {
+    const b = ev.target.closest('[data-v]'); if (!b) return;
+    visao = b.dataset.v;
+    document.querySelectorAll('#visao button').forEach(x => x.classList.toggle('on', x === b));
+    $('#vconsulta').hidden = visao !== 'consulta'; $('#vprosp').hidden = visao === 'consulta';
+    $('#bcsv').hidden = visao !== 'consulta';
+    paba = 'todas'; pmax = 100; pform = null;
+    for (const id of ['ppiso', 'pesfera', 'pesferas', 'psetor', 'bnova', 'bcola']) $('#' + id).hidden = visao === 'leads';
+    if (visao !== 'consulta') { if (P) desenhaP(); carregaP().catch(e => toast(e.message)); }
+  });
+
+  // O universo é toda empresa que o Garimpeiro calculou, mais as que entraram à mão. Quem ainda não tem
+  // ficha gravada aparece igual; a ficha é criada no banco no primeiro registro ou mudança.
+  async function carregaP() {
+    const r = await chama({ acao: 'prospeccao' });
+    const porCnpj = new Map(r.universo.map(u => [u.cnpj, u]));
+    const lista = r.prospectos.map(p => { const u = p.cnpj && porCnpj.get(p.cnpj); if (u) u.tem = true; return { ...p, k: p.id, email: p.email || (u && u.email) || null, telefone: p.telefone || (u && u.telefone) || null, local: u && u.municipio ? u.municipio + '/' + u.uf : null, socios: u ? u.socios : null, fantasia: u ? u.fantasia : null, valor: u ? u.valor : null, potencial: u ? u.potencial : null, orgaos: u ? u.orgaos : null, contratos: u ? u.contratos : null, partes: u ? u.partes : [], setor: p.setor || (u && u.setor) || null, porte: u ? u.porte : null }; });
+    for (const u of r.universo) if (!u.tem) lista.push({ id: null, k: 'b' + u.cnpj, cnpj: u.cnpj, empresa: u.empresa, email: u.email, telefone: u.telefone, local: u.municipio ? u.municipio + '/' + u.uf : null, socios: u.socios, fantasia: u.fantasia, setor: u.setor, porte: u.porte, valor: u.valor, potencial: u.potencial, orgaos: u.orgaos, contratos: u.contratos, partes: u.partes || [], status: 'a_abordar', toques: [], consultou_em: null });
+    lista.sort((a, b) => (b.valor ?? -1) - (a.valor ?? -1));
+    P = { ...r, prospectos: lista }; desenhaP();
+  }
+  async function garante(p) {   // cria a ficha no banco para quem só existia na base do Garimpeiro
+    if (p.id) return p.id;
+    const r = await chama({ acao: 'prospecto', dados: { empresa: p.empresa, cnpj: p.cnpj, setor: p.setor, email: p.email, telefone: p.telefone } });
+    abertos.delete(p.k); p.id = p.k = r.id; abertos.add(p.k); return p.id;
+  }
+  let ppiso = -1, psetor = '', pesf = '', pmax = 100;
+
+  function desenhaP() {
+    const T = P.prospectos, LD = T.filter(eLead);
+    $('#nvp').textContent = T.length; $('#nvl').textContent = LD.length;
+    if (visao === 'leads') return desenhaL(LD, T);
+    // com esfera escolhida, os números de cima e a lista passam a ser só daquela esfera
+    const vEsf = p => !pesf ? p.valor || 0 : (p.partes || []).filter(x => pesf === 'estadual' ? x.esfera !== 'federal' : x.esfera === pesf).reduce((t, x) => t + x.valor, 0);
+    const L = pesf ? T.filter(p => naEsf(p.partes, pesf)) : T, cont = c => L.reduce((s, p) => s + p.toques.filter(t => t.canal === c).length, 0);
+    const abord = L.filter(p => p.toques.length), resp = L.filter(p => ['respondeu', 'reuniao_marcada', 'reuniao_feita', 'cliente'].includes(p.status));
+    const reun = L.filter(p => ['reuniao_marcada', 'reuniao_feita', 'cliente'].includes(p.status)), cli = L.filter(p => p.status === 'cliente').length;
+    const site = L.filter(p => p.consultou_em).length;
+    const comV = L.filter(p => vEsf(p) >= 2000), soma = L.reduce((t, p) => t + vEsf(p), 0), pot = pesf ? soma : L.reduce((t, p) => t + (p.potencial || p.valor || 0), 0);
+    $('#pnums').innerHTML = `
+      <div><b>${L.length.toLocaleString('pt-BR')}</b><span>Empresas no universo${pesf ? ' · ' + esc(nomeEsf(pesf)) : ''}</span><small>${comV.length} com estimativa a partir de R$ 2 mil · ${L.filter(p => p.email || p.telefone).length} com e-mail ou telefone</small></div>
+      <div><b>${curto(soma).replace('R$ ', '')}</b><span>Estimativa somada (R$)</span><small>${pesf ? 'só ' + esc(nomeEsf(pesf).toLowerCase() === 'federal' ? 'o federal' : nomeEsf(pesf)) : 'até ' + curto(pot) + ' olhando 5 anos'}</small></div>
+      <div><b>${abord.length}</b><span>Já abordadas</span><small>${cont('email')} e-mails · ${cont('ligacao')} ligações · ${cont('whatsapp')} WhatsApp</small></div>
+      <div><b>${resp.length}</b><span>Responderam</span><small>${reun.length} ${reun.length === 1 ? 'reunião' : 'reuniões'} · ${cli} ${cli === 1 ? 'cliente' : 'clientes'}${site ? ' · ' + site + ' fez a consulta no site' : ''}</small></div>`;
+    const setores = [...new Set(L.map(p => p.setor).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt'));
+    $('#psetor').innerHTML = '<option value="">Todos os setores</option>' + setores.map(x => `<option${x === psetor ? ' selected' : ''}>${esc(x)}</option>`).join('');
+    const ufsP = [...new Set(L.flatMap(p => (p.partes || []).map(x => x.esfera)).filter(x => x !== 'federal'))].sort();
+    $('#pesfera').innerHTML = opEsf('#pesfera', pesf, ufsP);
+    cartoesEsf('#pesferas', pesf);
+    // com filtro de esfera, a estimativa mostrada e a de corte passam a ser só a daquela esfera
+    const F = L.filter(p => naEsf(p.partes, pesf) && (ppiso < 0 || vEsf(p) >= ppiso) && (!psetor || p.setor === psetor));
+    if (pesf) F.sort((a, b) => vEsf(b) - vEsf(a));
+    $('#pabas').innerHTML = Object.entries(pgrupos).map(([k, [n, f]]) => `<button data-aba="${k}" class="${k === paba ? 'on' : ''}">${n}<em>${F.filter(f).length}</em></button>`).join('');
+    const t = ptermo.toLowerCase(), td = ptermo.replace(/\D/g, '');
+    const lista = F.filter(pgrupos[paba][1]).filter(p => !t || [p.empresa, p.fantasia, p.contato, p.email, p.orgao, p.setor, p.local].some(x => (x || '').toLowerCase().includes(t)) || (td.length > 2 && (p.cnpj || '').includes(td)));
+    $('#pregs').innerHTML = lista.length ? lista.slice(0, pmax).map(plinha).join('') + (lista.length > pmax ? `<button class="mais" data-mais>Mostrar mais ${Math.min(100, lista.length - pmax)} de ${lista.length - pmax} restantes</button>` : '') : `<div class="vazio-livro"><b>${L.length ? 'Nada por aqui.' : 'A lista de prospecção está vazia.'}</b>${L.length ? 'Nenhuma empresa nesta seleção.' : 'O Garimpeiro ainda não calculou nenhuma empresa.'}</div>`;
+    $('#prod').textContent = `${lista.length} de ${L.length} empresas · ordenadas pela estimativa · valores de uso interno, estimados com dados públicos`;
+    desenhaForm();
+  }
+
+  function desenhaL(L, T) {
+    const n = f => L.filter(f).length, reun = n(p => ['reuniao_marcada', 'reuniao_feita'].includes(p.status)), cli = n(p => p.status === 'cliente');
+    const soma = L.reduce((t, p) => t + (p.valor || 0), 0), pot = L.reduce((t, p) => t + (p.potencial || p.valor || 0), 0);
+    const abord = T.filter(p => p.toques.length).length, ret = n(lgrupos.retorno[1]);
+    $('#pnums').innerHTML = `
+      <div><b>${L.length}</b><span>${L.length === 1 ? 'Lead' : 'Leads'}</span><small>${abord ? 'de ' + abord + (abord === 1 ? ' empresa abordada' : ' empresas abordadas') : 'nenhuma empresa abordada ainda'}</small></div>
+      <div><b>${curto(soma).replace('R$ ', '')}</b><span>Estimativa somada (R$)</span><small>${L.length ? 'até ' + curto(pot) + ' olhando 5 anos' : 'soma das empresas que viraram lead'}</small></div>
+      <div><b>${reun}</b><span>${reun === 1 ? 'Reunião' : 'Reuniões'}</span><small>${n(lgrupos.marc[1])} a fazer · ${n(lgrupos.feita[1])} já ${n(lgrupos.feita[1]) === 1 ? 'feita' : 'feitas'}</small></div>
+      <div><b>${cli}</b><span>${cli === 1 ? 'Cliente' : 'Clientes'}</span><small>${ret ? ret + ' com retorno para hoje' : 'nenhum retorno para hoje'}</small></div>`;
+    if (!lgrupos[paba]) paba = 'todas';
+    $('#pabas').innerHTML = Object.entries(lgrupos).map(([k, [nome, f]]) => `<button data-aba="${k}" class="${k === paba ? 'on' : ''}">${nome}<em>${n(f)}</em></button>`).join('');
+    const t = ptermo.toLowerCase(), td = ptermo.replace(/\D/g, '');
+    const lista = L.filter(lgrupos[paba][1]).filter(p => !t || [p.empresa, p.fantasia, p.contato, p.email, p.orgao, p.setor, p.local].some(x => (x || '').toLowerCase().includes(t)) || (td.length > 2 && (p.cnpj || '').includes(td)));
+    $('#pregs').innerHTML = lista.length ? lista.slice(0, pmax).map(plinha).join('') : `<div class="vazio-livro"><b>${L.length ? 'Nada por aqui.' : 'Nenhum lead ainda.'}</b>${L.length ? 'Nenhum lead nesta seleção.' : 'Uma empresa da Prospecção entra aqui quando responde, marca reunião ou faz a consulta no site.'}</div>`;
+    $('#prod').textContent = `${lista.length} de ${L.length} leads · empresas da Prospecção com contato positivo · ordenadas pela estimativa`;
+    desenhaForm();
+  }
+
+  function plinha(p) {
+    const n = c => p.toques.filter(t => t.canal === c).length, u = p.toques[0];
+    const chips = [['email', 'E-mail'], ['ligacao', 'Ligação'], ['whatsapp', 'WhatsApp']].map(([c, r]) => `<i class="${n(c) ? '' : 'z'}">${r} ${n(c)}</i>`).join('');
+    const ult = u ? `último: ${CANAL[u.canal][0].toLowerCase()} ${quandoRel(u.em)}, ${CANAL[u.canal][1][u.resultado] || u.resultado}` : 'nenhum contato feito';
+    const h = hojeK(), cls = p.proximo_em ? (p.proximo_em < h ? ' venc' : p.proximo_em === h ? ' hoje' : '') : '';
+    const prox = p.proximo_em || p.proximo_passo ? `<b>${p.proximo_em ? (p.proximo_em === h ? 'hoje' : p.proximo_em < h ? 'atrasado, ' + diaCurto(p.proximo_em) : diaCurto(p.proximo_em)) : 'sem data'}</b><small>${esc(p.proximo_passo || '')}${p.responsavel ? (p.proximo_passo ? ' · ' : '') + esc(p.responsavel) : ''}</small>` : `<small style="margin:0">nada marcado</small>`;
+    const tel = (p.telefone || '').replace(/\D/g, ''), ab = abertos.has(p.k);
+    const val = (p.valor || 0) >= 2000 ? `<div class="pval">${reais(p.valor)}${(p.partes || []).length > 1 || (p.partes || []).some(x => x.esfera !== 'federal') ? ptsHtml(p.partes) : `<small>federal · 5 anos: ${curto(p.potencial || p.valor)}</small>`}</div>` : p.valor != null ? `<div class="pval z">menos de R$ 2 mil</div>` : `<div class="pval z">não calculada</div>`;
+    return `<article class="reg preg${ab ? ' ab' : ''}" data-id="${p.k}">
+      <div class="lin">
+        <div class="emp"><b>${esc(p.empresa)}</b><span>${p.cnpj ? cnpj(p.cnpj) : 'sem CNPJ'}${p.local ? ' · ' + esc(p.local) : ''}${p.setor ? ' · ' + esc(p.setor) : ''}</span><span style="display:block">${p.orgao ? esc(p.orgao) : p.orgaos ? p.orgaos + (p.orgaos === 1 ? ' órgão' : ' órgãos') + ' · ' + p.contratos + (p.contratos === 1 ? ' contrato' : ' contratos') : ''}</span>${p.consultou_em ? `<br><span class="selo">fez a consulta no site em ${dia(p.consultou_em)}</span>` : ''}</div>
+        ${val}
+        <div class="ctt">${p.contato ? esc(p.contato) + (p.cargo ? ' · ' + esc(p.cargo) : '') : esc(p.email || (tel ? fone(tel) : 'Sem contato ainda'))}<span>${p.contato ? esc(p.email || 'sem e-mail') + (tel ? ' · ' + esc(fone(tel)) : '') : (p.email ? (tel ? esc(fone(tel)) : 'sem telefone') : tel ? 'sem e-mail' : 'o robô ainda não achou e-mail nem telefone')}</span></div>
+        <div><div class="toq">${chips}</div><small>${ult}</small></div>
+        <div class="prox${cls}">${prox}</div>
+        <div class="sit"><select data-s="${p.status}" data-campo="status" aria-label="Situação">${Object.entries(PSIT).map(([k, v]) => `<option value="${k}"${k === p.status ? ' selected' : ''}>${v}</option>`).join('')}</select></div>
+      </div>
+      ${ab ? pficha(p, tel) : ''}
+    </article>`;
+  }
+
+  function pficha(p, tel) {
+    const c = p._canal || 'email', agora = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
+    const zap = tel ? 'https://wa.me/' + (tel.length <= 11 ? '55' : '') + tel : '';
+    const campo = (k, r, tipo = 'text', larga = '') => `<label class="${larga}">${r}<input class="cp" type="${tipo}" data-campo="${k}" value="${esc(p[k] || '')}"></label>`;
+    return `<div class="fic">
+      <div>
+        <h4>Registrar contato</h4>
+        <div class="reg-novo">
+          <div class="cn">${Object.entries(CANAL).map(([k, [r]]) => `<button type="button" data-canal="${k}" class="${k === c ? 'on' : ''}">${r}</button>`).join('')}</div>
+          <select class="cp" data-res>${Object.entries(CANAL[c][1]).map(([k, r]) => `<option value="${k}">${r}</option>`).join('')}</select>
+          <input class="cp" type="datetime-local" data-em value="${agora}" max="${agora}">
+          <input class="cp obs" data-obs placeholder="Observação (opcional)">
+          <button class="bt" data-registra>Registrar</button>
+        </div>
+        <ul class="hist">${p.toques.length ? p.toques.map(t => `<li><time>${dia(t.em)} ${hora(t.em)}</time><div><b>${CANAL[t.canal][0]}</b> · ${CANAL[t.canal][1][t.resultado] || esc(t.resultado)}${t.obs ? `<small>${esc(t.obs)}</small>` : ''}${t.por ? `<small>por ${esc(t.por)}</small>` : ''}</div><button data-apaga="${t.id}" title="Apagar este registro">apagar</button></li>`).join('') : '<li class="nada">Nenhum contato registrado. O primeiro registro muda a situação para "Abordada".</li>'}</ul>
+        <div class="bts">
+          ${p.email ? `<a class="lnk" href="mailto:${esc(p.email)}">Escrever e-mail</a>` : ''}
+          ${tel ? `<a class="lnk" href="tel:+${tel.length <= 11 ? '55' : ''}${tel}">Ligar</a><a class="lnk" href="${zap}" target="_blank" rel="noopener">WhatsApp</a>` : ''}
+          ${p.cnpj ? `<button class="lnk" data-copia="${p.cnpj}">Copiar CNPJ</button>` : ''}
+        </div>
+      </div>
+      <div>
+        <h4>Ficha e próximo passo</h4>
+        <div class="edit">
+          ${campo('proximo_passo', 'Próximo passo', 'text', 'larga')}
+          ${campo('proximo_em', 'Quando', 'date')}${campo('responsavel', 'Quem faz')}
+          ${campo('contato', 'Pessoa')}${campo('cargo', 'Cargo')}
+          ${campo('email', 'E-mail', 'email')}${campo('telefone', 'Telefone', 'tel')}
+          <label class="larga">Anotação<textarea class="cp" data-campo="nota" style="min-height:70px;resize:vertical">${esc(p.nota || '')}</textarea></label>
+        </div>
+        <div class="salvo">grava sozinho ao sair de cada campo</div>
+        ${p.socios ? `<p style="font-size:13px;color:var(--ink2);margin:10px 0 0">Sócios no cadastro público (nomes vêm mascarados): ${esc(p.socios)}</p>` : ''}
+      </div>
+    </div>`;
+  }
+
+  // abrir/fechar, trocar canal, registrar, apagar
+  $('#pregs').addEventListener('click', async ev => {
+    if (ev.target.closest('[data-mais]')) { pmax += 100; desenhaP(); return; }
+    const reg = ev.target.closest('.preg'); if (!reg) return;
+    const p = P.prospectos.find(x => x.k === reg.dataset.id);
+    const cb = ev.target.closest('[data-canal]');
+    if (cb) { p._canal = cb.dataset.canal; desenhaP(); return; }
+    if (ev.target.closest('[data-registra]')) {
+      const em = reg.querySelector('[data-em]').value;
+      try {
+        await chama({ acao: 'toque', prospecto_id: await garante(p), canal: p._canal || 'email', resultado: reg.querySelector('[data-res]').value, obs: reg.querySelector('[data-obs]').value, em: em ? new Date(em).toISOString() : null });
+        toast('Contato registrado.'); await carregaP();
+      } catch (e) { toast(e.message); }
+      return;
+    }
+    const ap = ev.target.closest('[data-apaga]');
+    if (ap) {
+      if (ap.dataset.certo) { try { await chama({ acao: 'toque_apagar', id: +ap.dataset.apaga }); await carregaP(); } catch (e) { toast(e.message); } }
+      else { ap.dataset.certo = 1; ap.textContent = 'confirmar'; }
+      return;
+    }
+    if (ev.target.closest('.lin') && !ev.target.closest('select,a,button,input')) { abertos.has(p.k) ? abertos.delete(p.k) : abertos.add(p.k); desenhaP(); }
+  });
+  $('#pregs').addEventListener('change', async ev => {
+    const el = ev.target.closest('[data-campo]'), reg = ev.target.closest('.preg'); if (!el || !reg) return;
+    const p = P.prospectos.find(x => x.k === reg.dataset.id), k = el.dataset.campo;
+    try {
+      await chama({ acao: 'prospecto', id: await garante(p), dados: { [k]: el.value } });
+      p[k] = el.value.trim() || null;
+      const s = reg.querySelector('.salvo'); if (s) s.textContent = 'gravado agora';
+      if (k === 'status') { toast('Situação gravada: ' + PSIT[el.value] + '.'); desenhaP(); }
+    } catch (e) { toast(e.message); if (k === 'status') desenhaP(); }
+  });
+  $('#pbusca').addEventListener('input', ev => { ptermo = ev.target.value.trim(); pmax = 100; desenhaP(); });
+  $('#ppiso').addEventListener('change', ev => { ppiso = +ev.target.value; pmax = 100; desenhaP(); });
+  $('#psetor').addEventListener('change', ev => { psetor = ev.target.value; pmax = 100; desenhaP(); });
+  $('#pesfera').addEventListener('change', ev => { pesf = ev.target.value; pmax = 100; desenhaP(); });
+  $('#esfera').addEventListener('change', ev => { esf = ev.target.value; desenha(); });
+  document.addEventListener('click', ev => {
+    const b = ev.target.closest('[data-esf]'); if (!b) return;
+    if (b.closest('#pesferas')) { pesf = pesf === b.dataset.esf ? '' : b.dataset.esf; pmax = 100; desenhaP(); }
+    else { esf = esf === b.dataset.esf ? '' : b.dataset.esf; desenha(); }
+  });
+
+  // adicionar empresa / colar lista
+  $('#bnova').onclick = () => { pform = pform === 'nova' ? null : 'nova'; desenhaForm(true); };
+  $('#bcola').onclick = () => { pform = pform === 'cola' ? null : 'cola'; desenhaForm(true); };
+  function desenhaForm(forca) {
+    const el = $('#pform');
+    if (!forca && el.dataset.f === (pform || '')) return;
+    el.dataset.f = pform || '';
+    const campo = (k, r, tipo = 'text', larga = '') => `<label class="${larga}">${r}<input class="cp" type="${tipo}" name="${k}"></label>`;
+    el.innerHTML = pform === 'nova' ? `<form class="caixa" id="fnova"><h3>Adicionar empresa</h3><p>Só o nome é obrigatório. O resto pode ser completado depois, na ficha.</p>
+        <div class="edit">${campo('empresa', 'Empresa', 'text', 'larga')}${campo('cnpj', 'CNPJ')}${campo('orgao', 'Órgão do contrato')}${campo('contato', 'Pessoa')}${campo('cargo', 'Cargo')}${campo('email', 'E-mail', 'email')}${campo('telefone', 'Telefone', 'tel')}</div>
+        <div class="pe"><button class="bt">Adicionar</button><button type="button" class="lnk" data-fecha>Cancelar</button><span></span></div></form>`
+      : pform === 'cola' ? `<form class="caixa" id="fcola"><h3>Colar lista</h3><p>Cole direto da planilha, com a primeira linha de títulos. Colunas aceitas: empresa (ou razao_social), cnpj, contato, cargo, email, telefone, orgao, setor. CNPJ que já está na lista é ignorado.</p>
+        <textarea class="cp" name="txt" placeholder="email,companyName,razao_social,cnpj,contrato,orgao,setor,telefone"></textarea>
+        <div class="pe"><button class="bt">Importar</button><button type="button" class="lnk" data-fecha>Cancelar</button><span></span></div></form>` : '';
+    el.querySelector('input,textarea')?.focus();
+  }
+  function lerLista(txt) {
+    const linhas = txt.split(/\r?\n/).filter(l => l.trim()); if (linhas.length < 2) return [];
+    const sep = [';', '\t', ','].sort((a, b) => linhas[0].split(b).length - linhas[0].split(a).length)[0];
+    const corta = l => { const o = []; let c = '', q = false; for (const ch of l) { if (ch === '"') q = !q; else if (ch === sep && !q) { o.push(c); c = ''; } else c += ch; } o.push(c); return o.map(x => x.trim()); };
+    const nomes = { empresa: 'empresa', razao_social: 'empresa', 'razão social': 'empresa', companyname: 'fantasia', cnpj: 'cnpj', contato: 'contato', nome: 'contato', pessoa: 'contato', cargo: 'cargo', email: 'email', 'e-mail': 'email', telefone: 'telefone', orgao: 'orgao', 'órgão': 'orgao', setor: 'setor' };
+    const cab = corta(linhas[0]).map(h => nomes[h.toLowerCase()] || null);
+    return linhas.slice(1).map(l => { const v = corta(l), o = {}; cab.forEach((k, i) => { if (k && v[i]) o[k] = v[i]; }); if (!o.empresa && o.fantasia) o.empresa = o.fantasia; delete o.fantasia; return o; }).filter(o => o.empresa);
+  }
+  $('#pform').addEventListener('click', ev => { if (ev.target.closest('[data-fecha]')) { pform = null; desenhaForm(true); } });
+  $('#pform').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const f = ev.target, err = f.querySelector('.pe span'); err.textContent = '';
+    try {
+      if (f.id === 'fnova') {
+        const dados = Object.fromEntries([...new FormData(f)].filter(([, v]) => String(v).trim()));
+        const r = await chama({ acao: 'prospecto', dados });
+        abertos.add(r.id); toast('Empresa adicionada.');
+      } else {
+        const linhas = lerLista(f.txt.value);
+        if (!linhas.length) throw new Error('Não achei linhas com nome de empresa. A primeira linha precisa ter os títulos das colunas.');
+        const r = await chama({ acao: 'importar', linhas });
+        toast(r.entraram + (r.entraram === 1 ? ' empresa entrou' : ' empresas entraram') + (r.repetidas ? ', ' + r.repetidas + ' já estavam na lista.' : '.'));
+      }
+      pform = null; paba = 'todas'; await carregaP(); desenhaForm(true);
+    } catch (e) { err.textContent = e.message; }
+  });
+
+  // ---------- início ----------
+  if (codigo) carrega(true).catch(e => porta(e.status === 401 ? 'Seu código deixou de valer. Peça um novo.' : 'Não consegui falar com o servidor. Tente de novo.'));
+  else porta();
+})();
+</script>
