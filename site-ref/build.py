@@ -11,6 +11,9 @@ REF = pathlib.Path(__file__).resolve().parent
 SITE = REF.parent / "docs"
 URL = "https://praxeconsultoria.com.br"
 EMAIL = "contato@praxeconsultoria.com.br"
+FONE = "(61) 99323-8969"
+ZAP = "5561993238969"  # WhatsApp da Praxe: só dígitos, com 55 e DDD. Vai também para a /consulta/.
+INSTA = "praxe.consultoria"
 MESES = "jan fev mar abr mai jun jul ago set out nov dez".split()
 GOOGLE_VERIFY = ""  # código da meta google-site-verification do Search Console, se a verificação for por meta tag
 UMAMI_ID = ""  # ID do site no Umami Cloud (cloud.umami.is). Vazio = medidor desligado e nada é carregado.
@@ -20,7 +23,8 @@ LOGO = '<svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30"
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">'
 
 ORG = {"@type": "ProfessionalService", "@id": URL + "/#org", "name": "Praxe Consultoria", "url": URL + "/",
-       "logo": URL + "/assets/logo.png", "image": URL + "/assets/og.png", "email": EMAIL,
+       "logo": URL + "/assets/logo.png", "image": URL + "/assets/og.png", "email": EMAIL, "telephone": "+" + ZAP,
+       "sameAs": [f"https://www.instagram.com/{INSTA}/"],
        "description": "Consultoria especializada em contratos administrativos.",
        "address": {"@type": "PostalAddress", "addressLocality": "Brasília", "addressRegion": "DF", "addressCountry": "BR"},
        "areaServed": "BR", "knowsAbout": ["Contratos administrativos", "Lei 14.133/2021", "Execução contratual", "Reajuste e repactuação", "Processo administrativo"]}
@@ -106,7 +110,7 @@ def footer(root):
     <div class="grid">
       <div><b>Praxe Consultoria</b>Consultoria em contratos administrativos.<br>Brasília, DF</div>
       <div><b>Navegação</b><a href="{root}index.html#atuacao">Atuação</a><a href="{root}blog/index.html">Análises</a><a href="{root}index.html#sobre">Sobre</a><a href="{root}consulta/">Consulta gratuita</a><a href="{root}privacidade/">Privacidade</a></div>
-      <div><b>Contato</b><a href="mailto:{EMAIL}">{EMAIL}</a></div>
+      <div><b>Contato</b><a href="mailto:{EMAIL}">{EMAIL}</a><a href="https://wa.me/{ZAP}" target="_blank" rel="noopener">WhatsApp {FONE}</a><a href="https://www.instagram.com/{INSTA}/" target="_blank" rel="noopener">Instagram @{INSTA}</a></div>
     </div>
     <div class="low"><span>© 2026 Praxe Consultoria</span><span>praxeconsultoria.com.br</span></div>
   </div>
@@ -298,10 +302,11 @@ def build_home(arts):
   <div class="in">
     <div class="sechd"><div><span class="tag">Atuação</span><h2 class="h2">Áreas de atuação</h2></div></div>
     <div class="sol">
-      <div class="it"><div class="art" data-art="grid" data-tone="mist"></div><h3>Execução contratual</h3><p>Liquidação, pagamento e obrigações acessórias.</p></div>
-      <div class="it"><div class="art" data-art="bars" data-tone="mist"></div><h3>Equilíbrio econômico-financeiro</h3><p>Reajuste, repactuação e revisão de preços.</p></div>
-      <div class="it"><div class="art" data-art="arcs" data-tone="mist"></div><h3>Processo administrativo</h3><p>Requerimentos, defesas e recursos.</p></div>
+      <div class="it">{foto("_area-execucao", "", grande=True)}<h3>Execução contratual</h3><p>Liquidação, pagamento e obrigações acessórias.</p></div>
+      <div class="it">{foto("_area-equilibrio", "", grande=True)}<h3>Equilíbrio econômico-financeiro</h3><p>Reajuste, repactuação e revisão de preços.</p></div>
+      <div class="it">{foto("_area-processo", "", grande=True)}<h3>Processo administrativo</h3><p>Requerimentos, defesas e recursos.</p></div>
     </div>
+    <p class="cred">Fotos adaptadas. {" · ".join(credito(k).replace("Foto: ", "") for k in ("_area-execucao", "_area-equilibrio", "_area-processo"))}</p>
   </div>
 </section>
 
@@ -324,8 +329,12 @@ def build_home(arts):
     <div class="tx">
       <h2>Fale com a Praxe.</h2>
       <p>Atendimento reservado. Retorno em até dois dias úteis.</p>
-      <a class="btn" href="mailto:{EMAIL}">Escrever para a Praxe</a>
-      <a class="mail" href="mailto:{EMAIL}">{EMAIL}</a>
+      <a class="btn" href="https://wa.me/{ZAP}" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+      <ul class="ct">
+        <li><a href="https://wa.me/{ZAP}" target="_blank" rel="noopener">{FONE}</a></li>
+        <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
+        <li><a href="https://www.instagram.com/{INSTA}/" target="_blank" rel="noopener">@{INSTA}</a></li>
+      </ul>
     </div>
   </div></div>
   <div class="wall"><div class="tiles" data-live data-palette="blue" data-fade="left" data-size="80" data-seed="9"></div></div>
@@ -368,7 +377,7 @@ def texto(body):
 
 def build_consulta():
     """Consulta gratuita por CNPJ (/consulta/) e política de privacidade (/privacidade/)."""
-    tpl = (REF / "consulta.html").read_text().replace("{root}", "../")
+    tpl = (REF / "consulta.html").read_text().replace("{root}", "../").replace("{zap}", ZAP)
     desc = "Consulta gratuita e confidencial: verifique se a sua empresa tem valores a receber em contratos com a União e com os governos estaduais."
     (SITE / "consulta").mkdir(exist_ok=True)
     (SITE / "consulta" / "kit-teste.js").write_text((REF / "kit-teste.js").read_text())  # kit só no modo de teste (CNPJs 99.999.001)
@@ -400,7 +409,7 @@ def build_misc(arts):
         grupos.setdefault(a["tag"], []).append(a)
     llms = ("# Praxe Consultoria\n\n> Consultoria de Brasília especializada em contratos administrativos com a Administração Pública federal, estadual e distrital. "
             "O site publica análises técnicas sobre execução contratual, pagamento e equilíbrio econômico-financeiro, à luz da Lei 14.133/2021.\n\n"
-            f"Contato: {EMAIL}. Os textos têm caráter informativo e geral e não substituem a análise do contrato e do caso concreto. "
+            f"Contato: {EMAIL}, WhatsApp {FONE}, Instagram @{INSTA}. Os textos têm caráter informativo e geral e não substituem a análise do contrato e do caso concreto. "
             f"Versão integral das análises em texto simples: {URL}/llms-full.txt\n\n")
     for t, g in grupos.items():
         llms += f"## {t}\n\n" + "".join(f'- [{a["title"]}]({URL}/blog/{a["slug"]}.html): {a["desc"]}\n' for a in g) + "\n"

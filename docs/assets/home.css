@@ -34,7 +34,9 @@
 .sol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 @media(max-width:900px){.sol{grid-template-columns:minmax(0,1fr)}}
 .sol div.it{background:#fff;border-radius:6px;overflow:hidden;padding-bottom:26px}
-.sol .art{height:150px;margin-bottom:22px}
+.sol .art{aspect-ratio:16/9;margin-bottom:22px;overflow:hidden}
+.cred{margin:16px 0 0;font-size:12.5px;color:var(--ink2)}
+.cred a{color:inherit}
 .sol h3{font:600 22px/1.2 var(--head);margin:0 24px 8px}
 .sol p{margin:0 24px;color:var(--ink2);font-size:15.5px}
 .ice{background:var(--ice)}
@@ -47,10 +49,12 @@
 .close p{margin:12px 0 26px;color:#e3ebfb;font-size:18px}
 .close .btn{background:#fff;color:var(--blue2)}
 .close .btn:hover{background:var(--ice)}
-.close .mail{display:inline-block;margin-left:18px;color:#fff;font-weight:500;overflow-wrap:anywhere}
+.close .ct{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:10px}
+.close .ct a{color:#fff;font-weight:500;text-decoration:none;overflow-wrap:anywhere}
+.close .ct a:hover{text-decoration:underline}
 .close .wall{position:absolute;top:0;bottom:0;right:0;width:50%}
 .close .wall .tiles{height:100%}
-@media(max-width:900px){.close .wall{display:none}.close .mail{display:block;margin:16px 0 0}}
+@media(max-width:900px){.close .wall{display:none}}
 
 .about{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px 64px}
 @media(max-width:900px){.about{grid-template-columns:minmax(0,1fr)}}
