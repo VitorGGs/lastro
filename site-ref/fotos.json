@@ -152,5 +152,26 @@
   "licenca": "CC0",
   "pagina": "https://www.rawpixel.com/image/6041722/photo-image-public-domain-abstract-glass",
   "arquivo": "_biblioteca"
+ },
+ "_area-execucao": {
+  "fonte": "wikimedia",
+  "autor": "Roque de Sá/Agência Senado",
+  "licenca": "CC BY 2.0",
+  "pagina": "https://commons.wikimedia.org/w/index.php?curid=95496514",
+  "alt": "Bloco da Esplanada dos Ministérios, em Brasília"
+ },
+ "_area-equilibrio": {
+  "fonte": "wikimedia",
+  "autor": "Xenïa Antunes",
+  "licenca": "domínio público",
+  "pagina": "https://commons.wikimedia.org/w/index.php?curid=871046",
+  "alt": "Torres e cúpulas do Congresso Nacional, em Brasília"
+ },
+ "_area-processo": {
+  "fonte": "wikimedia",
+  "autor": "Diego Baravelli",
+  "licenca": "CC BY-SA 4.0",
+  "pagina": "https://commons.wikimedia.org/w/index.php?curid=180817783",
+  "alt": "Arcos do Palácio Itamaraty, em Brasília"
  }
 }
